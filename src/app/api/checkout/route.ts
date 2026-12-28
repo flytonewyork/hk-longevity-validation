@@ -9,7 +9,11 @@ import {
 import { getPlanById } from '@/config/plans';
 import { forwardConversionEvents } from '@/lib/capi';
 import { saveReservation } from '@/lib/storage';
-import { getStripeClient, sanitizeStripeMetadata } from '@/lib/stripe';
+import {
+  getStripeClient,
+  getStripePaymentLinkUrl,
+  sanitizeStripeMetadata,
+} from '@/lib/stripe';
 import { recordTelemetryEvent } from '@/lib/telemetry';
 import { CheckoutPayloadSchema, type ReservationRecord } from '@/lib/types';
 import { buildHrefWithParams, buildQueryString } from '@/lib/utm';
@@ -198,6 +202,77 @@ export async function POST(req: NextRequest) {
         reservation_id: reservationId,
         checkout_url: session.url,
         session_id: session.id,
+        amount_hkd: DEPOSIT_AMOUNT_HKD,
+      },
+      { status: 200 }
+    );
+  }
+
+  const paymentLinkBase = getStripePaymentLinkUrl(data.tier_id, data.locale);
+  if (paymentLinkBase) {
+    const paymentLinkUrl = new URL(paymentLinkBase);
+    paymentLinkUrl.searchParams.set('client_reference_id', reservationId);
+    paymentLinkUrl.searchParams.set('prefilled_email', data.email);
+    paymentLinkUrl.searchParams.set('locale', data.locale === 'zh-HK' ? 'zh-HK' : 'en');
+
+    const reservation: ReservationRecord = {
+      reservation_id: reservationId,
+      created_at: now,
+      updated_at: now,
+      mode: 'live_stripe',
+      status: 'pending',
+      tier_id: data.tier_id,
+      email: data.email,
+      amount_hkd: DEPOSIT_AMOUNT_HKD,
+      pdpo_consent: true,
+      pdpo_consent_at: now,
+      pdpo_policy_version: PDPO_POLICY_VERSION,
+      locale: data.locale,
+      session_id: data.session_id,
+      ...(data.utm && Object.keys(data.utm).length > 0 ? { utm: data.utm } : {}),
+    };
+
+    await saveReservation(reservation);
+
+    const initiatedEvent = await recordTelemetryEvent({
+      event_name: 'checkout_initiated',
+      session_id: data.session_id,
+      locale: data.locale,
+      tier_id: data.tier_id,
+      utm: data.utm,
+      metadata: {
+        mode: 'live_stripe',
+        checkout_flow: 'payment_link',
+        reservation_id: reservationId,
+      },
+    });
+
+    await forwardConversionEvents({
+      meta: {
+        eventName: 'InitiateCheckout',
+        eventId: initiatedEvent.event_id,
+        eventSourceUrl,
+        valueHkd: DEPOSIT_AMOUNT_HKD,
+        email: data.email,
+        tierId: data.tier_id,
+        locale: data.locale,
+      },
+      ga4: {
+        eventName: 'begin_checkout',
+        clientId: data.session_id,
+        valueHkd: DEPOSIT_AMOUNT_HKD,
+        tierId: data.tier_id,
+        locale: data.locale,
+        utm: data.utm,
+      },
+    });
+
+    return NextResponse.json(
+      {
+        ok: true,
+        mode: 'live_stripe',
+        reservation_id: reservationId,
+        checkout_url: paymentLinkUrl.toString(),
         amount_hkd: DEPOSIT_AMOUNT_HKD,
       },
       { status: 200 }

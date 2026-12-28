@@ -13,6 +13,7 @@
     "campaigns:dry-run": "node scripts/validate_campaigns.mjs && node scripts/publish_meta_ads.mjs --dry-run && node scripts/publish_google_ads.mjs --dry-run"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "lucide-react": "^0.475.0",
     "next": "^15.3.0",
     "react": "^19.1.0",

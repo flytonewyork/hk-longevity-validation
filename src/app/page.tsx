@@ -2,6 +2,7 @@ import { cookies, headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { LandingPageClient } from '@/components/LandingPageClient';
 import { LOCALE_COOKIE_NAME, getDictionary, resolveLocale } from '@/lib/i18n';
+import { isStripeLiveConfigured } from '@/lib/stripe';
 import type { TierId } from '@/lib/types';
 import { extractUtmParams } from '@/lib/utm';
 
@@ -56,7 +57,7 @@ export default async function HomePage({
 
   const initialTier = resolveTierParam(params.tier);
   const initialUtm = extractUtmParams(params);
-  const stripeConfigured = Boolean(process.env.STRIPE_SECRET_KEY?.trim());
+  const stripeConfigured = isStripeLiveConfigured();
 
   return (
     <LandingPageClient

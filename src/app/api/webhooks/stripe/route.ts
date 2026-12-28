@@ -1,11 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import type Stripe from 'stripe';
+import Stripe from 'stripe';
 import { DEPOSIT_AMOUNT_HKD, PDPO_POLICY_VERSION } from '@/config/brand';
 import { forwardConversionEvents } from '@/lib/capi';
 import {
   acquireReservationPaidLock,
   acquireStripeEventLock,
+  getReservation,
   getReservationByStripeSession,
   saveReservation,
 } from '@/lib/storage';
@@ -28,10 +29,9 @@ function parseLocale(value: unknown): Locale {
 }
 
 export async function POST(req: NextRequest) {
-  const stripe = getStripeClient();
   const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET?.trim();
 
-  if (!stripe || !webhookSecret) {
+  if (!webhookSecret) {
     return NextResponse.json(
       { ok: false, error: 'STRIPE_WEBHOOK_NOT_CONFIGURED' },
       { status: 503 }
@@ -48,9 +48,13 @@ export async function POST(req: NextRequest) {
 
   const rawBody = await req.text();
 
+  const stripe = getStripeClient();
+
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
+    event = stripe
+      ? stripe.webhooks.constructEvent(rawBody, signature, webhookSecret)
+      : Stripe.webhooks.constructEvent(rawBody, signature, webhookSecret);
   } catch {
     return NextResponse.json(
       { ok: false, error: 'INVALID_STRIPE_SIGNATURE' },
@@ -68,7 +72,10 @@ export async function POST(req: NextRequest) {
     if (session.payment_status === 'paid') {
       const paidLockAcquired = await acquireReservationPaidLock(session.id);
       if (paidLockAcquired) {
-        const existing = await getReservationByStripeSession(session.id);
+        let existing = await getReservationByStripeSession(session.id);
+        if (!existing && session.client_reference_id?.startsWith('res_')) {
+          existing = await getReservation(session.client_reference_id);
+        }
         const meta = session.metadata ?? {};
         const tierId = existing?.tier_id ?? parseTierId(meta.tier_id);
         const locale = existing?.locale ?? parseLocale(meta.locale);
@@ -94,6 +101,7 @@ export async function POST(req: NextRequest) {
               ...existing,
               status: 'paid',
               updated_at: now,
+              stripe_session_id: session.id,
               ...(paymentIntentId ? { stripe_payment_intent_id: paymentIntentId } : {}),
             }
           : {

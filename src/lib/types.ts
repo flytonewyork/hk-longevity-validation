@@ -162,7 +162,7 @@ export interface FunnelRates {
 export interface TelemetryReport {
   ok: true;
   generated_at: string;
-  storage_backend: 'kv' | 'file';
+  storage_backend: 'kv' | 'blob' | 'file';
   storage_durable: boolean;
   storage_warning: string | null;
   integrations: IntegrationReadiness;

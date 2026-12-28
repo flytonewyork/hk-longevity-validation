@@ -1,13 +1,15 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { get as blobGet, list as blobList, put as blobPut } from '@vercel/blob';
 import type { LeadRecord, ReservationRecord, StoredTelemetryEvent } from './types';
 
 const MAX_STORED_EVENTS = 5000;
+const BLOB_LIST_LIMIT = 500;
 const STRIPE_EVENT_TTL_SECONDS = 604800; // 7 days
 
 export interface StorageInfo {
-  storage_backend: 'kv' | 'file';
+  storage_backend: 'kv' | 'blob' | 'file';
   storage_durable: boolean;
   storage_warning: string | null;
 }
@@ -45,10 +47,22 @@ function getKvCredentials(): { url: string; token: string } | null {
   return null;
 }
 
+function isBlobConfigured(): boolean {
+  return Boolean(process.env.BLOB_READ_WRITE_TOKEN?.trim());
+}
+
 export function getStorageInfo(): StorageInfo {
   if (getKvCredentials()) {
     return {
       storage_backend: 'kv',
+      storage_durable: true,
+      storage_warning: null,
+    };
+  }
+
+  if (isBlobConfigured()) {
+    return {
+      storage_backend: 'blob',
       storage_durable: true,
       storage_warning: null,
     };
@@ -59,7 +73,7 @@ export function getStorageInfo(): StorageInfo {
       storage_backend: 'file',
       storage_durable: false,
       storage_warning:
-        'KV_REST_API_URL / UPSTASH_REDIS_REST_URL are not configured on Vercel. Telemetry and reservations are stored in ephemeral /tmp storage and will not persist reliably across serverless cold starts or instances.',
+        'KV_REST_API_URL / UPSTASH_REDIS_REST_URL / BLOB_READ_WRITE_TOKEN are not configured on Vercel. Telemetry and reservations are stored in ephemeral /tmp storage and will not persist reliably across serverless cold starts or instances.',
     };
   }
 
@@ -68,6 +82,35 @@ export function getStorageInfo(): StorageInfo {
     storage_durable: true,
     storage_warning: null,
   };
+}
+
+async function readBlobJson<T>(pathname: string, useCache = false): Promise<T | null> {
+  try {
+    const result = await blobGet(pathname, {
+      access: 'private',
+      useCache,
+    });
+    if (!result || result.statusCode !== 200) {
+      return null;
+    }
+    const text = await new Response(result.stream).text();
+    return JSON.parse(text) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function writeBlobJson(
+  pathname: string,
+  payload: unknown,
+  allowOverwrite = true
+): Promise<void> {
+  await blobPut(pathname, JSON.stringify(payload), {
+    access: 'private',
+    contentType: 'application/json',
+    addRandomSuffix: false,
+    allowOverwrite,
+  });
 }
 
 export function getLocalStorePath(): string {
@@ -184,6 +227,13 @@ export async function appendEvent(event: StoredTelemetryEvent): Promise<void> {
     return;
   }
 
+  if (isBlobConfigured()) {
+    const reverseTs = String(Math.max(0, 9999999999999 - Date.now())).padStart(13, '0');
+    const safeId = event.event_id.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 80);
+    await writeBlobJson(`events/${reverseTs}_${safeId}.json`, event, true);
+    return;
+  }
+
   await withLocalWriteLock((store) => {
     store.events.unshift(event);
     if (store.events.length > MAX_STORED_EVENTS) {
@@ -207,6 +257,24 @@ export async function listEvents(): Promise<StoredTelemetryEvent[]> {
     return events;
   }
 
+  if (isBlobConfigured()) {
+    const listed = await blobList({ prefix: 'events/', limit: BLOB_LIST_LIMIT });
+    const blobs = listed.blobs.sort((a, b) => a.pathname.localeCompare(b.pathname));
+    const events: StoredTelemetryEvent[] = [];
+    const batchSize = 20;
+    for (let i = 0; i < blobs.length; i += batchSize) {
+      const slice = blobs.slice(i, i + batchSize);
+      const loaded = await Promise.all(
+        slice.map((b) => readBlobJson<StoredTelemetryEvent>(b.pathname, true))
+      );
+      for (const ev of loaded) {
+        if (ev) events.push(ev);
+      }
+    }
+    events.sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+    return events;
+  }
+
   const store = await readLocalStore();
   return store.events;
 }
@@ -220,6 +288,11 @@ export async function saveLead(lead: LeadRecord): Promise<void> {
     return;
   }
 
+  if (isBlobConfigured()) {
+    await writeBlobJson(`leads/${lead.lead_id}.json`, lead, true);
+    return;
+  }
+
   await withLocalWriteLock((store) => {
     store.leads[lead.lead_id] = lead;
   });
@@ -229,6 +302,10 @@ export async function getLead(leadId: string): Promise<LeadRecord | null> {
   if (getKvCredentials()) {
     const raw = await kvCommand<string | null>(['GET', `lead:${leadId}`]);
     return raw ? (JSON.parse(raw) as LeadRecord) : null;
+  }
+
+  if (isBlobConfigured()) {
+    return readBlobJson<LeadRecord>(`leads/${leadId}.json`, false);
   }
 
   const store = await readLocalStore();
@@ -251,6 +328,18 @@ export async function saveReservation(reservation: ReservationRecord): Promise<v
     return;
   }
 
+  if (isBlobConfigured()) {
+    await writeBlobJson(`reservations/${reservation.reservation_id}.json`, reservation, true);
+    if (reservation.stripe_session_id) {
+      await writeBlobJson(
+        `stripe_sessions/${reservation.stripe_session_id}.json`,
+        { reservation_id: reservation.reservation_id },
+        true
+      );
+    }
+    return;
+  }
+
   await withLocalWriteLock((store) => {
     store.reservations[reservation.reservation_id] = reservation;
     if (reservation.stripe_session_id) {
@@ -263,6 +352,10 @@ export async function getReservation(reservationId: string): Promise<Reservation
   if (getKvCredentials()) {
     const raw = await kvCommand<string | null>(['GET', `reservation:${reservationId}`]);
     return raw ? (JSON.parse(raw) as ReservationRecord) : null;
+  }
+
+  if (isBlobConfigured()) {
+    return readBlobJson<ReservationRecord>(`reservations/${reservationId}.json`, false);
   }
 
   const store = await readLocalStore();
@@ -279,6 +372,15 @@ export async function getReservationByStripeSession(
     ]);
     if (!reservationId) return null;
     return getReservation(reservationId);
+  }
+
+  if (isBlobConfigured()) {
+    const ref = await readBlobJson<{ reservation_id?: string }>(
+      `stripe_sessions/${stripeSessionId}.json`,
+      false
+    );
+    if (!ref?.reservation_id) return null;
+    return getReservation(ref.reservation_id);
   }
 
   const store = await readLocalStore();
@@ -298,6 +400,15 @@ export async function acquireStripeEventLock(stripeEventId: string): Promise<boo
       STRIPE_EVENT_TTL_SECONDS,
     ]);
     return result === 'OK';
+  }
+
+  if (isBlobConfigured()) {
+    try {
+      await writeBlobJson(`locks/stripe_evt/${stripeEventId}.json`, { at: Date.now() }, false);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   return withLocalWriteLock((store) => {
@@ -325,6 +436,15 @@ export async function acquireReservationPaidLock(stripeSessionId: string): Promi
       'NX',
     ]);
     return result === 'OK';
+  }
+
+  if (isBlobConfigured()) {
+    try {
+      await writeBlobJson(`locks/paid/${stripeSessionId}.json`, { at: Date.now() }, false);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   return withLocalWriteLock((store) => {
