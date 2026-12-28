@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDownRight } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { getPlanById } from '@/config/plans';
 import { trackPageView, trackTierSelected } from '@/lib/analytics';
@@ -12,6 +11,7 @@ import { ComplianceFooter } from './ComplianceFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { LongevityProtocol3D } from './LongevityProtocol3D';
 import { PricingTiers } from './PricingTiers';
+import { ProtocolWorkbench } from './ProtocolWorkbench';
 import { ReservationCard } from './ReservationCard';
 import { WaitlistForm } from './WaitlistForm';
 
@@ -21,56 +21,6 @@ export interface LandingPageClientProps {
   initialUtm: UtmParams;
   stripeConfigured: boolean;
 }
-
-const LOOP_STEPS = [
-  {
-    code: '01',
-    title: { en: 'MEASURE', 'zh-HK': '全面量化' },
-    stat: { en: '100+ Blood · DEXA · VO₂', 'zh-HK': '100+ 血液 · DEXA · VO₂' },
-    visual: (
-      <div className="flex h-9 items-end gap-1.5" aria-hidden="true">
-        {[34, 48, 30, 74, 58, 86, 68, 94, 78, 90].map((pct, i) => (
-          <span
-            key={i}
-            style={{ height: `${pct}%` }}
-            className={`flex-1 rounded-sm ${
-              i === 3 || i === 7 ? 'bg-[#C96678]' : 'bg-[#565892]/45'
-            }`}
-          />
-        ))}
-      </div>
-    ),
-  },
-  {
-    code: '02',
-    title: { en: 'SYNTHESIZE', 'zh-HK': '趨勢整合' },
-    stat: { en: 'AI Trends · Clinician Review', 'zh-HK': 'AI 縱向趨勢 · 臨床審閱' },
-    visual: (
-      <div className="flex h-9 items-center gap-2" aria-hidden="true">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#DCE2EC]">
-          <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#565892] to-[#C96678]" />
-        </div>
-        <span className="font-mono text-[10px] font-semibold text-[#565892]">0.81×</span>
-      </div>
-    ),
-  },
-  {
-    code: '03',
-    title: { en: 'ACT IN HK', 'zh-HK': '實體據點' },
-    stat: { en: 'Labs · Physio · Diet · Sauna', 'zh-HK': '化驗 · 物理 · 膳食 · 桑拿' },
-    visual: (
-      <div className="flex h-9 items-center justify-between px-1" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#565892]" />
-        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
-        <span className="h-3 w-3 rounded-full bg-[#C96678]" />
-        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#565892]" />
-        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#141923]" />
-      </div>
-    ),
-  },
-];
 
 export function LandingPageClient({
   initialLocale,
@@ -111,29 +61,32 @@ export function LandingPageClient({
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Slim Teenage Engineering Instrument Header */}
-      <header className="sticky top-0 z-40 border-b border-[#CDD4DF] bg-[#EAEDF2]/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#141923]">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#C96678] shadow-[0_0_8px_rgba(201,102,120,0.6)]" />
+      {/* Ultra-Minimal Obsidian Architectural Top Bar */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0D1016]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-3 sm:px-8">
+          <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-white">
+            <span className="h-2 w-2 rounded-full bg-[#C85C6E] shadow-[0_0_8px_#C85C6E]" />
             <span>{brandName}</span>
-            <span className="hidden text-[#7E8CA5] sm:inline">{'//'} HK 2027</span>
+            <span className="hidden text-[#68738A] sm:inline">{'//'} HK</span>
           </div>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-wider text-[#4E596C] md:flex"
+            className="hidden items-center gap-7 font-mono text-[10px] uppercase tracking-[0.16em] text-[#8E99B0] md:flex"
           >
-            <a href="#demo" className="transition-colors hover:text-[#141923]">
-              01 {locale === 'zh-HK' ? '互動示範' : 'DEMO'}
+            <a href="#demo" className="transition-colors hover:text-white">
+              00 {locale === 'zh-HK' ? '3D 模型' : 'STAGE'}
             </a>
-            <a href="#pricing" className="transition-colors hover:text-[#141923]">
-              02 {locale === 'zh-HK' ? '計劃' : 'PLANS'}
+            <a href="#workbench" className="transition-colors hover:text-white">
+              01 {locale === 'zh-HK' ? '據點網絡' : 'ENDPOINTS'}
             </a>
-            <a href="#reserve" className="transition-colors hover:text-[#141923]">
+            <a href="#pricing" className="transition-colors hover:text-white">
+              02 {locale === 'zh-HK' ? '計劃' : 'SPECS'}
+            </a>
+            <a href="#reserve" className="transition-colors hover:text-white">
               03 {locale === 'zh-HK' ? '預留' : 'RESERVE'}
             </a>
-            <Link href="/telemetry" className="transition-colors hover:text-[#141923]">
+            <Link href="/telemetry" className="transition-colors hover:text-white">
               {locale === 'zh-HK' ? '數據' : 'TELEMETRY'}
             </Link>
           </nav>
@@ -146,126 +99,27 @@ export function LandingPageClient({
               utm={initialUtm}
               labelEn="EN"
               labelZh="繁"
-              variant="light"
+              variant="dark"
               onLocaleChange={setLocale}
             />
             <a
               href="#reserve"
-              className="hidden items-center gap-1.5 rounded-full bg-[#10131A] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#565892] sm:inline-flex"
+              className="te-key hidden rounded-sm bg-[#F2F4F8] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0D1016] hover:bg-white sm:inline-flex"
             >
-              <span>{locale === 'zh-HK' ? '預留 HK$500' : 'RESERVE HK$500'}</span>
+              {locale === 'zh-HK' ? '預留 HK$500' : 'RESERVE HK$500'}
             </a>
           </div>
         </div>
       </header>
 
       <main className="flex-1">
-        {/* BEAT 1: Hero + Interactive 3D Three.js Longevity Protocol Stage */}
-        <section id="demo" className="pb-10 pt-8 sm:pb-14 sm:pt-12">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-8 lg:grid-cols-12">
-              {/* Crisp Low-Text Hero Header & Unmistakable CTA */}
-              <div className="lg:col-span-5">
-                <div className="inline-flex items-center gap-2 rounded-md border border-[#CDD4DF] bg-white/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E596C]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#565892]" />
-                  <span>
-                    {locale === 'zh-HK'
-                      ? '香港創始批次 · 2027 基準'
-                      : 'HK FOUNDING COHORT · 2027'}
-                  </span>
-                </div>
+        {/* CHAPTER 00: Full-Bleed Interactive GLSL Three.js Stage */}
+        <LongevityProtocol3D locale={locale} selectedTier={selectedTier} />
 
-                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-tight text-[#141923] sm:text-5xl">
-                  {locale === 'zh-HK' ? '身體數據，一覽無遺。' : 'Your body, instrumented.'}
-                </h1>
+        {/* CHAPTER 01: Interactive Teenage Engineering HK Physical Endpoint Workbench */}
+        <ProtocolWorkbench locale={locale} />
 
-                <p className="mt-3.5 text-base leading-relaxed text-[#4E596C]">
-                  {locale === 'zh-HK'
-                    ? '100+ 生物標記 · DEXA + VO₂ · 直連香港化驗所、訓練、營養師與桑拿復原據點。'
-                    : '100+ biomarkers. DEXA + VO₂ max. Connected directly to real HK labs, training, diet & sauna.'}
-                </p>
-
-                {/* Primary & Secondary CTAs */}
-                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-                  <a
-                    href="#reserve"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10131A] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(16,19,26,0.7)] transition-all duration-200 hover:bg-[#565892]"
-                  >
-                    <span>
-                      {locale === 'zh-HK'
-                        ? '預留 2027 名額 — HK$500'
-                        : 'Reserve 2027 Spot — HK$500'}
-                    </span>
-                    <ArrowDownRight className="h-4 w-4 text-[#E396A4]" aria-hidden="true" />
-                  </a>
-
-                  <a
-                    href="#waitlist"
-                    className="inline-flex items-center justify-center rounded-xl border border-[#BFC7D4] bg-white/85 px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#141923] transition-colors hover:border-[#565892] hover:text-[#565892]"
-                  >
-                    {locale === 'zh-HK' ? '免費候補' : 'WAITLIST'}
-                  </a>
-                </div>
-
-                <p className="mt-3 font-mono text-[10px] text-[#5E6A7E]">
-                  {locale === 'zh-HK'
-                    ? '100% 可退還訂金 · 7 個工作天退款 · 絕不自動扣款'
-                    : '100% refundable deposit · 7-day refund · No auto-charge'}
-                </p>
-
-                {/* Compact 3-Metric Hardware Strip */}
-                <div className="mt-7 grid grid-cols-3 gap-2.5 border-t border-[#CDD4DF] pt-5 font-mono">
-                  <div>
-                    <span className="block text-xl font-semibold text-[#141923]">120+</span>
-                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
-                      {locale === 'zh-HK' ? '生物標記' : 'MARKERS'}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-xl font-semibold text-[#141923]">113</span>
-                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
-                      {locale === 'zh-HK' ? '港深據點' : 'HK/SZ SITES'}
-                    </span>
-                  </div>
-                  <div>
-                    <span className="block text-xl font-semibold text-[#565892]">HK$500</span>
-                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
-                      {locale === 'zh-HK' ? '可退還訂金' : 'REFUNDABLE'}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: Interactive 3D Three.js Longevity Protocol Visualizer */}
-              <div className="lg:col-span-7">
-                <LongevityProtocol3D locale={locale} selectedTier={selectedTier} />
-              </div>
-            </div>
-
-            {/* BEAT 2: Ultra-Compact Visual Closed Loop Strip (3 Hardware Tiles) */}
-            <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              {LOOP_STEPS.map((step) => (
-                <div
-                  key={step.code}
-                  className="rounded-2xl border border-[#CDD4DF] bg-[#F7F8FB]/95 p-4"
-                >
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#565892]">
-                    <span>
-                      {step.code} {'//'} {step.title[locale]}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#C96678]" />
-                  </div>
-                  <div className="mt-2">{step.visual}</div>
-                  <p className="mt-1.5 font-mono text-[11px] font-medium text-[#374151]">
-                    {step.stat[locale]}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* BEAT 3: Compact Hardware Spec Pricing */}
+        {/* CHAPTER 02: Full-Bleed Architectural Spec Sheet Pricing */}
         <PricingTiers
           locale={locale}
           dict={dict}
@@ -273,11 +127,11 @@ export function LandingPageClient({
           onSelectTier={(tierId, annualPriceHkd) => handleSelectTier(tierId, annualPriceHkd)}
         />
 
-        {/* BEAT 4: Unified Side-by-Side Action Dock (Reserve HK$500 + Free Waitlist) */}
-        <section className="pb-16 pt-4 sm:pb-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-5 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+        {/* CHAPTER 03: Dominant Reserve Console (7 col) + Quiet Waitlist Rail (5 col) */}
+        <section className="border-b border-[#D3D7DF] bg-[#ECEEF1]">
+          <div className="mx-auto max-w-7xl border-x border-[#D3D7DF]">
+            <div className="grid divide-y divide-[#D3D7DF] lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+              <div className="lg:col-span-7">
                 <ReservationCard
                   locale={locale}
                   dict={dict}
@@ -287,7 +141,7 @@ export function LandingPageClient({
                   stripeConfigured={stripeConfigured}
                 />
               </div>
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-5">
                 <WaitlistForm
                   locale={locale}
                   dict={dict}
@@ -301,7 +155,7 @@ export function LandingPageClient({
         </section>
       </main>
 
-      {/* Bottom Disclaimers, Early-Access Refund Terms & PDPO PICS */}
+      {/* CHAPTER 04: Quiet Architectural Legal Basement (UMAO + Early-Access Refund + PDPO PICS) */}
       <ComplianceFooter
         locale={locale}
         dict={dict}

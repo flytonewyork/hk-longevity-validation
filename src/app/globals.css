@@ -1,33 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-slate-obsidian: #10131a;
-  --color-slate-deep: #151923;
-  --color-slate-surface: #1d2331;
-  --color-silver-chassis: #eaedf2;
-  --color-silver-plate: #f4f6f9;
-  --color-silver-hairline: #cdd4df;
-  --color-ink-primary: #141923;
-  --color-ink-secondary: #4e596c;
-  --color-indigo-dusk: #565892;
-  --color-indigo-bloom: #6a67b3;
-  --color-rose-signal: #c96678;
+  --color-chassis: #eceef1;
+  --color-chassis-bright: #f5f6f8;
+  --color-chassis-line: #d3d7df;
+  --color-obsidian: #0d1016;
+  --color-obsidian-panel: #131720;
+  --color-obsidian-line: #232938;
+  --color-ink: #111318;
+  --color-ink-muted: #555e70;
+  --color-slate-indigo: #585ca6;
+  --color-slate-rose: #c85c6e;
 
-  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
-    "PingFang HK", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
-    Consolas, monospace;
+  --font-sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
+    "PingFang HK", "Noto Sans HK", "Noto Sans TC", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
   color-scheme: light;
-  --ease-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-te: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #eaedf2;
-  color: #141923;
+  background-color: #eceef1;
+  color: #111318;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -35,57 +34,76 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: #eaedf2;
-  background-image: radial-gradient(rgba(126, 140, 165, 0.22) 1px, transparent 1px);
-  background-size: 22px 22px;
-  color: #141923;
+  background-color: #eceef1;
+  color: #111318;
   overflow-x: clip;
 }
 
-/* Tactile Teenage Engineering hardware slider */
-.vela-scrubber::-webkit-slider-thumb {
+/* Teenage Engineering machined fader track & thumb */
+.te-fader {
   -webkit-appearance: none;
   appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #e9eef7;
-  border: 2px solid #c96678;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  transition: transform 160ms var(--ease-spring-soft);
+  background: transparent;
 }
 
-.vela-scrubber::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
+.te-fader::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #32394a 0%, #585ca6 60%, #c85c6e 100%);
 }
 
-.vela-scrubber::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 9999px;
-  background: #e9eef7;
-  border: 2px solid #c96678;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+.te-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -7px;
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f5f7fa 0%, #cfd6e3 100%);
+  border: 1px solid #0d1016;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 3px 10px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms var(--ease-te);
 }
 
-.vela-card-transition {
+.te-fader::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+.te-fader::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #32394a 0%, #585ca6 60%, #c85c6e 100%);
+}
+
+.te-fader::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f5f7fa 0%, #cfd6e3 100%);
+  border: 1px solid #0d1016;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+}
+
+/* Tactile hardware keycap feel */
+.te-key {
   transition:
-    transform 280ms var(--ease-spring-soft),
-    border-color 220ms var(--ease-spring-soft),
-    box-shadow 280ms var(--ease-spring-soft),
-    background-color 220ms var(--ease-spring-soft);
+    background-color 180ms var(--ease-te),
+    border-color 180ms var(--ease-te),
+    color 180ms var(--ease-te),
+    transform 120ms var(--ease-te);
 }
 
-.vela-card-transition:hover {
-  transform: translateY(-2px);
+.te-key:active {
+  transform: translateY(1px);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 2px solid #6a67b3;
+select:focus-visible {
+  outline: 2px solid #585ca6;
   outline-offset: 2px;
 }
 
@@ -93,9 +111,7 @@ textarea:focus-visible {
   html {
     scroll-behavior: auto;
   }
-
-  .vela-card-transition {
+  .te-key {
     transition: none !important;
-    transform: none !important;
   }
 }

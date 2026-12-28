@@ -91,49 +91,47 @@ export function ReservationCard({
     <div
       id="reserve"
       aria-labelledby="reservation-heading"
-      className="flex flex-col justify-between rounded-[22px] border border-[#2A3142] bg-[#10131A] p-6 text-[#F3F5F8] shadow-[0_28px_70px_-34px_rgba(16,19,26,0.75)] sm:p-7"
+      className="flex h-full flex-col justify-between bg-[#0D1016] p-6 text-[#EEF1F7] sm:p-8 lg:p-10"
     >
       <div>
-        <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AA6BC]">
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#8E99B0]">
           <span className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-[#C96678] shadow-[0_0_8px_#C96678]" />
-            <span>{locale === 'zh-HK' ? '優先鎖定 · 2027' : '01 // PRIORITY RESERVE'}</span>
+            <span className="h-2 w-2 rounded-full bg-[#C85C6E] shadow-[0_0_8px_#C85C6E]" />
+            <span>03 {'//'} {locale === 'zh-HK' ? '創始會員優先預留' : 'FOUNDING RESERVATION'}</span>
           </span>
-          <span className="text-[#E8B7C2]">HK$500</span>
+          <span className="text-[#F0B2BD]">HK$500</span>
         </div>
 
         <h2
           id="reservation-heading"
-          className="mt-3 text-2xl font-semibold tracking-tight text-white"
+          className="mt-3 text-3xl font-medium tracking-[-0.03em] text-white"
         >
-          {locale === 'zh-HK'
-            ? '預留 2027 創始名額'
-            : 'Reserve your 2027 founding spot'}
+          {locale === 'zh-HK' ? '鎖定您的 2027 基準名額' : 'Lock in your 2027 baseline'}
         </h2>
 
-        {/* Compact numeric summary bar */}
-        <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-3 font-mono text-xs">
-          <div>
-            <span className="block text-[9px] uppercase text-[#8C98B0]">
-              {locale === 'zh-HK' ? '今日支付' : 'TODAY'}
+        {/* Architectural Numeric Bar */}
+        <div className="mt-6 grid grid-cols-3 divide-x divide-white/10 border border-white/12 bg-[#131720] font-mono">
+          <div className="p-3.5">
+            <span className="block text-[9px] uppercase tracking-wider text-[#7D889F]">
+              {locale === 'zh-HK' ? '今日支付' : 'DEPOSIT TODAY'}
             </span>
-            <span className="mt-0.5 block text-base font-semibold text-[#F0B0BC]">
+            <span className="mt-1 block text-lg font-medium text-[#F0B2BD]">
               {formatHkd(DEPOSIT_AMOUNT_HKD)}
             </span>
           </div>
-          <div>
-            <span className="block text-[9px] uppercase text-[#8C98B0]">
-              {locale === 'zh-HK' ? '計劃年費' : 'PLAN'}
+          <div className="p-3.5">
+            <span className="block text-[9px] uppercase tracking-wider text-[#7D889F]">
+              {locale === 'zh-HK' ? '年度計劃' : 'SELECTED TIER'}
             </span>
-            <span className="mt-0.5 block text-sm font-semibold text-white">
+            <span className="mt-1 block text-sm font-medium text-white">
               {formatHkd(selectedPlan.annualPriceHkd)} {dict.pricing.perYear}
             </span>
           </div>
-          <div>
-            <span className="block text-[9px] uppercase text-[#8C98B0]">
-              {locale === 'zh-HK' ? '啟動餘額' : 'ON LAUNCH'}
+          <div className="p-3.5">
+            <span className="block text-[9px] uppercase tracking-wider text-[#7D889F]">
+              {locale === 'zh-HK' ? '啟動時餘額' : 'ON ACTIVATION'}
             </span>
-            <span className="mt-0.5 block text-sm font-medium text-[#C8D1E2]">
+            <span className="mt-1 block text-sm font-medium text-[#C8D1E2]">
               {formatHkd(selectedPlan.remainingBalanceHkd)}
             </span>
           </div>
@@ -143,28 +141,30 @@ export function ReservationCard({
           <div
             role="status"
             data-testid="sandbox-mode-banner"
-            className="mt-4 rounded-xl border border-[#C96678]/35 bg-[#C96678]/12 px-3.5 py-2.5 font-mono text-[11px] text-[#F1C4CD]"
+            className="mt-4 border-l-2 border-[#C85C6E] bg-white/[0.03] px-3.5 py-2.5 font-mono text-[10px] text-[#D8B4BC]"
           >
-            <span className="font-semibold uppercase">{dict.reservation.sandboxBadge}</span>
-            <span className="ml-1.5 font-sans text-[#D8B4BC]">— {dict.reservation.sandboxNotice}</span>
+            <span className="font-semibold uppercase text-[#F0B2BD]">
+              {dict.reservation.sandboxBadge}
+            </span>{' '}
+            — {dict.reservation.sandboxNotice}
           </div>
         ) : null}
 
-        <form onSubmit={handleSubmit} className="mt-5 space-y-3.5" noValidate>
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="reservation-tier-select"
-                className="block font-mono text-[10px] uppercase tracking-wider text-[#9BA7BE]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E99B0]"
               >
-                {locale === 'zh-HK' ? '計劃 *' : 'PLAN *'}
+                {locale === 'zh-HK' ? '會籍計劃 *' : 'PLAN *'}
               </label>
               <select
                 id="reservation-tier-select"
                 name="tier_id"
                 value={selectedTier}
                 onChange={(e) => onSelectTier(e.target.value as TierId)}
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171C27] px-3.5 py-2.5 text-sm text-white"
+                className="mt-1.5 w-full rounded-md border border-white/15 bg-[#141924] px-3.5 py-3 text-sm text-white"
               >
                 {PLANS.map((plan) => (
                   <option key={plan.id} value={plan.id}>
@@ -177,9 +177,9 @@ export function ReservationCard({
             <div>
               <label
                 htmlFor="reservation-email"
-                className="block font-mono text-[10px] uppercase tracking-wider text-[#9BA7BE]"
+                className="block font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E99B0]"
               >
-                {locale === 'zh-HK' ? '電郵 *' : 'EMAIL *'}
+                {locale === 'zh-HK' ? '電郵地址 *' : 'EMAIL *'}
               </label>
               <input
                 id="reservation-email"
@@ -189,7 +189,7 @@ export function ReservationCard({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.reservation.emailPlaceholder}
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#171C27] px-3.5 py-2.5 text-sm text-white placeholder:text-[#6E7A91]"
+                className="mt-1.5 w-full rounded-md border border-white/15 bg-[#141924] px-3.5 py-3 text-sm text-white placeholder:text-[#657087]"
               />
             </div>
           </div>
@@ -208,7 +208,7 @@ export function ReservationCard({
           {errorMessage ? (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-[#C96678]/45 bg-[#C96678]/15 p-3 text-xs text-[#F5C6CE]"
+              className="flex items-start gap-2 rounded-md border border-[#C85C6E]/45 bg-[#C85C6E]/15 p-3 text-xs text-[#F5C6CE]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{errorMessage}</span>
@@ -218,19 +218,19 @@ export function ReservationCard({
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5E5BA6] via-[#6F68BC] to-[#C26578] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(111,104,188,0.65)] transition-all duration-200 hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+            className="te-key inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-md bg-[#F2F4F8] px-6 py-4 text-sm font-semibold text-[#0D1016] hover:bg-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             <span>
               {submitting
                 ? dict.reservation.submittingCta
                 : locale === 'zh-HK'
-                  ? '鎖定創始名額 — 支付 HK$500 可退還訂金'
+                  ? '鎖定創始名額 — HK$500 可退還訂金'
                   : 'Reserve Founding Spot — HK$500 Refundable'}
             </span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#C85C6E]" aria-hidden="true" />
           </button>
 
-          <p className="text-center font-mono text-[10px] text-[#98A4BC]">
+          <p className="font-mono text-[10px] text-[#7D889F]">
             {locale === 'zh-HK'
               ? '預售訂金 · 7 個工作天內 100% 退款 · 絕不自動扣除餘額'
               : 'Pre-launch deposit · 100% refund within 7 business days · No automatic balance charge'}
