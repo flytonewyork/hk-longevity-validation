@@ -1,0 +1,25 @@
+{
+  "task_id": "T01",
+  "title": "GitHub repository, .gitignore, .env.example, CI workflow, and labels",
+  "milestone": "M1",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M1",
+  "branch": "main",
+  "base_commit": "initial",
+  "latest_commit": "m1-init",
+  "owned_paths": [
+    ".gitignore",
+    ".env.example",
+    ".github/workflows/ci.yml"
+  ],
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:32:00Z",
+      "sha": "m1-init",
+      "summary": "Created flytonewyork/hk-longevity-validation repo, 10 milestone/status labels, .gitignore, .env.example, and CI workflow."
+    }
+  ],
+  "next_step": "Completed",
+  "blockers": []
+}

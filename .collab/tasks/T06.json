@@ -1,0 +1,22 @@
+{
+  "task_id": "T06",
+  "title": "Storage (KV + tmp fallback), telemetry aggregation, Meta CAPI/GA4 MP, and Stripe wrapper",
+  "milestone": "M2",
+  "status": "in_progress",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M2",
+  "branch": "task/T06",
+  "base_commit": "",
+  "latest_commit": "",
+  "owned_paths": [
+    "src/lib/types.ts",
+    "src/lib/utm.ts",
+    "src/lib/storage.ts",
+    "src/lib/telemetry.ts",
+    "src/lib/capi.ts",
+    "src/lib/stripe.ts"
+  ],
+  "checkpoints": [],
+  "next_step": "Complete atomic KV/file storage and telemetry/CAPI modules",
+  "blockers": []
+}

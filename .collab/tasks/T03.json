@@ -1,0 +1,27 @@
+{
+  "task_id": "T03",
+  "title": "Multi-agent concurrent handoff & checkpoint protocol (HANDOFF, TASKS, .collab, collab.mjs)",
+  "milestone": "M1",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M1",
+  "branch": "main",
+  "base_commit": "initial",
+  "latest_commit": "m1-init",
+  "owned_paths": [
+    "HANDOFF.md",
+    "TASKS.md",
+    "scripts/collab.mjs",
+    ".collab/tasks/*.json",
+    ".collab/leases/.gitkeep"
+  ],
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:32:00Z",
+      "sha": "m1-init",
+      "summary": "Implemented HANDOFF.md, TASKS.md, T01-T14 per-task JSON files, and zero-dependency scripts/collab.mjs CLI with atomic lease sync and takeover guard."
+    }
+  ],
+  "next_step": "Completed",
+  "blockers": []
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "T02",
+  "title": "Full project docs: SPEC, REGULATORY_GUARDRAILS, TELEMETRY_SCHEMA, HYPOTHESES",
+  "milestone": "M1",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M1",
+  "branch": "main",
+  "base_commit": "initial",
+  "latest_commit": "m1-init",
+  "owned_paths": [
+    "docs/SPEC.md",
+    "docs/REGULATORY_GUARDRAILS.md",
+    "docs/TELEMETRY_SCHEMA.md",
+    "docs/HYPOTHESES.md"
+  ],
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:32:00Z",
+      "sha": "m1-init",
+      "summary": "Authored docs/SPEC.md, docs/REGULATORY_GUARDRAILS.md, docs/TELEMETRY_SCHEMA.md, and docs/HYPOTHESES.md with HK UMAO/MCHK/PDPO/TDO compliance."
+    }
+  ],
+  "next_step": "Completed",
+  "blockers": []
+}

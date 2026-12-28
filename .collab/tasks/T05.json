@@ -1,0 +1,23 @@
+{
+  "task_id": "T05",
+  "title": "Shared config, plans, compliance rules, and bilingual EN/zh-HK dictionaries",
+  "milestone": "M2",
+  "status": "in_progress",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M2",
+  "branch": "task/T05",
+  "base_commit": "",
+  "latest_commit": "",
+  "owned_paths": [
+    "src/config/brand.ts",
+    "src/config/plans.ts",
+    "src/lib/compliance.ts",
+    "src/lib/i18n/types.ts",
+    "src/lib/i18n/en.ts",
+    "src/lib/i18n/zh-HK.ts",
+    "src/lib/i18n/index.ts"
+  ],
+  "checkpoints": [],
+  "next_step": "Complete EN and zh-HK dictionaries and compliance lexicon checks",
+  "blockers": []
+}

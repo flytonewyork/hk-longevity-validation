@@ -1,0 +1,23 @@
+{
+  "task_id": "T12",
+  "title": "Google Ads EN & zh-HK Search specs, negative keywords, Editor CSVs, validate & publish scripts",
+  "milestone": "M4",
+  "status": "in_progress",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M4",
+  "branch": "task/T12",
+  "base_commit": "",
+  "latest_commit": "",
+  "owned_paths": [
+    "campaigns/google/search_campaigns.en.json",
+    "campaigns/google/search_campaigns.zh-HK.json",
+    "campaigns/google/negative_keywords.json",
+    "campaigns/google/google_ads_editor_en.csv",
+    "campaigns/google/google_ads_editor_zh_hk.csv",
+    "scripts/publish_google_ads.mjs",
+    "scripts/validate_campaigns.mjs"
+  ],
+  "checkpoints": [],
+  "next_step": "Verify Google Ads weighted char-width checks, BOM CSVs, and dry-run script",
+  "blockers": []
+}

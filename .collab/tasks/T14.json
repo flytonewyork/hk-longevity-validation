@@ -1,0 +1,19 @@
+{
+  "task_id": "T14",
+  "title": "API, UTM/analytics, and bilingual React UI Vitest suites + live deployment smoke verification",
+  "milestone": "M5",
+  "status": "todo",
+  "owner_account": "",
+  "owner_agent_id": "",
+  "branch": "task/T14",
+  "base_commit": "",
+  "latest_commit": "",
+  "owned_paths": [
+    "tests/api.test.ts",
+    "tests/utm-analytics.test.ts",
+    "tests/ui.test.tsx"
+  ],
+  "checkpoints": [],
+  "next_step": "Write API, UTM/analytics, and UI tests after M2/M3 completion",
+  "blockers": []
+}

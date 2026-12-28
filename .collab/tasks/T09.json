@@ -1,0 +1,22 @@
+{
+  "task_id": "T09",
+  "title": "App Router pages: layout, landing RSC, checkout success/cancel, telemetry page",
+  "milestone": "M3",
+  "status": "todo",
+  "owner_account": "",
+  "owner_agent_id": "",
+  "branch": "task/T09",
+  "base_commit": "",
+  "latest_commit": "",
+  "owned_paths": [
+    "src/app/layout.tsx",
+    "src/app/globals.css",
+    "src/app/page.tsx",
+    "src/app/checkout/success/page.tsx",
+    "src/app/checkout/cancel/page.tsx",
+    "src/app/telemetry/page.tsx"
+  ],
+  "checkpoints": [],
+  "next_step": "Implement App Router pages with async searchParams/cookies resolution and checkout status verification",
+  "blockers": []
+}
