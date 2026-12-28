@@ -153,6 +153,19 @@ describe('API Routes, PDPO Validation, Stripe Checkout & Telemetry Integrity', (
     expect(noConsent.status).toBe(400);
     expect(((await noConsent.json()) as { error: string }).error).toBe('PDPO_CONSENT_REQUIRED');
 
+    const omittedConsent = await postWaitlist(
+      makeJsonRequest('http://localhost:3000/api/waitlist', 'POST', {
+        email: 'alex@example.hk',
+        preferred_tier: 'core',
+        locale: 'en',
+        session_id: 'sess-w1',
+      })
+    );
+    expect(omittedConsent.status).toBe(400);
+    expect(((await omittedConsent.json()) as { error: string }).error).toBe(
+      'PDPO_CONSENT_REQUIRED'
+    );
+
     const valid = await postWaitlist(
       makeJsonRequest('http://localhost:3000/api/waitlist', 'POST', {
         email: 'alex.chan@example.hk',
@@ -215,6 +228,19 @@ describe('API Routes, PDPO Validation, Stripe Checkout & Telemetry Integrity', (
     );
     expect(noConsent.status).toBe(400);
     expect(((await noConsent.json()) as { error: string }).error).toBe('PDPO_CONSENT_REQUIRED');
+
+    const omittedConsent = await postCheckout(
+      makeJsonRequest('http://localhost:3000/api/checkout', 'POST', {
+        tier_id: 'executive',
+        email: 'member@example.hk',
+        locale: 'zh-HK',
+        session_id: 'sess-c1',
+      })
+    );
+    expect(omittedConsent.status).toBe(400);
+    expect(((await omittedConsent.json()) as { error: string }).error).toBe(
+      'PDPO_CONSENT_REQUIRED'
+    );
 
     const sandboxRes = await postCheckout(
       makeJsonRequest('http://localhost:3000/api/checkout', 'POST', {

@@ -18,6 +18,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "49e07ef",
       "summary": "Passed tests/api.test.ts (6 tests), tests/utm-analytics.test.ts (3 tests), and tests/ui.test.tsx (3 tests); full 5-file 21-test suite green."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Added regression tests in tests/api.test.ts (omitted pdpo_consent -> 400 PDPO_CONSENT_REQUIRED) and tests/ui.test.tsx (SSR /privacy & /compliance rendering)."
     }
   ],
   "next_step": "Completed",

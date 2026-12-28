@@ -18,6 +18,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "db7d4a0",
       "summary": "Implemented /api/health, client-only /api/telemetry (rejecting server-authoritative events), and PII-redacted /api/telemetry/report."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Re-verified /api/health, /api/telemetry, and /api/telemetry/report alongside Gate 2 regression checks."
     }
   ],
   "next_step": "Completed",

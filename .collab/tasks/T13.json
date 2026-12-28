@@ -17,6 +17,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "49e07ef",
       "summary": "Passed tests/compliance.test.ts (5 tests) and tests/campaigns.test.ts (4 tests) verifying UMAO/MCHK/PDPO/TDO/zh-HK and RSA/BOM dry-run invariants."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Updated tests/compliance.test.ts for SSR PrivacyPageClient/CompliancePageClient components; compliance and campaign suites green."
     }
   ],
   "next_step": "Completed",

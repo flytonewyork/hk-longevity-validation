@@ -19,6 +19,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "db7d4a0",
       "summary": "Implemented PDPO-enforced waitlist, Stripe/sandbox checkout, NX status reconciliation, and Stripe webhook handler; sandbox_dry_run and unit API tests verified."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Enforced consistent 400 PDPO_CONSENT_REQUIRED response when pdpo_consent is omitted or false in /api/waitlist and /api/checkout."
     }
   ],
   "next_step": "Configure STRIPE_SECRET_KEY, NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_WEBHOOK_SECRET (plus KV_REST_API_URL/KV_REST_API_TOKEN for durable Vercel persistence) and complete >=1 live HK$500 paying conversion.",

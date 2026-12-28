@@ -1,19 +1,12 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import CompliancePage from '@/app/compliance/page';
-import PrivacyPage from '@/app/privacy/page';
+import { CompliancePageClient } from '@/components/CompliancePageClient';
 import { LandingPageClient } from '@/components/LandingPageClient';
-
-let mockSearchParams = new URLSearchParams();
-
-vi.mock('next/navigation', () => ({
-  useSearchParams: () => mockSearchParams,
-}));
+import { PrivacyPageClient } from '@/components/PrivacyPageClient';
 
 describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
   beforeEach(() => {
-    mockSearchParams = new URLSearchParams();
     window.sessionStorage.clear();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) }));
   });
@@ -93,9 +86,10 @@ describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
     expect(umaoBlock?.textContent).toContain('並不構成醫療診斷');
   });
 
-  it('renders PrivacyPage and CompliancePage in both EN and zh-HK', () => {
-    mockSearchParams = new URLSearchParams('lang=en&tier=core');
-    const { unmount: unmountPrivacyEn } = render(<PrivacyPage />);
+  it('renders PrivacyPageClient and CompliancePageClient in both EN and zh-HK', () => {
+    const { unmount: unmountPrivacyEn } = render(
+      <PrivacyPageClient initialLocale="en" initialTier="core" initialUtm={{}} />
+    );
     expect(
       screen.getByRole('heading', {
         name: /Privacy Policy & Personal Information Collection Statement/i,
@@ -104,15 +98,17 @@ describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
     expect(screen.getByText(/Direct Marketing Opt-In & Opt-Out/i)).toBeInTheDocument();
     unmountPrivacyEn();
 
-    mockSearchParams = new URLSearchParams('lang=zh-HK&tier=core');
-    const { unmount: unmountPrivacyZh } = render(<PrivacyPage />);
+    const { unmount: unmountPrivacyZh } = render(
+      <PrivacyPageClient initialLocale="zh-HK" initialTier="core" initialUtm={{}} />
+    );
     expect(
       screen.getByRole('heading', { name: /私隱政策及收集個人資料聲明/ })
     ).toBeInTheDocument();
     unmountPrivacyZh();
 
-    mockSearchParams = new URLSearchParams('lang=en');
-    const { unmount: unmountComplianceEn } = render(<CompliancePage />);
+    const { unmount: unmountComplianceEn } = render(
+      <CompliancePageClient initialLocale="en" initialTier={null} initialUtm={{}} />
+    );
     expect(
       screen.getByRole('heading', {
         name: /Regulatory Disclaimers, Early-Access Scope & Refund Terms/i,
@@ -121,8 +117,9 @@ describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
     expect(document.querySelector('[data-disclaimer="umao"]')).not.toBeNull();
     unmountComplianceEn();
 
-    mockSearchParams = new URLSearchParams('lang=zh-HK');
-    render(<CompliancePage />);
+    render(
+      <CompliancePageClient initialLocale="zh-HK" initialTier={null} initialUtm={{}} />
+    );
     expect(
       screen.getByRole('heading', { name: /監管免責聲明、先導體驗範圍及退款條款/ })
     ).toBeInTheDocument();

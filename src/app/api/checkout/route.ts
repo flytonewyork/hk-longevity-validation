@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
   if (
     body !== null &&
     typeof body === 'object' &&
-    'pdpo_consent' in body &&
+    !Array.isArray(body) &&
     (body as Record<string, unknown>).pdpo_consent !== true
   ) {
     return NextResponse.json(

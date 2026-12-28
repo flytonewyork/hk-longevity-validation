@@ -7,7 +7,7 @@
   "owner_agent_id": "Implementer-M4",
   "branch": "main",
   "base_commit": "c1c1d16",
-  "latest_commit": "9fdb1dd",
+  "latest_commit": "cb8eeff",
   "owned_paths": [
     "campaigns/google/search_campaigns.en.json",
     "campaigns/google/search_campaigns.zh-HK.json",
@@ -25,7 +25,7 @@
     },
     {
       "ts": "2026-12-28T09:47:00Z",
-      "sha": "pending-push",
+      "sha": "cb8eeff",
       "summary": "Expanded Google Search EN/zh-HK campaigns & Editor CSVs with subtle 2027 Baseline ad group (120 headlines, 48 descriptions, 50 CSV rows); --dry-run re-verified."
     }
   ],

@@ -18,6 +18,8 @@
     "src/components/PdpoPicsBox.tsx",
     "src/components/ComplianceFooter.tsx",
     "src/components/TelemetryDashboard.tsx",
+    "src/components/PrivacyPageClient.tsx",
+    "src/components/CompliancePageClient.tsx",
     "src/lib/analytics.ts"
   ],
   "checkpoints": [
@@ -25,6 +27,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "db7d4a0",
       "summary": "Implemented bilingual EN/zh-HK components, unchecked-by-default PDPO PICS controls, interactive pricing/reservation/waitlist flows, and gated pixel/gtag instrumentation."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Extracted PrivacyPageClient.tsx and CompliancePageClient.tsx to support SSR rendering of /privacy and /compliance."
     }
   ],
   "next_step": "Completed",

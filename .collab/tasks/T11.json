@@ -7,7 +7,7 @@
   "owner_agent_id": "Implementer-M4",
   "branch": "main",
   "base_commit": "c1c1d16",
-  "latest_commit": "9fdb1dd",
+  "latest_commit": "cb8eeff",
   "owned_paths": [
     "campaigns/README.md",
     "campaigns/meta/campaigns.en.json",
@@ -24,7 +24,7 @@
     },
     {
       "ts": "2026-12-28T09:47:00Z",
-      "sha": "pending-push",
+      "sha": "cb8eeff",
       "summary": "Updated campaigns/README.md and Meta EN/zh-HK copy with subtle 2027 Baseline creative alignment; --dry-run re-verified."
     }
   ],

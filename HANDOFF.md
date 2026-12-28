@@ -25,8 +25,8 @@
 ## 3. Current Milestone Status (2026-12-28 HKT)
 - **M1 (`T01`–`T03`)**: `done` (`c1c1d16` + `docs/GTM_PLAYBOOK.md` sync) — Repo, CI, HK compliance docs, GTM playbook, and `.collab/` protocol.
 - **M2 (`T04`–`T06`)**: `done` (`bf8ccef` + subtle 2027 Baseline i18n polish) — Next.js 15 scaffold, config, `en`/`zh-HK` i18n, KV/tmp storage, telemetry/CAPI.
-- **M3 (`T07`, `T09`, `T10`)**: `done` (`db7d4a0`) — Health/telemetry APIs, bilingual UI (`/`, `/privacy`, `/compliance`, `/telemetry`), checkout pages.
-- **M3 (`T08`)**: `blocked` (`db7d4a0`) — Waitlist, Stripe/sandbox checkout, status & webhook code verified; live charge blocked on `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` (+ optional `KV_REST_API_*` for durable Vercel persistence).
-- **M4 (`T11`–`T12`)**: `blocked` (`9fdb1dd` + 2027 Baseline ad variants) — Meta & Google Ads EN/`zh-HK` specs (120 RSA headlines, 48 descriptions, 50 CSV rows) & `--dry-run` verified; live publish blocked on `META_*` and `GOOGLE_ADS_*` credentials (or interactive execution via local `Muse.app`/Chrome).
-- **M5 (`T13`–`T14`)**: `done` (`49e07ef`) — All 5 Vitest suites (21 tests), `lint`, `typecheck`, `campaigns:dry-run`, and `next build` passed.
+- **M3 (`T07`, `T09`, `T10`)**: `done` (`db7d4a0` + Gate 2 SSR fix) — Health/telemetry APIs, bilingual SSR UI (`/`, `/privacy`, `/compliance`, `/telemetry`), checkout pages.
+- **M3 (`T08`)**: `blocked` (`db7d4a0` + PDPO fix) — Waitlist, Stripe/sandbox checkout (`PDPO_CONSENT_REQUIRED` enforced even when omitted), status & webhook code verified; live charge blocked on `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` (+ optional `KV_REST_API_*` for durable Vercel persistence).
+- **M4 (`T11`–`T12`)**: `blocked` (`9fdb1dd` + `cb8eeff`) — Meta & Google Ads EN/`zh-HK` specs (120 RSA headlines, 48 descriptions, 50 CSV rows) & `--dry-run` verified; live publish blocked on `META_*` and `GOOGLE_ADS_*` credentials (or interactive execution via local `Muse.app`/Chrome).
+- **M5 (`T13`–`T14`)**: `done` (`49e07ef` + Gate 2 regressions) — All 5 Vitest suites, `lint`, `typecheck`, `campaigns:dry-run`, and `next build` passed.
 - **Vercel Production Deploy**: Pending external step — global `vercel 28.18.1` failed during upload (`Cannot read properties of undefined (reading 'includes')`); `npx vercel@latest deploy --prod --yes` requires user approval (`npm i -g vercel@latest` or Vercel Git integration deploy).

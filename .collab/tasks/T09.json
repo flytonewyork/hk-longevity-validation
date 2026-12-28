@@ -23,6 +23,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "db7d4a0",
       "summary": "Implemented App Router pages with async searchParams/cookies resolution, verified checkout status reconciliation, compliance/privacy pages, and telemetry dashboard page."
+    },
+    {
+      "ts": "2026-12-28T09:54:00Z",
+      "sha": "gate2-fix",
+      "summary": "Refactored /privacy and /compliance into async Server Components passing synchronous locale props to client components for clean SSR."
     }
   ],
   "next_step": "Completed",

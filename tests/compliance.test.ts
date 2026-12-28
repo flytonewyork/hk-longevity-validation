@@ -126,6 +126,8 @@ describe('Hong Kong Regulatory Compliance (UMAO, MCHK, TDO, PDPO, zh-HK)', () =>
 
     expect(allTsxFiles.some((f) => f.endsWith('src/app/privacy/page.tsx'))).toBe(true);
     expect(allTsxFiles.some((f) => f.endsWith('src/app/compliance/page.tsx'))).toBe(true);
+    expect(allTsxFiles.some((f) => f.endsWith('src/components/PrivacyPageClient.tsx'))).toBe(true);
+    expect(allTsxFiles.some((f) => f.endsWith('src/components/CompliancePageClient.tsx'))).toBe(true);
 
     for (const filePath of allTsxFiles) {
       const content = fs.readFileSync(filePath, 'utf8');
