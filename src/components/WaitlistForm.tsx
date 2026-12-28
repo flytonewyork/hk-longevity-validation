@@ -102,16 +102,16 @@ export function WaitlistForm({
     <div
       id="waitlist"
       aria-labelledby="waitlist-heading"
-      className="flex h-full flex-col justify-between rounded-3xl border border-[#DCE2EC] bg-white p-7 text-[#161922] shadow-[0_14px_38px_-24px_rgba(22,25,34,0.12)] sm:p-9"
+      className="flex h-full flex-col justify-between rounded-3xl border border-[#EAE0D5] bg-[#FAF4EC] p-7 text-[#1F1A17] sm:p-9"
     >
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5A589C]">
+        <span className="inline-block rounded-full bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#5C534C]">
           {locale === 'zh-HK' ? '免費候補名單' : 'Priority Waitlist'}
-        </p>
+        </span>
 
         <h2
           id="waitlist-heading"
-          className="font-editorial mt-2 text-3xl font-normal tracking-[-0.02em] text-[#161922]"
+          className="mt-3 text-2xl font-bold tracking-tight text-[#1F1A17]"
         >
           {locale === 'zh-HK' ? '暫不付訂？先留電郵' : 'Prefer to join without a deposit?'}
         </h2>
@@ -120,26 +120,26 @@ export function WaitlistForm({
           <div
             role="status"
             data-testid="waitlist-success"
-            className="mt-6 rounded-2xl border border-[#5A589C]/30 bg-[#5A589C]/8 p-5"
+            className="mt-6 rounded-2xl border border-[#EA580C]/30 bg-white p-5"
           >
             <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#5A589C]" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#EA580C]" aria-hidden="true" />
               <div>
-                <h3 className="text-sm font-semibold text-[#161922]">
+                <h3 className="text-base font-bold text-[#1F1A17]">
                   {dict.waitlist.successTitle}
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#525B6D]">
+                <p className="mt-1 text-sm leading-relaxed text-[#5C534C]">
                   {dict.waitlist.successBody}
                 </p>
               </div>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-3.5" noValidate>
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <div>
               <label
                 htmlFor="waitlist-email"
-                className="block text-xs font-medium text-[#3F4859]"
+                className="block text-sm font-semibold text-[#3D3530]"
               >
                 {dict.waitlist.emailLabel} *
               </label>
@@ -151,7 +151,7 @@ export function WaitlistForm({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={dict.waitlist.emailPlaceholder}
-                className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922] placeholder:text-[#8E99AD]"
+                className="mt-1.5 w-full rounded-xl border border-[#DFD4C8] bg-white px-3.5 py-2.5 text-sm text-[#1F1A17] placeholder:text-[#9A8F86]"
               />
             </div>
 
@@ -159,7 +159,7 @@ export function WaitlistForm({
               <div>
                 <label
                   htmlFor="waitlist-tier"
-                  className="block text-xs font-medium text-[#3F4859]"
+                  className="block text-sm font-semibold text-[#3D3530]"
                 >
                   {dict.waitlist.preferredTierLabel} *
                 </label>
@@ -172,7 +172,7 @@ export function WaitlistForm({
                     setPreferredTier(next);
                     onSelectTier?.(next);
                   }}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+                  className="mt-1.5 w-full rounded-xl border border-[#DFD4C8] bg-white px-3.5 py-2.5 text-sm text-[#1F1A17]"
                 >
                   {PLANS.map((plan) => (
                     <option key={plan.id} value={plan.id}>
@@ -185,7 +185,7 @@ export function WaitlistForm({
               <div>
                 <label
                   htmlFor="waitlist-district"
-                  className="block text-xs font-medium text-[#3F4859]"
+                  className="block text-sm font-semibold text-[#3D3530]"
                 >
                   {dict.waitlist.districtLabel}
                 </label>
@@ -194,7 +194,7 @@ export function WaitlistForm({
                   name="district_hk"
                   value={districtHk}
                   onChange={(e) => setDistrictHk(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+                  className="mt-1.5 w-full rounded-xl border border-[#DFD4C8] bg-white px-3.5 py-2.5 text-sm text-[#1F1A17]"
                 >
                   <option value="">{dict.waitlist.districtPlaceholder}</option>
                   {dict.waitlist.districtOptions.map((district) => (
@@ -210,7 +210,7 @@ export function WaitlistForm({
               <div>
                 <label
                   htmlFor="waitlist-age-band"
-                  className="block text-xs font-medium text-[#3F4859]"
+                  className="block text-sm font-semibold text-[#3D3530]"
                 >
                   {dict.waitlist.ageBandLabel}
                 </label>
@@ -219,7 +219,7 @@ export function WaitlistForm({
                   name="age_band"
                   value={ageBand}
                   onChange={(e) => setAgeBand(e.target.value as AgeBand | '')}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+                  className="mt-1.5 w-full rounded-xl border border-[#DFD4C8] bg-white px-3.5 py-2.5 text-sm text-[#1F1A17]"
                 >
                   <option value="">{dict.waitlist.ageBandPlaceholder}</option>
                   {AGE_BANDS.map((band) => (
@@ -233,7 +233,7 @@ export function WaitlistForm({
               <div>
                 <label
                   htmlFor="waitlist-goal"
-                  className="block text-xs font-medium text-[#3F4859]"
+                  className="block text-sm font-semibold text-[#3D3530]"
                 >
                   {dict.waitlist.wellnessGoalLabel}
                 </label>
@@ -244,7 +244,7 @@ export function WaitlistForm({
                   value={wellnessGoal}
                   onChange={(e) => setWellnessGoal(e.target.value)}
                   placeholder={locale === 'zh-HK' ? '例如：能量、體脂、睡眠' : 'e.g. energy, VO₂ max, sleep'}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922] placeholder:text-[#8E99AD]"
+                  className="mt-1.5 w-full rounded-xl border border-[#DFD4C8] bg-white px-3.5 py-2.5 text-sm text-[#1F1A17] placeholder:text-[#9A8F86]"
                 />
               </div>
             </div>
@@ -266,7 +266,7 @@ export function WaitlistForm({
             {errorMessage ? (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl border border-[#BD6A7D]/45 bg-[#BD6A7D]/10 p-3 text-xs text-[#8E354B]"
+                className="flex items-start gap-2 rounded-xl border border-[#EA580C]/40 bg-[#FFF1E8] p-3.5 text-sm text-[#9A3412]"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{errorMessage}</span>
@@ -276,9 +276,9 @@ export function WaitlistForm({
             <button
               type="submit"
               disabled={submitting}
-              className="vela-ease inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-[#161922] bg-[#161922] px-5 py-3 text-sm font-semibold text-white hover:bg-[#5A589C] hover:border-[#5A589C] disabled:cursor-not-allowed disabled:opacity-60"
+              className="vela-ease inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-2 border-[#1F1A17] bg-white px-5 py-3.5 text-sm font-bold text-[#1F1A17] hover:bg-[#1F1A17] hover:text-white disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
+              <Send className="h-4 w-4" aria-hidden="true" />
               <span>{submitting ? dict.waitlist.submittingCta : dict.waitlist.submitCta}</span>
             </button>
           </form>

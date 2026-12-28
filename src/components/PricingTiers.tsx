@@ -67,29 +67,29 @@ export function PricingTiers({
     <section
       id="pricing"
       aria-labelledby="pricing-heading"
-      className="border-y border-[#DDE2EA] bg-[#EEF1F6]/70 py-16 sm:py-20"
+      className="border-y border-[#EDE4DA] bg-[#FAF4EC] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5A589C]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#EA580C]">
               {locale === 'zh-HK' ? '2027 創始年度計劃' : '2027 Founding Plans'}
             </p>
             <h2
               id="pricing-heading"
-              className="font-editorial mt-2 text-4xl font-normal tracking-[-0.02em] text-[#161922] sm:text-5xl"
+              className="mt-2 text-3xl font-bold tracking-tight text-[#1F1A17] sm:text-4xl"
             >
               {locale === 'zh-HK' ? '透明清晰的香港年度會籍' : 'Transparent annual membership'}
             </h2>
           </div>
-          <p className="text-sm text-[#525B6D]">
+          <p className="text-sm font-medium text-[#5C534C]">
             {locale === 'zh-HK'
               ? '今日只需 HK$500 可退還訂金 · 啟動時全額抵扣'
               : 'HK$500 refundable deposit today · Credited in full on activation'}
           </p>
         </div>
 
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {PLANS.map((plan) => {
             const isSelected = selectedTier === plan.id;
             const badgeText = plan.badge ? plan.badge[locale] : null;
@@ -101,64 +101,48 @@ export function PricingTiers({
                 data-selected={isSelected ? 'true' : 'false'}
                 className={`vela-ease flex flex-col justify-between rounded-3xl border p-7 ${
                   isSelected
-                    ? 'border-[#5A589C] bg-[#131720] text-white shadow-[0_24px_60px_-28px_rgba(19,23,32,0.55)]'
-                    : 'border-[#DCE2EC] bg-white text-[#161922] hover:border-[#5A589C]/50'
+                    ? 'border-2 border-[#EA580C] bg-white text-[#1F1A17] shadow-[0_24px_55px_-24px_rgba(234,88,12,0.28)]'
+                    : 'border-[#E7DDD2] bg-[#FFFDF9] text-[#1F1A17] hover:border-[#EA580C]/50'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-lg font-semibold tracking-tight">{plan.name[locale]}</h3>
+                    <h3 className="text-xl font-bold tracking-tight text-[#1F1A17]">
+                      {plan.name[locale]}
+                    </h3>
                     {badgeText ? (
-                      <span
-                        className={`rounded-full px-3 py-0.5 text-[11px] font-semibold ${
-                          isSelected
-                            ? 'bg-[#BD6A7D]/25 text-[#F1BBC6]'
-                            : 'bg-[#5A589C]/10 text-[#5A589C]'
-                        }`}
-                      >
+                      <span className="rounded-full bg-[#FFF1E8] px-3 py-1 text-xs font-semibold text-[#C2410C]">
                         {badgeText}
                       </span>
                     ) : null}
                   </div>
 
-                  <div className="mt-5 flex items-baseline gap-1.5 border-b border-current/10 pb-5">
-                    <span className="font-editorial text-4xl font-normal tracking-tight sm:text-5xl">
+                  <div className="mt-5 flex items-baseline gap-1.5 border-b border-[#F1E8DF] pb-5">
+                    <span className="text-4xl font-extrabold tracking-tight text-[#1F1A17]">
                       {formatHkd(plan.annualPriceHkd)}
                     </span>
-                    <span
-                      className={`text-sm ${
-                        isSelected ? 'text-[#9CA7BC]' : 'text-[#525B6D]'
-                      }`}
-                    >
+                    <span className="text-sm font-medium text-[#6B625B]">
                       {dict.pricing.perYear}
                     </span>
                   </div>
 
-                  <ul className="mt-5 space-y-3 text-sm">
+                  <ul className="mt-5 space-y-3.5 text-sm">
                     {PLAN_POINTS[plan.id][locale].map((point) => (
                       <li key={point} className="flex items-start gap-2.5">
                         <Check
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            isSelected ? 'text-[#E3A0AF]' : 'text-[#5A589C]'
-                          }`}
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#EA580C]"
                           aria-hidden="true"
                         />
-                        <span className={isSelected ? 'text-[#DCE2EE]' : 'text-[#3F4859]'}>
-                          {point}
-                        </span>
+                        <span className="text-[#3D3530]">{point}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-7 border-t border-current/10 pt-5">
-                  <p
-                    className={`mb-4 text-xs ${
-                      isSelected ? 'text-[#9CA7BC]' : 'text-[#646F82]'
-                    }`}
-                  >
+                <div className="mt-7 border-t border-[#F1E8DF] pt-5">
+                  <p className="mb-4 text-sm text-[#6B625B]">
                     {locale === 'zh-HK' ? '正式啟動時餘額' : 'Balance on activation'}:{' '}
-                    <span className="font-semibold text-current">
+                    <span className="font-bold text-[#1F1A17]">
                       {formatHkd(plan.remainingBalanceHkd)}
                     </span>
                   </p>
@@ -166,10 +150,10 @@ export function PricingTiers({
                     type="button"
                     onClick={() => onSelectTier(plan.id, plan.annualPriceHkd)}
                     aria-pressed={isSelected}
-                    className={`vela-ease w-full cursor-pointer rounded-full px-5 py-3 text-sm font-semibold ${
+                    className={`vela-ease w-full cursor-pointer rounded-full px-5 py-3.5 text-sm font-semibold ${
                       isSelected
-                        ? 'bg-white text-[#131720] hover:bg-[#F1F3F7]'
-                        : 'border border-[#CFD6E2] bg-[#F5F6F8] text-[#161922] hover:border-[#161922] hover:bg-[#161922] hover:text-white'
+                        ? 'bg-[#EA580C] text-white hover:bg-[#D14D08]'
+                        : 'border border-[#DDD0C3] bg-white text-[#1F1A17] hover:border-[#EA580C] hover:text-[#EA580C]'
                     }`}
                   >
                     {isSelected ? dict.pricing.selectedLabel : dict.pricing.selectPlanCta}

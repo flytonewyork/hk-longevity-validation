@@ -122,10 +122,15 @@ describe('Hong Kong Regulatory Compliance (UMAO, MCHK, TDO, PDPO, zh-HK)', () =>
     const pageFiles = listFilesRecursive(path.join(ROOT_DIR, 'src/app'), (p) =>
       p.endsWith('page.tsx')
     );
-    const allTsxFiles = [...componentFiles, ...pageFiles];
+    const dataFiles = listFilesRecursive(path.join(ROOT_DIR, 'src/data'), (p) =>
+      p.endsWith('.ts')
+    );
+    const allTsxFiles = [...componentFiles, ...pageFiles, ...dataFiles];
 
     expect(allTsxFiles.some((f) => f.endsWith('src/app/privacy/page.tsx'))).toBe(true);
     expect(allTsxFiles.some((f) => f.endsWith('src/app/compliance/page.tsx'))).toBe(true);
+    expect(allTsxFiles.some((f) => f.endsWith('src/app/biomarkers/page.tsx'))).toBe(true);
+    expect(allTsxFiles.some((f) => f.endsWith('src/data/hkBiomarkers.ts'))).toBe(true);
     expect(allTsxFiles.some((f) => f.endsWith('src/components/PrivacyPageClient.tsx'))).toBe(true);
     expect(allTsxFiles.some((f) => f.endsWith('src/components/CompliancePageClient.tsx'))).toBe(true);
 

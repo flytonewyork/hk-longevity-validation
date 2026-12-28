@@ -1,16 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-silver-ground: #f5f6f8;
-  --color-silver-surface: #eceff4;
-  --color-silver-border: #dde2ea;
-  --color-obsidian: #131720;
-  --color-ink: #161922;
-  --color-ink-muted: #525b6d;
-  --color-indigo-dusk: #5a589c;
-  --color-rose-slate: #bd6a7d;
+  --color-ivory: #fffdf9;
+  --color-sand: #f6f1ea;
+  --color-sand-border: #e7ded4;
+  --color-ink: #1f1a17;
+  --color-ink-muted: #5c534c;
+  --color-orange-brand: #ea580c;
+  --color-orange-bright: #f97316;
+  --color-orange-soft: #fff1e8;
 
-  --font-serif: "Instrument Serif", Georgia, "Noto Serif TC", "Songti TC", serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang HK",
     "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
@@ -22,8 +21,8 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #f5f6f8;
-  color: #161922;
+  background-color: #fffdf9;
+  color: #1f1a17;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -31,29 +30,25 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: #f5f6f8;
-  color: #161922;
+  background-color: #fffdf9;
+  color: #1f1a17;
   overflow-x: clip;
-}
-
-.font-editorial {
-  font-family: var(--font-serif);
 }
 
 .vela-ease {
   transition:
-    transform 360ms var(--ease-calm),
-    border-color 280ms var(--ease-calm),
-    background-color 280ms var(--ease-calm),
-    box-shadow 360ms var(--ease-calm),
-    opacity 280ms var(--ease-calm);
+    transform 300ms var(--ease-calm),
+    border-color 240ms var(--ease-calm),
+    background-color 240ms var(--ease-calm),
+    box-shadow 300ms var(--ease-calm),
+    color 240ms var(--ease-calm);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #5a589c;
+  outline: 2px solid #ea580c;
   outline-offset: 2px;
 }
 

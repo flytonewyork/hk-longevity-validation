@@ -30,7 +30,6 @@ export function PdpoPicsBox({
   showMarketingOptIn = false,
   marketingOptIn = false,
   onMarketingOptInChange,
-  variant = 'light',
 }: PdpoPicsBoxProps) {
   const consentId = `${idPrefix}-pdpo-consent`;
   const marketingId = `${idPrefix}-marketing-opt-in`;
@@ -41,21 +40,11 @@ export function PdpoPicsBox({
     utm,
   });
 
-  const isDark = variant === 'dark';
-
   return (
-    <div
-      className={`space-y-2.5 rounded-2xl border p-3.5 text-xs ${
-        isDark
-          ? 'border-white/10 bg-white/[0.03] text-[#C8D1E2]'
-          : 'border-[#E2E6EE] bg-[#F7F8FA] text-[#525B6D]'
-      }`}
-    >
+    <div className="space-y-3 rounded-2xl border border-[#EAE0D5] bg-[#FFFDF9] p-4 text-sm text-[#4A413B]">
       <label
         htmlFor={consentId}
-        className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
-          isDark ? 'text-[#E3E8F2]' : 'text-[#161922]'
-        }`}
+        className="flex cursor-pointer items-start gap-2.5 leading-snug text-[#1F1A17]"
       >
         <input
           id={consentId}
@@ -64,27 +53,23 @@ export function PdpoPicsBox({
           checked={pdpoConsent}
           onChange={(e) => onPdpoConsentChange(e.target.checked)}
           aria-required="true"
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#5A589C]"
+          className="mt-1 h-4 w-4 shrink-0 rounded border-[#CFC4B8] accent-[#EA580C]"
         />
         <span>
-          <span className="mr-1 font-semibold text-[#BD6A7D]">*</span>
+          <span className="mr-1 font-bold text-[#EA580C]">*</span>
           {activeLocale === 'zh-HK'
             ? '本人同意頁尾之《收集個人資料聲明》（香港法例第 486 章）。'
             : 'I agree to the PDPO (Cap. 486) Privacy & Collection Notice below.'}{' '}
           <a
             href="#pdpo-disclaimer"
-            className={`underline underline-offset-2 ${
-              isDark ? 'text-[#C6C1F2] hover:text-white' : 'text-[#5A589C] hover:text-[#161922]'
-            }`}
+            className="font-medium text-[#EA580C] underline underline-offset-2 hover:text-[#C2410C]"
           >
             {activeLocale === 'zh-HK' ? '查看聲明' : 'Read notice'}
           </a>
           {' · '}
           <Link
             href={privacyHref}
-            className={`underline underline-offset-2 ${
-              isDark ? 'text-[#9CA8BF] hover:text-white' : 'text-[#525B6D] hover:text-[#161922]'
-            }`}
+            className="text-[#5C534C] underline underline-offset-2 hover:text-[#1F1A17]"
           >
             {activeLocale === 'zh-HK' ? '完整私隱政策' : 'Full PICS'}
           </Link>
@@ -94,9 +79,7 @@ export function PdpoPicsBox({
       {showMarketingOptIn && onMarketingOptInChange ? (
         <label
           htmlFor={marketingId}
-          className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
-            isDark ? 'text-[#9FAAC0]' : 'text-[#525B6D]'
-          }`}
+          className="flex cursor-pointer items-start gap-2.5 leading-snug text-[#5C534C]"
         >
           <input
             id={marketingId}
@@ -104,7 +87,7 @@ export function PdpoPicsBox({
             type="checkbox"
             checked={marketingOptIn}
             onChange={(e) => onMarketingOptInChange(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#BD6A7D]"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-[#CFC4B8] accent-[#EA580C]"
           />
           <span>
             {activeLocale === 'zh-HK'
