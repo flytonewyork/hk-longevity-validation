@@ -65,17 +65,17 @@ export function LanguageSwitcher({
   const wrapperClass =
     variant === 'dark'
       ? 'inline-flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 backdrop-blur-md'
-      : 'inline-flex items-center rounded-full border border-[#E5D8CA] bg-white p-0.5 shadow-xs';
+      : 'inline-flex items-center rounded-full border border-[#DFDDD6] bg-white p-0.5';
 
   const activeClass =
     variant === 'dark'
-      ? 'bg-[#EA580C] text-white shadow-xs'
-      : 'bg-[#EA580C] text-white shadow-xs';
+      ? 'bg-white text-[#181A1F]'
+      : 'bg-[#181A1F] text-white';
 
   const inactiveClass =
     variant === 'dark'
-      ? 'text-[#E7DCD1] hover:text-white'
-      : 'text-[#5C534C] hover:text-[#1F1A17]';
+      ? 'text-white/75 hover:text-white'
+      : 'text-[#525660] hover:text-[#181A1F]';
 
   return (
     <div
