@@ -1,0 +1,105 @@
+{
+  "schema_version": "2026-12-v1",
+  "platform": "google_ads",
+  "brand": "維康長壽",
+  "locale": "zh-HK",
+  "campaign": {
+    "name": "velahealth_hk_zh_hk_search_longevity_2026",
+    "advertising_channel_type": "SEARCH",
+    "status": "PAUSED",
+    "budget": {
+      "name": "velahealth_hk_zh_hk_search_budget",
+      "currency": "HKD",
+      "daily_budget_hkd": 300,
+      "amount_micros": 300000000,
+      "delivery_method": "STANDARD"
+    },
+    "bidding_strategy": "MAXIMIZE_CONVERSIONS",
+    "targeting": {
+      "geo_target_constants": ["geoTargetConstants/2344"],
+      "geo_location_id": 2344,
+      "geo_label": "Hong Kong",
+      "language_constants": ["languageConstants/1018"],
+      "language_id": 1018,
+      "language_label": "zh-HK",
+      "network_settings": {
+        "target_google_search": true,
+        "target_search_network": false,
+        "target_content_network": false
+      }
+    }
+  },
+  "ad_groups": [
+    {
+      "name": "zh_hk_biomarkers_biological_age",
+      "status": "PAUSED",
+      "cpc_bid_micros": 12000000,
+      "final_url": "https://velahealth.hk/?lang=zh-HK&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_zh_hk_search_longevity_2026&utm_content=zh_hk_biomarkers_biological_age",
+      "keywords": [
+        { "text": "香港長壽健康計劃", "match_type": "EXACT" },
+        { "text": "香港長壽健康計劃", "match_type": "PHRASE" },
+        { "text": "生物標記追蹤香港", "match_type": "EXACT" },
+        { "text": "生物標記追蹤香港", "match_type": "PHRASE" },
+        { "text": "生物年齡評估香港", "match_type": "EXACT" },
+        { "text": "生物年齡評估香港", "match_type": "PHRASE" },
+        { "text": "主動健康管理計劃", "match_type": "PHRASE" }
+      ],
+      "responsive_search_ad": {
+        "status": "PAUSED",
+        "headlines": [
+          "維康長壽 香港主動健康",
+          "100+ 生物標記長期追蹤",
+          "香港生物年齡趨勢評估",
+          "專業臨床團隊審閱方案",
+          "基礎計劃 HK$2,880/年",
+          "HK$500 可退還預留按金",
+          "創始會員優先登記開放",
+          "70 至 120+ 血液標記",
+          "個人化代謝及睡眠優化",
+          "7天100%全額退款保證"
+        ],
+        "descriptions": [
+          "整合 70 至 120+ 項生物標記追蹤及生物年齡分析，由臨床團隊審閱個人優化方案。",
+          "香港創始會員候補名單現正開放，年費 HK$2,880 起，HK$500 預留按金可全額退還。",
+          "以 HK$500 可退還按金鎖定優先名額，啟動前 7 個工作天內全額退還，絕無自動扣款。",
+          "專為香港成年人而設的主動健康管理平台，持續追蹤代謝、血脂與長壽指標趨勢。"
+        ]
+      }
+    },
+    {
+      "name": "zh_hk_dexa_vo2_max",
+      "status": "PAUSED",
+      "cpc_bid_micros": 12000000,
+      "final_url": "https://velahealth.hk/?lang=zh-HK&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_zh_hk_search_longevity_2026&utm_content=zh_hk_dexa_vo2_max",
+      "keywords": [
+        { "text": "香港 DEXA 體脂骨質評估", "match_type": "EXACT" },
+        { "text": "香港 DEXA 體脂骨質評估", "match_type": "PHRASE" },
+        { "text": "香港 VO2 max 心肺測試", "match_type": "EXACT" },
+        { "text": "香港 VO2 max 心肺測試", "match_type": "PHRASE" },
+        { "text": "內臟脂肪體脂分析香港", "match_type": "PHRASE" },
+        { "text": "核心長壽計劃香港", "match_type": "PHRASE" }
+      ],
+      "responsive_search_ad": {
+        "status": "PAUSED",
+        "headlines": [
+          "香港 DEXA 及 VO2 max",
+          "維康長壽 核心長壽計劃",
+          "體脂骨質密度與心肺測試",
+          "核心計劃 HK$7,800/年",
+          "尊尚計劃 HK$16,800/年",
+          "香港合作影像及體適能中心",
+          "HK$500 可退還預留按金",
+          "內臟脂肪及有氧適能追蹤",
+          "臨床健康團隊審閱行動計劃",
+          "立即登記香港創始會員"
+        ],
+        "descriptions": [
+          "核心及尊尚計劃結合 100-120+ 生物標記與香港合作中心 DEXA 及 VO2 max 評估。",
+          "量化內臟脂肪、骨質密度與有氧能力基準，配合年度或季度個人化健康優化建議。",
+          "創始會員預先登記：HK$500 預留按金於啟動前 7 個工作天內保證 100% 退還。",
+          "透明年費由 HK$2,880 至 HK$16,800，絕不自動扣除餘額，立即加入候補名單。"
+        ]
+      }
+    }
+  ]
+}

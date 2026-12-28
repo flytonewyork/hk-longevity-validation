@@ -1,0 +1,41 @@
+{
+  "schema_version": "2026-12-v1",
+  "base_url": "https://velahealth.hk/",
+  "required_params": [
+    "lang",
+    "utm_source",
+    "utm_medium",
+    "utm_campaign",
+    "utm_content"
+  ],
+  "channels": {
+    "meta_en": {
+      "utm_source": "meta",
+      "utm_medium": "paid_social",
+      "utm_campaign": "velahealth_hk_en_longevity_validation_2026",
+      "dynamic_url_tags": "lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}",
+      "template": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content={ad_name}"
+    },
+    "meta_zh_hk": {
+      "utm_source": "meta",
+      "utm_medium": "paid_social",
+      "utm_campaign": "velahealth_hk_zh_hk_longevity_validation_2026",
+      "dynamic_url_tags": "lang=zh-HK&utm_source=meta&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_content={{ad.name}}&utm_term={{adset.name}}",
+      "template": "https://velahealth.hk/?lang=zh-HK&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_zh_hk_longevity_validation_2026&utm_content={ad_name}"
+    },
+    "google_en": {
+      "utm_source": "google",
+      "utm_medium": "cpc",
+      "utm_campaign": "velahealth_hk_en_search_longevity_2026",
+      "tracking_template": "{lpurl}?lang=en&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_en_search_longevity_2026&utm_content={adgroupid}&utm_term={keyword}",
+      "template": "https://velahealth.hk/?lang=en&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_en_search_longevity_2026&utm_content={ad_group_slug}&utm_term={keyword_slug}"
+    },
+    "google_zh_hk": {
+      "utm_source": "google",
+      "utm_medium": "cpc",
+      "utm_campaign": "velahealth_hk_zh_hk_search_longevity_2026",
+      "tracking_template": "{lpurl}?lang=zh-HK&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_zh_hk_search_longevity_2026&utm_content={adgroupid}&utm_term={keyword}",
+      "template": "https://velahealth.hk/?lang=zh-HK&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_zh_hk_search_longevity_2026&utm_content={ad_group_slug}&utm_term={keyword_slug}"
+    }
+  }
+}

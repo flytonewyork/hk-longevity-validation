@@ -1,0 +1,85 @@
+{
+  "schema_version": "2026-12-v1",
+  "platform": "meta",
+  "brand": "VelaHealth HK",
+  "locale": "en",
+  "creative_direction": {
+    "aesthetic": "new tech age, cutting edge, relaxed, effortless, approachable",
+    "palette": {
+      "silver_slate_light": ["#F3F5F8", "#E7EBF2"],
+      "obsidian_slate_dark": ["#0E1117", "#141923"],
+      "twilight_indigo_plum": ["#5A589C", "#6E63B5", "#8A6FB8"],
+      "rose_slate_accent": ["#C26D82", "#B56576"],
+      "avoid": ["#1877F2"]
+    },
+    "motion": "Calm kinetic typography and slow-drifting silver-indigo/rose-slate ambient radial mesh; smooth decelerating curves (cubic-bezier(0.22, 1, 0.36, 1)) with generous whitespace and zero jarring flashes.",
+    "visual_notes": "Clean editorial biomarker cards and active HK lifestyle imagery; avoid bright Meta royal blue and sterile hospital tropes."
+  },
+  "campaign": {
+    "name": "velahealth_hk_en_longevity_validation_2026",
+    "objective": "OUTCOME_LEADS",
+    "status": "PAUSED",
+    "special_ad_categories": [],
+    "buying_type": "AUCTION"
+  },
+  "ad_set": {
+    "name": "hk_en_28_60_longevity_early_access",
+    "status": "PAUSED",
+    "currency": "HKD",
+    "daily_budget_hkd": 250,
+    "daily_budget": 25000,
+    "billing_event": "IMPRESSIONS",
+    "optimization_goal": "OFFSITE_CONVERSIONS",
+    "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+    "promoted_object": {
+      "custom_event_type": "LEAD"
+    },
+    "targeting": {
+      "geo_locations": {
+        "countries": ["HK"]
+      },
+      "age_min": 28,
+      "age_max": 60,
+      "locales": [6],
+      "language_label": "en",
+      "publisher_platforms": ["facebook", "instagram"],
+      "facebook_positions": ["feed"],
+      "instagram_positions": ["stream", "reels", "story"]
+    }
+  },
+  "ads": [
+    {
+      "name": "en_v1_biomarkers_dexa",
+      "status": "PAUSED",
+      "creative": {
+        "primary_text": "Go beyond annual basic checkups in Hong Kong. VelaHealth HK brings together 70 to 120+ biomarker panels, DEXA body composition & bone density scans, VO2 max fitness benchmarks, and clinician-reviewed wellness action plans in one longitudinal dashboard. Founding Cohort early access is now open from HK$2,880/yr.",
+        "headline": "Preventative Longevity & Biomarkers HK",
+        "description": "100+ biomarkers, DEXA & VO2 max. Founding HK$500 refundable deposit.",
+        "call_to_action": "LEARN_MORE",
+        "link_url": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content=en_v1_biomarkers_dexa"
+      }
+    },
+    {
+      "name": "en_v2_biological_age",
+      "status": "PAUSED",
+      "creative": {
+        "primary_text": "Track your biological age trajectory over time, not just single-day snapshots. Explore Core Longevity (HK$7,800/yr) with 100+ blood & metabolic biomarkers twice yearly plus DEXA and VO2 max testing through Hong Kong partner centres, guided by our clinical wellness team.",
+        "headline": "Track Biological Age & Metabolic Fitness",
+        "description": "Pre-launch waitlist open in HK. Plans HK$2,880-HK$16,800/yr.",
+        "call_to_action": "SIGN_UP",
+        "link_url": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content=en_v2_biological_age"
+      }
+    },
+    {
+      "name": "en_v3_founding_deposit",
+      "status": "PAUSED",
+      "creative": {
+        "primary_text": "Reserve priority onboarding for VelaHealth HK's Founding Cohort with a HK$500 refundable reservation deposit—100% refundable within 7 business days upon request before activation, with zero automatic balance charge. Built for Hong Kong adults investing in proactive wellness optimization.",
+        "headline": "Founding Cohort Early Access — HK$500",
+        "description": "100% refundable deposit. Join the HK longevity waitlist today.",
+        "call_to_action": "SIGN_UP",
+        "link_url": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content=en_v3_founding_deposit"
+      }
+    }
+  ]
+}
