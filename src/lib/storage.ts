@@ -33,8 +33,12 @@ const EMPTY_LOCAL_STORE: LocalStoreShape = {
 let localWriteQueue: Promise<unknown> = Promise.resolve();
 
 function getKvCredentials(): { url: string; token: string } | null {
-  const url = process.env.KV_REST_API_URL?.trim();
-  const token = process.env.KV_REST_API_TOKEN?.trim();
+  const url =
+    process.env.KV_REST_API_URL?.trim() ||
+    process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token =
+    process.env.KV_REST_API_TOKEN?.trim() ||
+    process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
   if (url && token) {
     return { url: url.replace(/\/+$/, ''), token };
   }
@@ -55,7 +59,7 @@ export function getStorageInfo(): StorageInfo {
       storage_backend: 'file',
       storage_durable: false,
       storage_warning:
-        'KV_REST_API_URL / KV_REST_API_TOKEN are not configured on Vercel. Telemetry and reservations are stored in ephemeral /tmp storage and will not persist reliably across serverless cold starts or instances.',
+        'KV_REST_API_URL / UPSTASH_REDIS_REST_URL are not configured on Vercel. Telemetry and reservations are stored in ephemeral /tmp storage and will not persist reliably across serverless cold starts or instances.',
     };
   }
 

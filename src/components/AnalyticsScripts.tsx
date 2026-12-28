@@ -5,6 +5,7 @@ import Script from 'next/script';
 const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || '';
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || '';
 const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim() || '';
+const ENABLE_VERCEL_ANALYTICS = process.env.NODE_ENV === 'production';
 
 export function AnalyticsScripts() {
   const primaryGtagId = GA_MEASUREMENT_ID || GOOGLE_ADS_ID;
@@ -14,6 +15,15 @@ export function AnalyticsScripts() {
       <Script id="vela-datalayer-init" strategy="afterInteractive">
         {`window.dataLayer = window.dataLayer || [];`}
       </Script>
+
+      {ENABLE_VERCEL_ANALYTICS ? (
+        <>
+          <Script id="vela-vercel-analytics-init" strategy="afterInteractive">
+            {`window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };`}
+          </Script>
+          <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        </>
+      ) : null}
 
       {primaryGtagId ? (
         <>

@@ -7,6 +7,7 @@ declare global {
     dataLayer?: Array<Record<string, unknown>>;
     fbq?: (...args: unknown[]) => void;
     gtag?: (...args: unknown[]) => void;
+    va?: (...args: unknown[]) => void;
   }
 }
 
@@ -75,6 +76,16 @@ function safeGtag(...args: unknown[]): void {
       window.gtag(...args);
     } catch {
       // Ignore gtag runtime errors when blocked by browser extensions
+    }
+  }
+}
+
+function safeVa(name: string, data?: Record<string, string | number | boolean>): void {
+  if (typeof window !== 'undefined' && typeof window.va === 'function') {
+    try {
+      window.va('event', data ? { name, data } : { name });
+    } catch {
+      // Ignore Vercel Analytics runtime errors
     }
   }
 }
@@ -183,6 +194,12 @@ export function trackTierSelected(input: {
     ],
   });
 
+  safeVa('tier_selected', {
+    tier: input.tierId,
+    locale: input.locale,
+    annual_price_hkd: input.annualPriceHkd,
+  });
+
   postClientTelemetry({
     event_name: 'tier_selected',
     session_id: sessionId,
@@ -213,6 +230,11 @@ export function trackWaitlistSubmitted(input: {
 
   safeGtag('event', 'generate_lead', {
     tier_id: input.tierId,
+    locale: input.locale,
+  });
+
+  safeVa('waitlist_submitted', {
+    tier: input.tierId,
     locale: input.locale,
   });
 }
@@ -249,6 +271,12 @@ export function trackCheckoutInitiated(input: {
         price: value,
       },
     ],
+  });
+
+  safeVa('checkout_initiated', {
+    tier: input.tierId,
+    locale: input.locale,
+    deposit_hkd: value,
   });
 }
 
@@ -306,6 +334,12 @@ export function trackVerifiedPurchase(input: {
         price: value,
       },
     ],
+  });
+
+  safeVa('deposit_completed_live', {
+    tier: input.tierId,
+    locale: input.locale,
+    amount_hkd: value,
   });
 
   const adsId = process.env.NEXT_PUBLIC_GOOGLE_ADS_ID?.trim();
