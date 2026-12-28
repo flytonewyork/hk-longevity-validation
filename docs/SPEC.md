@@ -7,20 +7,18 @@
 
 ---
 
-## 1. Product Positioning & Value Proposition
+## 1. Product Positioning, Pricing & GTM Principles
 
-- **Configurable Brand Identity**: Centralized in `src/config/brand.ts` (default EN: **VelaHealth HK**, `zh-HK`: **維康長壽**, support: `support@velahealth.hk`, privacy: `privacy@velahealth.hk`).
-- **Positioning**: A Hong Kong preventative health optimization and longevity membership platform for adults seeking proactive biomarker intelligence, DEXA body composition & bone density insights, VO₂ max cardiorespiratory fitness benchmarking, biological age estimation, longitudinal trend tracking, and clinician-reviewed wellness action plans.
+### 1.1 Brand Positioning (Configurable Identity)
+- **Default Brand Name**: **VelaHealth HK** / **維康長壽** (centralized in `src/config/brand.ts` so brand name, support/privacy emails, and domain are one-line configurable).
+- **Value Proposition**: A Hong Kong preventative health optimization and longevity membership platform for adults seeking proactive biomarker intelligence, DEXA body composition & bone density insights, VO₂ max cardiorespiratory fitness benchmarking, biological age estimation, longitudinal trend tracking, and clinician-reviewed wellness action plans.
 - **Core Capabilities**:
   1. **70–120+ Biomarker Panels**: Blood, metabolic, lipid, hormone, micronutrient, and inflammation markers tracked longitudinally over time.
   2. **DEXA & VO₂ Max Functional Assessments**: Body composition, visceral adipose metrics, bone mineral metrics, and aerobic capacity benchmarking coordinated via Hong Kong partner laboratories and fitness/imaging centres.
   3. **Biological Age & Longitudinal Dashboard**: Multi-timepoint trajectory scoring against age- and sex-adjusted wellness reference ranges.
   4. **Clinician-Reviewed Wellness Action Plans**: Personalized nutrition, sleep, exercise, supplementation, and re-testing roadmaps reviewed by an institutional clinical wellness team (no named individual HK physicians).
 
----
-
-## 2. Tiered Annual Membership Plans (HKD 2,500–18,000/yr)
-
+### 1.2 Tiered Annual Membership Plans (HKD 2,500–18,000/yr)
 All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing framing and **pre-launch founding-member status**:
 
 | `tier_id` | EN Name | `zh-HK` Name | Annual Price (HKD) | Biomarker Scope | Functional Testing | Wellness Plan Cadence |
@@ -29,20 +27,27 @@ All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing frami
 | `core` | **Core Longevity** *(Recommended)* | **核心長壽計劃** *(建議之選)* | **HK$7,800 / yr** | 100+ comprehensive biomarkers (2× / yr) | 1× DEXA + 1× VO₂ max / yr | Semi-annual clinician-reviewed plan + longitudinal trends |
 | `executive` | **Executive** | **尊尚全方位計劃** | **HK$16,800 / yr** | 120+ comprehensive & specialty biomarkers (up to 4× / yr) | 2× DEXA + 2× VO₂ max / yr | Quarterly clinician-reviewed strategy + priority scheduling |
 
-### 2.1 Founding-Member Refundable Reservation Deposit & Early-Access Scope
+### 1.3 Founding-Member Refundable Reservation Deposit & Subtle 2027 Baseline Framing
 - **Deposit Amount**: **HK$500** (`50000` HKD cents).
+- **Subtle 2027 New Year Baseline Founding Cohort Framing** *(Editorial, Understated — Zero Gimmicks)*:
+  - Timed quietly for the 2026–2027 turn-of-year window (`"Founding Cohort · 2027 Baseline"` / `「創始會員 · 2027 健康基準」`), inviting prospective members to establish their 2027 longevity baseline and lock in founding-tier annual rates.
+  - **Restraint & TDO Rule**: No loud promotional banners, no flashing badges, no countdown timers, and no fabricated scarcity claims.
 - **Pre-Launch Founding Cohort Disclosure** (displayed on pricing, waitlist, and checkout):
   - VelaHealth HK is validating and onboarding its **Founding Cohort (Pre-Launch Early Access)**.
-  - Paying HK$500 reserves priority cohort onboarding and credits HK$500 toward the selected annual tier upon activation.
+  - Paying HK$500 reserves priority cohort onboarding, locks in founding-tier pricing for 2027, and credits HK$500 toward the selected annual tier upon activation.
   - **No Automatic Balance Charge**: Paying the HK$500 deposit does **not** authorize automatic charging of the remaining annual balance (`HK$2,380` / `HK$7,300` / `HK$16,300`); remaining balances are invoiced only upon explicit member confirmation at cohort activation.
   - **No Immediate Clinical Fulfillment**: No blood draw, DEXA scan, VO₂ max assessment, or clinical consultation is delivered at checkout.
   - **100% Refund Guarantee**: Full HK$500 refund to the original payment method within **7 business days** on email request to `support@velahealth.hk` prior to membership activation (or automatically if the cohort does not proceed).
 
+### 1.4 Distribution-First / Market-Probing Principle
+- **No Premature Clinical Build**: Zero EHR, laboratory LIS/HL7 integration, or patient-portal code is built until GTM distribution channels and HK demand hypotheses (H1–H4 + >= 1 live paying HK$500 reservation) are validated.
+- See `docs/GTM_PLAYBOOK.md` for Paid Search, Paid Social, HK organic/B2B distribution probes, and the automated compliant prompt-hacking workflow.
+
 ---
 
-## 3. System Architecture
+## 2. System Architecture
 
-### 3.1 Stack
+### 2.1 Stack
 - **Web App**: Next.js 15 (App Router, `src/`), React 19, TypeScript (`strict: true`), Tailwind CSS, Zod validation, official `stripe` Node SDK (dynamically activated only when `STRIPE_SECRET_KEY` is configured).
 - **Testing**: Vitest + `@testing-library/react` + `jsdom` (unit, API, HK regulatory compliance, React UI, and campaign dry-run validation).
 - **Bilingual Routing (`en` | `zh-HK`)**:
@@ -50,13 +55,19 @@ All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing frami
   - Language switcher preserves all `utm_*` and `tier` query parameters, updates `vela_lang`, and sets `<html lang="en">` or `<html lang="zh-HK">`.
   - All `zh-HK` copy uses native Hong Kong Traditional Chinese (zero Simplified-only characters).
 
-### 3.2 Routes & Pages
-- `/`: Bilingual validation landing page (`src/app/page.tsx` async Server Component passing synchronous props to `src/components/LandingPageClient.tsx`): hero, 4 platform pillars, interactive tier selector, HK$500 refundable reservation card & pre-checkout form, waitlist & qualification form, FAQ, and compliance footer (`data-disclaimer="umao"`).
+### 2.2 Routes & Pages
+- `/`: Bilingual validation landing page (`src/app/page.tsx` async Server Component passing synchronous props to `src/components/LandingPageClient.tsx`): hero with tech-native AI-assisted longitudinal synthesis cues (never autonomous medical decision-making), 4 platform pillars, interactive tier selector, HK$500 refundable reservation card & pre-checkout form, waitlist & qualification form, FAQ, and compliance footer (`data-disclaimer="umao"`).
+- `/privacy`: Dedicated live bilingual (`en` / `zh-HK`) PDPO (Cap. 486) Privacy Policy & PICS page linked visibly from the header, `PdpoPicsBox`, and `ComplianceFooter`.
+- `/compliance`: Dedicated live bilingual (`en` / `zh-HK`) Regulatory Disclosures page covering UMAO (Cap. 231), MCHK ethical rules, and TDO (Cap. 362) pre-launch/refund terms, linked visibly from the header and `ComplianceFooter`.
 - `/checkout/success`: Reconciles `session_id` via `GET /api/checkout/status?session_id=...` before confirming live paid status; fires client `Purchase` / `purchase` / Google Ads `conversion` only when `verified && status === 'paid'` with `sessionStorage` deduplication (`vela_purchase_tracked:<stripe_session_id>`). Displays distinct badge for `sandbox_dry_run` vs `live_stripe`.
 - `/checkout/cancel`: Bilingual return route preserving `utm_*`, `lang`, and `tier`.
 - `/telemetry`: `noindex, nofollow` dashboard reading `GET /api/telemetry/report` to display funnel counts, conversion rates vs H1–H4, UTM breakdown, tier intent distribution, recent sanitized events, `storage_warning` banner when `storage_durable === false`, and integration readiness matrix.
 
-### 3.3 Storage & Atomic KV Contract (`src/lib/storage.ts`)
+### 2.3 Design & Motion Direction (Silver-Slate + Dusk-Indigo Kinetic Aesthetic)
+- **Palette**: Cool silver-slate ground/surfaces (`#F3F5F8` / `#E7EBF2` paired with deep obsidian-slate `#0E1117` / `#141923`), brushed titanium hairlines (`rgba(196, 206, 224, 0.22)`), and muted **reddish-blue / twilight indigo-plum** (`#5A589C`, `#6E63B5`, `#8A6FB8`) with warm **rose-slate** (`#C26D82`, `#B56576`) accents — strictly avoiding Meta royal blue (`#1877F2`).
+- **Motion**: Smooth decelerating `cubic-bezier(0.22, 1, 0.36, 1)` transitions, subtle drifting radial mesh glow honoring `@media (prefers-reduced-motion: reduce)`, interactive biomarker/biological-age preview widget, and zero blinking/countdown gimmicks.
+
+### 2.4 Storage & Atomic KV Contract (`src/lib/storage.ts`)
 - **KV Mode** (`KV_REST_API_URL` & `KV_REST_API_TOKEN` configured):
   - `LPUSH events:list <json>` + `LTRIM events:list 0 4999` + `LRANGE events:list 0 -1`.
   - `SET lead:<lead_id> <json>` + `SADD leads:ids <lead_id>`.
@@ -66,7 +77,7 @@ All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing frami
   - Uses `path.join(os.tmpdir(), 'hk_longevity_store.json')` when `process.env.VERCEL` is set (avoiding `EROFS`), and `.data/store.json` locally.
   - Reports `storage_durable: false` and non-null `storage_warning` on Vercel without KV; `storage_durable: true` when using KV or local dev.
 
-### 3.4 API Endpoints
+### 2.5 API Endpoints
 - `GET /api/health` -> `{ ok: true, service: 'hk-longevity-validation', timestamp }`
 - `POST /api/telemetry` -> Accepts **only** client discovery events (`page_view`, `tier_selected`); rejects server-authoritative events with `400 SERVER_AUTHORITATIVE_EVENT`.
 - `GET /api/telemetry/report` -> Aggregated funnel metrics, conversion rates, breakdowns, integration readiness, storage status, and sanitized recent events (zero raw PII or consent timestamps).
@@ -77,12 +88,10 @@ All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing frami
 
 ---
 
-## 4. Regulatory Compliance Summary
+## 3. Regulatory Compliance & External Account Boundaries
 
-All product copy, forms, and ad campaigns comply with:
-1. **UMAO (Cap. 231)**: Wellness optimization and biomarker trend tracking only; no claims to diagnose, prevent, treat, or cure scheduled diseases (`data-disclaimer="umao"` footer exemption on web; zero exemption in ad campaigns).
-2. **MCHK Ethical Rules**: No naming, profiling, or endorsing individual Hong Kong doctors or private clinics; institutional `"clinician-reviewed"` phrasing only.
-3. **PDPO (Cap. 486)**: Explicit PICS disclosure on every data-capture form, mandatory unchecked-by-default `pdpo_consent`, optional unchecked-by-default `marketing_opt_in` (Part VIA), and consent timestamp/version audit trail.
-4. **Trade Descriptions Ordinance (Cap. 362)**: Exact HKD pricing, early-access disclosure, 7-business-day refund terms, and zero fabricated urgency timers, scarcity counters, or testimonials.
+All product copy, forms, and ad campaigns comply with UMAO (Cap. 231), MCHK ethical rules, PDPO (Cap. 486), and TDO (Cap. 362) — see `docs/REGULATORY_GUARDRAILS.md`.
 
-See `docs/REGULATORY_GUARDRAILS.md` for full specifications and automated lexicon enforcement.
+### Local Tooling & External Credentials Boundary
+- **Local `Muse.app` Note**: `/Applications/Muse.app` (`com.meta.endo` with `ChromeBridge`, `~/.t3/caches/muse.json` disabled) is a local GUI desktop app with a Chrome bridge rather than a headless CLI/API callable by autonomous subagents.
+- **Fail-Closed Live Credentials**: Live Stripe charges, durable Vercel KV persistence, Meta Ads live publishing, and Google Ads live publishing remain strictly fail-closed until `STRIPE_*`, `KV_REST_API_*`, `META_*`, and `GOOGLE_ADS_*` credentials are provided (or campaigns are launched interactively via `Muse.app`/Chrome using the exported `campaigns/` assets).

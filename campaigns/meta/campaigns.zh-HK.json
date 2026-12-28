@@ -71,14 +71,14 @@
       }
     },
     {
-      "name": "zh_hk_v3_founding_deposit",
+      "name": "zh_hk_v3_nye_2027_founding",
       "status": "PAUSED",
       "creative": {
-        "primary_text": "以 HK$500 可退還預留按金鎖定維康長壽創始會員優先名額。計劃啟動前可隨時電郵申請於 7 個工作天內全額退還，絕不會自動扣除餘額。專為注重長遠體能、睡眠質素與健康表現的香港專業人士而設。",
-        "headline": "創始會員優先預留 — HK$500 按金",
-        "description": "7 個工作天內 100% 全額退還保證，立即登記香港候補名單。",
+        "primary_text": "為 2027 年建立更清晰的健康基準。維康長壽創始會員現正開放優先登記，整合香港 70 至 120+ 項生物標記追蹤、DEXA 體脂骨質評估及 VO2 max 心肺適能基準。以 HK$500 預留名額，啟動前可隨時申請於 7 個工作天內全額退還，絕不自動扣除餘額。",
+        "headline": "創始會員 · 2027 健康基準",
+        "description": "2027 年為自己建立長壽健康基準，HK$500 可退還預留按金。",
         "call_to_action": "SIGN_UP",
-        "link_url": "https://velahealth.hk/?lang=zh-HK&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_zh_hk_longevity_validation_2026&utm_content=zh_hk_v3_founding_deposit"
+        "link_url": "https://velahealth.hk/?lang=zh-HK&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_zh_hk_longevity_validation_2026&utm_content=zh_hk_v3_nye_2027_founding"
       }
     }
   ]

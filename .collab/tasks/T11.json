@@ -21,6 +21,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "9fdb1dd",
       "summary": "Created UMAO/MCHK-compliant EN and zh-HK Meta/IG campaign JSONs, pixel/CAPI mapping, UTM templates, and fail-closed publish_meta_ads.mjs (--dry-run passed)."
+    },
+    {
+      "ts": "2026-12-28T09:47:00Z",
+      "sha": "pending-push",
+      "summary": "Updated campaigns/README.md and Meta EN/zh-HK copy with subtle 2027 Baseline creative alignment; --dry-run re-verified."
     }
   ],
   "next_step": "Supply META_ACCESS_TOKEN, META_AD_ACCOUNT_ID, META_PAGE_ID, and META_PIXEL_ID, then run node scripts/publish_meta_ads.mjs --live.",

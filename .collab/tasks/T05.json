@@ -22,6 +22,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "bf8ccef",
       "summary": "Implemented configurable brand/plans (HK$2,880/7,800/16,800 + HK$500 deposit), UMAO/MCHK/zh-HK lexicon checks, and full EN/zh-HK dictionaries."
+    },
+    {
+      "ts": "2026-12-28T09:47:00Z",
+      "sha": "pending-push",
+      "summary": "Updated EN/zh-HK dictionaries with subtle Founding Cohort · 2027 Baseline editorial copy and verified compliance + UI tests."
     }
   ],
   "next_step": "Completed",

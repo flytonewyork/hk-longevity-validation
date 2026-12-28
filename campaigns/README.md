@@ -28,6 +28,7 @@ Meta and Instagram ad creatives align with `SPEC.md` Section 3.2.1 ("new tech ag
 - **Silver-Slate Ground & Contrast Surfaces**: Misty silver-slate (`#F3F5F8`, `#E7EBF2`) paired with obsidian-slate (`#0E1117`, `#141923`) and subtle titanium hairlines.
 - **Twilight Indigo-Plum & Rose-Slate Accents**: Muted reddish-blue / indigo-plum (`#5A589C`, `#6E63B5`, `#8A6FB8`) with warm rose-slate highlights (`#C26D82`, `#B56576`).
 - **Motion Spec**: Calm kinetic reveals (`cubic-bezier(0.22, 1, 0.36, 1)`), slow-drifting radial ambient mesh, clean editorial biomarker cards, and zero jarring flashes or countdown timers.
+- **Seasonal Positioning (NYE / 2027 Founding Cohort Baseline)**: Kept subtle, calm, and editorial (`Founding Cohort · 2027 Baseline` / `創始會員 · 2027 健康基準`), tagged via `utm_content=en_v3_nye_2027_founding` / `zh_hk_v3_nye_2027_founding` on Meta and `en_nye_2027_founding_resolution` / `zh_hk_nye_2027_founding_resolution` on Google Search, with zero shouty promo copy or fabricated urgency.
 
 ---
 

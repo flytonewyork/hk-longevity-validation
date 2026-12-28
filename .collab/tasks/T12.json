@@ -22,6 +22,11 @@
       "ts": "2026-12-28T09:42:00Z",
       "sha": "9fdb1dd",
       "summary": "Created EN/zh-HK Search campaigns (80 headlines, 32 descriptions), UMAO negative keywords, UTF-8 BOM Editor CSVs (34 rows), and --dry-run validated scripts."
+    },
+    {
+      "ts": "2026-12-28T09:47:00Z",
+      "sha": "pending-push",
+      "summary": "Expanded Google Search EN/zh-HK campaigns & Editor CSVs with subtle 2027 Baseline ad group (120 headlines, 48 descriptions, 50 CSV rows); --dry-run re-verified."
     }
   ],
   "next_step": "Supply GOOGLE_ADS_DEVELOPER_TOKEN, GOOGLE_ADS_CLIENT_ID, GOOGLE_ADS_CLIENT_SECRET, GOOGLE_ADS_REFRESH_TOKEN, and GOOGLE_ADS_CUSTOMER_ID, then run node scripts/publish_google_ads.mjs --live (or import Editor CSVs).",

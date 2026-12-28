@@ -100,6 +100,41 @@
           "7-business-day 100% refund guarantee prior to activation. Annual plans from HK$2,880."
         ]
       }
+    },
+    {
+      "name": "en_nye_2027_founding_resolution",
+      "status": "PAUSED",
+      "cpc_bid_micros": 12000000,
+      "final_url": "https://velahealth.hk/?lang=en&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_en_search_longevity_2026&utm_content=en_nye_2027_founding_resolution",
+      "keywords": [
+        { "text": "2027 longevity baseline hk", "match_type": "EXACT" },
+        { "text": "2027 longevity baseline hk", "match_type": "PHRASE" },
+        { "text": "new year wellness plan hk", "match_type": "EXACT" },
+        { "text": "new year wellness plan hk", "match_type": "PHRASE" },
+        { "text": "founding member longevity hk", "match_type": "PHRASE" },
+        { "text": "2027 biomarker tracking hk", "match_type": "PHRASE" }
+      ],
+      "responsive_search_ad": {
+        "status": "PAUSED",
+        "headlines": [
+          "Founding Cohort · 2027",
+          "Baseline Your 2027 Longevity",
+          "2027 Wellness Resolution HK",
+          "Start 2027 With Clear Data",
+          "100+ Biomarker Panels HK",
+          "Plans From HK$2,880 / Yr",
+          "HK$500 Refundable Deposit",
+          "Clinician-Reviewed Plans",
+          "DEXA & VO2 Max in Hong Kong",
+          "VelaHealth HK Founding Access"
+        ],
+        "descriptions": [
+          "Start 2027 with a clearer baseline: 70-120+ biomarkers, DEXA & VO2 max in Hong Kong.",
+          "Founding Cohort priority onboarding for 2027. Annual plans HK$2,880 to HK$16,800.",
+          "HK$500 reservation deposit, 100% refundable within 7 business days before activation.",
+          "Quiet, longitudinal health tracking reviewed by our clinical wellness team in HK."
+        ]
+      }
     }
   ]
 }

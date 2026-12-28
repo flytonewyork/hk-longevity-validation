@@ -5,7 +5,7 @@ Source of truth for task ownership, dependencies, and live handoff state lives i
 | Task ID | Milestone | Owner | Status | Branch / Ref | Depends On | Owned Paths | State File |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `T01` | M1 | `Implementer-M1` | `done` | `main` (`c1c1d16`) | — | `.gitignore`, `.env.example`, `.github/workflows/ci.yml` | `.collab/tasks/T01.json` |
-| `T02` | M1 | `Implementer-M1` | `done` | `main` (`c1c1d16`) | — | `docs/SPEC.md`, `docs/REGULATORY_GUARDRAILS.md`, `docs/TELEMETRY_SCHEMA.md`, `docs/HYPOTHESES.md` | `.collab/tasks/T02.json` |
+| `T02` | M1 | `Implementer-M1` | `done` | `main` (`c1c1d16`) | — | `docs/SPEC.md`, `docs/GTM_PLAYBOOK.md`, `docs/REGULATORY_GUARDRAILS.md`, `docs/TELEMETRY_SCHEMA.md`, `docs/HYPOTHESES.md` | `.collab/tasks/T02.json` |
 | `T03` | M1 | `Implementer-M1` | `done` | `main` (`c1c1d16`) | — | `HANDOFF.md`, `TASKS.md`, `scripts/collab.mjs`, `.collab/tasks/*.json`, `.collab/leases/.gitkeep` | `.collab/tasks/T03.json` |
 | `T04` | M2 | `Implementer-M2` | `done` | `main` (`bf8ccef`) | `T01` | `package.json`, `package-lock.json`, `tsconfig.json`, `next-env.d.ts`, `next.config.ts`, `postcss.config.mjs`, `eslint.config.mjs`, `vitest.config.ts` | `.collab/tasks/T04.json` |
 | `T05` | M2 | `Implementer-M2` | `done` | `main` (`bf8ccef`) | `T04` | `src/config/brand.ts`, `src/config/plans.ts`, `src/lib/compliance.ts`, `src/lib/i18n/*` | `.collab/tasks/T05.json` |

@@ -21,10 +21,10 @@ export function buildEnDictionary(): Dictionary {
       langSwitchZh: '繁體中文',
     },
     hero: {
-      badge: 'Hong Kong Founding Cohort • Pre-Launch Early Access',
+      badge: 'Hong Kong Founding Cohort · 2027 Baseline',
       headline: 'Measure what matters. Optimize your healthspan in Hong Kong.',
       subheadline:
-        'Combine 70–120+ longitudinal biomarkers, DEXA body composition, VO₂ max cardiorespiratory benchmarking, and biological age trend tracking in one clinician-reviewed wellness membership.',
+        'Begin 2027 with clarity — combine 70–120+ longitudinal biomarkers, DEXA body composition, VO₂ max cardiorespiratory benchmarking, and biological age trend tracking in one clinician-reviewed wellness membership.',
       primaryCta: 'Reserve Founding Access (HK$500)',
       secondaryCta: 'Join Priority Waitlist',
       trustPoints: [
@@ -74,7 +74,7 @@ export function buildEnDictionary(): Dictionary {
       eyebrow: 'Annual Membership Tiers',
       title: 'Transparent Hong Kong annual plans',
       subtitle:
-        'Choose your preferred tier to preview annual coverage. Reserve founding-cohort priority with a 100% refundable HK$500 deposit—no automatic balance charge.',
+        'Opening 2027 with clarity — choose your preferred tier and reserve founding-member onboarding with a 100% refundable HK$500 deposit (no automatic balance charge, 7-business-day refund guarantee).',
       perYear: '/ year',
       selectPlanCta: 'Select This Plan',
       selectedLabel: 'Selected Plan',
@@ -86,10 +86,10 @@ export function buildEnDictionary(): Dictionary {
         'Founding deposit: HK$500 today (credited in full toward your annual plan only when you confirm activation).',
     },
     reservation: {
-      eyebrow: 'Founding-Member Early Access Reservation',
+      eyebrow: 'Founding Cohort · 2027 Baseline',
       title: 'Lock in priority onboarding with a HK$500 refundable deposit',
       subtitle:
-        'Demonstrate founding-cohort intent and receive first-wave scheduling invitations when Hong Kong partner slots open.',
+        'Opening 2027 with clarity — reserve founding-member onboarding with a 100% refundable HK$500 deposit and receive first-wave scheduling invitations when Hong Kong partner slots open.',
       selectedTierLabel: 'Selected Annual Plan',
       depositAmountLabel: 'Refundable Deposit Today',
       remainingBalanceLabel: 'Remaining Plan Balance (Not Charged Today)',

@@ -100,6 +100,41 @@
           "透明年費由 HK$2,880 至 HK$16,800，絕不自動扣除餘額，立即加入候補名單。"
         ]
       }
+    },
+    {
+      "name": "zh_hk_nye_2027_founding_resolution",
+      "status": "PAUSED",
+      "cpc_bid_micros": 12000000,
+      "final_url": "https://velahealth.hk/?lang=zh-HK&utm_source=google&utm_medium=cpc&utm_campaign=velahealth_hk_zh_hk_search_longevity_2026&utm_content=zh_hk_nye_2027_founding_resolution",
+      "keywords": [
+        { "text": "2027 長壽健康基準香港", "match_type": "EXACT" },
+        { "text": "2027 長壽健康基準香港", "match_type": "PHRASE" },
+        { "text": "新年健康管理計劃香港", "match_type": "EXACT" },
+        { "text": "新年健康管理計劃香港", "match_type": "PHRASE" },
+        { "text": "2027 生物標記追蹤香港", "match_type": "PHRASE" },
+        { "text": "創始會員健康計劃香港", "match_type": "PHRASE" }
+      ],
+      "responsive_search_ad": {
+        "status": "PAUSED",
+        "headlines": [
+          "創始會員 · 2027 預留名額",
+          "2027 新年長壽健康基準",
+          "新年目標：追蹤百項健康指標",
+          "為 2027 建立清晰健康基準",
+          "HK$500 可退還預留按金",
+          "100+ 生物標記長期追蹤",
+          "香港 DEXA 及 VO2 max",
+          "專業臨床團隊審閱方案",
+          "基礎計劃 HK$2,880/年",
+          "7天100%全額退款保證"
+        ],
+        "descriptions": [
+          "2027 年為自己建立長壽健康基準，整合 70 至 120+ 生物標記及 DEXA 評估。",
+          "創始會員優先登記 2027 計劃，年費 HK$2,880 至 HK$16,800，由臨床團隊審閱。",
+          "以 HK$500 預留名額，啟動前 7 個工作天內保證 100% 全額退還，絕不自動扣款。",
+          "從容追蹤全年代謝、血脂與心肺適能趨勢，為香港專業人士而設的主動健康平台。"
+        ]
+      }
     }
   ]
 }

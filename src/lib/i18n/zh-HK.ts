@@ -21,10 +21,10 @@ export function buildZhHkDictionary(): Dictionary {
       langSwitchZh: '繁體中文',
     },
     hero: {
-      badge: '香港創始會員先導計劃 • 預售優先體驗',
+      badge: '香港創始會員 · 2027 健康基準',
       headline: '以數據洞悉長壽潛能，主動優化香港健康歲月。',
       subheadline:
-        '結合 70–120+ 項生物標記縱向追蹤、DEXA 身體組成分析、VO₂ max 最大攝氧量心肺基準及生物年齡評估，為您制定由專業臨床健康團隊審閱的個人化生活優化方案。',
+        '以清晰數據開啟 2027 — 結合 70–120+ 項生物標記縱向追蹤、DEXA 身體組成分析、VO₂ max 最大攝氧量心肺基準及生物年齡評估，制定由專業臨床健康團隊審閱的個人化生活優化方案。',
       primaryCta: '預留創始名額（HK$500 可退還訂金）',
       secondaryCta: '加入優先候補名單',
       trustPoints: [
@@ -74,7 +74,7 @@ export function buildZhHkDictionary(): Dictionary {
       eyebrow: '年度會員計劃',
       title: '清晰透明的香港年度會籍方案',
       subtitle:
-        '選擇最適合您的年度計劃。現只需支付可全數退還的 HK$500 創始訂金即可預留優先邀請資格，絕不自動扣取餘額。',
+        '以清晰數據開啟 2027 — 選擇適合您的年度計劃，並以 HK$500 可全額退還按金預留創始會員名額（絕不自動扣取餘額，享 7 個工作天退款保證）。',
       perYear: '/ 年',
       selectPlanCta: '選擇此計劃',
       selectedLabel: '已選計劃',
@@ -86,10 +86,10 @@ export function buildZhHkDictionary(): Dictionary {
         '創始預留訂金：今日僅付 HK$500（於您確認啟動年度會籍時全額抵扣年費）。',
     },
     reservation: {
-      eyebrow: '創始會員優先體驗預留',
+      eyebrow: '創始會員 · 2027 健康基準',
       title: '以 HK$500 可退還訂金鎖定創始先導名額',
       subtitle:
-        '確認創始先導意向，於香港合作檢測名額開放時獲發第一波優先預約邀請。',
+        '以清晰數據開啟 2027 — 以 HK$500 可全額退還按金預留創始會員名額，於香港合作檢測名額開放時獲發優先預約邀請。',
       selectedTierLabel: '已選年度計劃',
       depositAmountLabel: '今日支付可退還訂金',
       remainingBalanceLabel: '會籍餘額（今日不會扣款）',

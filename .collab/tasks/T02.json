@@ -10,6 +10,7 @@
   "latest_commit": "c1c1d16",
   "owned_paths": [
     "docs/SPEC.md",
+    "docs/GTM_PLAYBOOK.md",
     "docs/REGULATORY_GUARDRAILS.md",
     "docs/TELEMETRY_SCHEMA.md",
     "docs/HYPOTHESES.md"
@@ -19,6 +20,11 @@
       "ts": "2026-12-28T09:32:00Z",
       "sha": "c1c1d16",
       "summary": "Authored docs/SPEC.md, docs/REGULATORY_GUARDRAILS.md, docs/TELEMETRY_SCHEMA.md, and docs/HYPOTHESES.md with HK UMAO/MCHK/PDPO/TDO compliance."
+    },
+    {
+      "ts": "2026-12-28T09:47:00Z",
+      "sha": "pending-push",
+      "summary": "Added docs/GTM_PLAYBOOK.md and synced docs/SPEC.md with Sec 1.5 GTM playbook, /privacy & /compliance routes, Sec 3.2.1 silver-slate + dusk-indigo motion direction, 2027 Baseline framing, and Muse.app inspection note."
     }
   ],
   "next_step": "Completed",

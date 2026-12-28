@@ -71,14 +71,14 @@
       }
     },
     {
-      "name": "en_v3_founding_deposit",
+      "name": "en_v3_nye_2027_founding",
       "status": "PAUSED",
       "creative": {
-        "primary_text": "Reserve priority onboarding for VelaHealth HK's Founding Cohort with a HK$500 refundable reservation deposit—100% refundable within 7 business days upon request before activation, with zero automatic balance charge. Built for Hong Kong adults investing in proactive wellness optimization.",
-        "headline": "Founding Cohort Early Access — HK$500",
-        "description": "100% refundable deposit. Join the HK longevity waitlist today.",
+        "primary_text": "Begin 2027 with a clearer baseline. VelaHealth HK's Founding Cohort opens priority onboarding for Hong Kong adults seeking 70–120+ biomarker tracking, DEXA body composition, and VO2 max insights over the year ahead. Reserve with a HK$500 deposit—100% refundable within 7 business days upon request before activation, with zero automatic balance charge.",
+        "headline": "Founding Cohort · 2027 Baseline",
+        "description": "Start 2027 with a clearer baseline. HK$500 refundable deposit.",
         "call_to_action": "SIGN_UP",
-        "link_url": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content=en_v3_founding_deposit"
+        "link_url": "https://velahealth.hk/?lang=en&utm_source=meta&utm_medium=paid_social&utm_campaign=velahealth_hk_en_longevity_validation_2026&utm_content=en_v3_nye_2027_founding"
       }
     }
   ]
