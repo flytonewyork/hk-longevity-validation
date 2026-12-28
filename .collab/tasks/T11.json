@@ -2,12 +2,12 @@
   "task_id": "T11",
   "title": "Meta/Instagram EN & zh-HK campaigns, pixel/CAPI map, UTM templates, publish_meta_ads.mjs",
   "milestone": "M4",
-  "status": "in_progress",
+  "status": "blocked",
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M4",
-  "branch": "task/T11",
-  "base_commit": "",
-  "latest_commit": "",
+  "branch": "main",
+  "base_commit": "c1c1d16",
+  "latest_commit": "9fdb1dd",
   "owned_paths": [
     "campaigns/README.md",
     "campaigns/meta/campaigns.en.json",
@@ -16,7 +16,15 @@
     "campaigns/meta/utm_templates.json",
     "scripts/publish_meta_ads.mjs"
   ],
-  "checkpoints": [],
-  "next_step": "Verify Meta campaign dry-run validation",
-  "blockers": []
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "9fdb1dd",
+      "summary": "Created UMAO/MCHK-compliant EN and zh-HK Meta/IG campaign JSONs, pixel/CAPI mapping, UTM templates, and fail-closed publish_meta_ads.mjs (--dry-run passed)."
+    }
+  ],
+  "next_step": "Supply META_ACCESS_TOKEN, META_AD_ACCOUNT_ID, META_PAGE_ID, and META_PIXEL_ID, then run node scripts/publish_meta_ads.mjs --live.",
+  "blockers": [
+    "external:META_ACCESS_TOKEN, META_AD_ACCOUNT_ID, META_PAGE_ID, and META_PIXEL_ID not configured for live Meta Ads publishing"
+  ]
 }

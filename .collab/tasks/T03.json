@@ -6,8 +6,8 @@
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M1",
   "branch": "main",
-  "base_commit": "initial",
-  "latest_commit": "m1-init",
+  "base_commit": "c1c1d16",
+  "latest_commit": "c1c1d16",
   "owned_paths": [
     "HANDOFF.md",
     "TASKS.md",
@@ -18,8 +18,8 @@
   "checkpoints": [
     {
       "ts": "2026-12-28T09:32:00Z",
-      "sha": "m1-init",
-      "summary": "Implemented HANDOFF.md, TASKS.md, T01-T14 per-task JSON files, and zero-dependency scripts/collab.mjs CLI with atomic lease sync and takeover guard."
+      "sha": "c1c1d16",
+      "summary": "Implemented HANDOFF.md, TASKS.md, T01-T14 per-task JSON files, and zero-dependency scripts/collab.mjs CLI."
     }
   ],
   "next_step": "Completed",

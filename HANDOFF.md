@@ -4,7 +4,7 @@
 
 ## 1. Low-Token Resume Checklist (New Account / Agent)
 1. Read **this file** (`HANDOFF.md`) and run `node scripts/collab.mjs status`.
-2. Pick a `todo` or `handoff` task from `TASKS.md` (read **only** `.collab/tasks/<TASK_ID>.json` — do not scan unrelated files).
+2. Pick a `todo`, `handoff`, or unblocked task from `TASKS.md` (read **only** `.collab/tasks/<TASK_ID>.json` — do not scan unrelated files).
 3. Claim the task atomically before editing:
    - New task: `node scripts/collab.mjs claim <TASK_ID> --account <ACCT> --sync`
    - Takeover (`status === "handoff"` or expired lease): `node scripts/collab.mjs claim <TASK_ID> --account <ACCT> --takeover --sync`
@@ -23,9 +23,9 @@
 - **Takeover Guard**: `--takeover` succeeds **only** when `status === "handoff"` or `Date.now() > Date.parse(expires_at)`.
 
 ## 3. Current Milestone Status (2026-12-28 HKT)
-- **M1 (`T01`–`T03`)**: `done` — Repo, CI, HK compliance docs, and `.collab/` protocol initialized.
-- **M2 (`T04`–`T06`)**: `in_progress` — Next.js scaffold, config, `en`/`zh-HK` i18n, storage, telemetry/CAPI.
-- **M3 (`T07`–`T10`)**: `todo` — API routes + bilingual landing/checkout/telemetry UI.
-- **M4 (`T11`–`T12`)**: `in_progress` — Meta/IG & Google Ads assets + dry-run/live scripts.
-- **M5 (`T13`–`T14`)**: `todo` — Vitest compliance/API/UI suites & Vercel live verification.
-- **External Credentials Boundary**: Live Stripe (`STRIPE_SECRET_KEY`), KV (`KV_REST_API_*`), Meta Ads, and Google Ads credentials are fail-closed until supplied; `sandbox_dry_run` never fakes live charges or spend.
+- **M1 (`T01`–`T03`)**: `done` (`c1c1d16`) — Repo, CI, HK compliance docs, and `.collab/` protocol.
+- **M2 (`T04`–`T06`)**: `done` (`bf8ccef`) — Next.js 15 scaffold, config, `en`/`zh-HK` i18n, KV/tmp storage, telemetry/CAPI.
+- **M3 (`T07`, `T09`, `T10`)**: `done` (`db7d4a0`) — Health/telemetry APIs, bilingual UI, checkout pages, dashboard.
+- **M3 (`T08`)**: `blocked` (`db7d4a0`) — Waitlist, Stripe/sandbox checkout, status & webhook code verified; live charge blocked on `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET` (+ optional `KV_REST_API_*` for durable Vercel persistence).
+- **M4 (`T11`–`T12`)**: `blocked` (`9fdb1dd`) — Meta & Google Ads EN/`zh-HK` specs, Editor CSVs & `--dry-run` verified; live publish blocked on `META_*` and `GOOGLE_ADS_*` credentials.
+- **M5 (`T13`–`T14`)**: `done` (`49e07ef`) — All 5 Vitest suites (21 tests), `lint`, `typecheck`, `campaigns:dry-run`, and `next build` passed.

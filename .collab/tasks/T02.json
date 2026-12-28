@@ -6,8 +6,8 @@
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M1",
   "branch": "main",
-  "base_commit": "initial",
-  "latest_commit": "m1-init",
+  "base_commit": "c1c1d16",
+  "latest_commit": "c1c1d16",
   "owned_paths": [
     "docs/SPEC.md",
     "docs/REGULATORY_GUARDRAILS.md",
@@ -17,7 +17,7 @@
   "checkpoints": [
     {
       "ts": "2026-12-28T09:32:00Z",
-      "sha": "m1-init",
+      "sha": "c1c1d16",
       "summary": "Authored docs/SPEC.md, docs/REGULATORY_GUARDRAILS.md, docs/TELEMETRY_SCHEMA.md, and docs/HYPOTHESES.md with HK UMAO/MCHK/PDPO/TDO compliance."
     }
   ],

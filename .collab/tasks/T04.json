@@ -2,22 +2,29 @@
   "task_id": "T04",
   "title": "Next.js 15 App Router scaffold, TypeScript, Tailwind CSS, ESLint, Vitest config",
   "milestone": "M2",
-  "status": "in_progress",
+  "status": "done",
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M2",
-  "branch": "task/T04",
-  "base_commit": "",
-  "latest_commit": "",
+  "branch": "main",
+  "base_commit": "c1c1d16",
+  "latest_commit": "bf8ccef",
   "owned_paths": [
     "package.json",
     "package-lock.json",
     "tsconfig.json",
+    "next-env.d.ts",
     "next.config.ts",
     "postcss.config.mjs",
     "eslint.config.mjs",
     "vitest.config.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Finish package install and verify lint/typecheck config",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "bf8ccef",
+      "summary": "Installed Next.js 15.5.31, React 19, Tailwind CSS v4, Zod, Stripe SDK, and Vitest; verified lint, typecheck, and build."
+    }
+  ],
+  "next_step": "Completed",
   "blockers": []
 }

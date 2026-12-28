@@ -2,17 +2,23 @@
   "task_id": "T13",
   "title": "HK regulatory compliance and ad campaign dry-run Vitest suites",
   "milestone": "M5",
-  "status": "todo",
-  "owner_account": "",
-  "owner_agent_id": "",
-  "branch": "task/T13",
-  "base_commit": "",
-  "latest_commit": "",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "TestWriter-M5",
+  "branch": "main",
+  "base_commit": "9fdb1dd",
+  "latest_commit": "49e07ef",
   "owned_paths": [
     "tests/compliance.test.ts",
     "tests/campaigns.test.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Write UMAO/MCHK/PDPO/TDO/zh-HK compliance and campaign dry-run tests",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "49e07ef",
+      "summary": "Passed tests/compliance.test.ts (5 tests) and tests/campaigns.test.ts (4 tests) verifying UMAO/MCHK/PDPO/TDO/zh-HK and RSA/BOM dry-run invariants."
+    }
+  ],
+  "next_step": "Completed",
   "blockers": []
 }

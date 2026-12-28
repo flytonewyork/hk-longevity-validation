@@ -2,18 +2,24 @@
   "task_id": "T07",
   "title": "API routes: /api/health, /api/telemetry, and /api/telemetry/report",
   "milestone": "M3",
-  "status": "todo",
-  "owner_account": "",
-  "owner_agent_id": "",
-  "branch": "task/T07",
-  "base_commit": "",
-  "latest_commit": "",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M3-API",
+  "branch": "main",
+  "base_commit": "bf8ccef",
+  "latest_commit": "db7d4a0",
   "owned_paths": [
     "src/app/api/health/route.ts",
     "src/app/api/telemetry/route.ts",
     "src/app/api/telemetry/report/route.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Implement health, client-only telemetry ingestion, and PII-safe report endpoints",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "db7d4a0",
+      "summary": "Implemented /api/health, client-only /api/telemetry (rejecting server-authoritative events), and PII-redacted /api/telemetry/report."
+    }
+  ],
+  "next_step": "Completed",
   "blockers": []
 }

@@ -2,12 +2,12 @@
   "task_id": "T05",
   "title": "Shared config, plans, compliance rules, and bilingual EN/zh-HK dictionaries",
   "milestone": "M2",
-  "status": "in_progress",
+  "status": "done",
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M2",
-  "branch": "task/T05",
-  "base_commit": "",
-  "latest_commit": "",
+  "branch": "main",
+  "base_commit": "c1c1d16",
+  "latest_commit": "bf8ccef",
   "owned_paths": [
     "src/config/brand.ts",
     "src/config/plans.ts",
@@ -17,7 +17,13 @@
     "src/lib/i18n/zh-HK.ts",
     "src/lib/i18n/index.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Complete EN and zh-HK dictionaries and compliance lexicon checks",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "bf8ccef",
+      "summary": "Implemented configurable brand/plans (HK$2,880/7,800/16,800 + HK$500 deposit), UMAO/MCHK/zh-HK lexicon checks, and full EN/zh-HK dictionaries."
+    }
+  ],
+  "next_step": "Completed",
   "blockers": []
 }

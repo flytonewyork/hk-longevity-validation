@@ -2,12 +2,12 @@
   "task_id": "T06",
   "title": "Storage (KV + tmp fallback), telemetry aggregation, Meta CAPI/GA4 MP, and Stripe wrapper",
   "milestone": "M2",
-  "status": "in_progress",
+  "status": "done",
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M2",
-  "branch": "task/T06",
-  "base_commit": "",
-  "latest_commit": "",
+  "branch": "main",
+  "base_commit": "c1c1d16",
+  "latest_commit": "bf8ccef",
   "owned_paths": [
     "src/lib/types.ts",
     "src/lib/utm.ts",
@@ -16,7 +16,13 @@
     "src/lib/capi.ts",
     "src/lib/stripe.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Complete atomic KV/file storage and telemetry/CAPI modules",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "bf8ccef",
+      "summary": "Implemented atomic KV + os.tmpdir()/local file storage, UTM parser, telemetry aggregation, Meta CAPI/GA4 MP forwarding, and Stripe client wrapper."
+    }
+  ],
+  "next_step": "Completed (Vercel production durability improves if KV_REST_API_URL and KV_REST_API_TOKEN are attached)",
   "blockers": []
 }

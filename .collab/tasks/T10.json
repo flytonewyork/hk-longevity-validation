@@ -2,12 +2,12 @@
   "task_id": "T10",
   "title": "Bilingual UI components, PDPO PICS, reservation/waitlist forms, and client analytics",
   "milestone": "M3",
-  "status": "todo",
-  "owner_account": "",
-  "owner_agent_id": "",
-  "branch": "task/T10",
-  "base_commit": "",
-  "latest_commit": "",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "Implementer-M3-UI",
+  "branch": "main",
+  "base_commit": "bf8ccef",
+  "latest_commit": "db7d4a0",
   "owned_paths": [
     "src/components/LandingPageClient.tsx",
     "src/components/AnalyticsScripts.tsx",
@@ -20,7 +20,13 @@
     "src/components/TelemetryDashboard.tsx",
     "src/lib/analytics.ts"
   ],
-  "checkpoints": [],
-  "next_step": "Build bilingual UI components and client pixel/gtag/sendBeacon instrumentation",
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "db7d4a0",
+      "summary": "Implemented bilingual EN/zh-HK components, unchecked-by-default PDPO PICS controls, interactive pricing/reservation/waitlist flows, and gated pixel/gtag instrumentation."
+    }
+  ],
+  "next_step": "Completed",
   "blockers": []
 }

@@ -2,12 +2,12 @@
   "task_id": "T12",
   "title": "Google Ads EN & zh-HK Search specs, negative keywords, Editor CSVs, validate & publish scripts",
   "milestone": "M4",
-  "status": "in_progress",
+  "status": "blocked",
   "owner_account": "flytonewyork",
   "owner_agent_id": "Implementer-M4",
-  "branch": "task/T12",
-  "base_commit": "",
-  "latest_commit": "",
+  "branch": "main",
+  "base_commit": "c1c1d16",
+  "latest_commit": "9fdb1dd",
   "owned_paths": [
     "campaigns/google/search_campaigns.en.json",
     "campaigns/google/search_campaigns.zh-HK.json",
@@ -17,7 +17,15 @@
     "scripts/publish_google_ads.mjs",
     "scripts/validate_campaigns.mjs"
   ],
-  "checkpoints": [],
-  "next_step": "Verify Google Ads weighted char-width checks, BOM CSVs, and dry-run script",
-  "blockers": []
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T09:42:00Z",
+      "sha": "9fdb1dd",
+      "summary": "Created EN/zh-HK Search campaigns (80 headlines, 32 descriptions), UMAO negative keywords, UTF-8 BOM Editor CSVs (34 rows), and --dry-run validated scripts."
+    }
+  ],
+  "next_step": "Supply GOOGLE_ADS_DEVELOPER_TOKEN, GOOGLE_ADS_CLIENT_ID, GOOGLE_ADS_CLIENT_SECRET, GOOGLE_ADS_REFRESH_TOKEN, and GOOGLE_ADS_CUSTOMER_ID, then run node scripts/publish_google_ads.mjs --live (or import Editor CSVs).",
+  "blockers": [
+    "external:GOOGLE_ADS_* OAuth/developer credentials not configured for live Google Ads API publishing"
+  ]
 }
