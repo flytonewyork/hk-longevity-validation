@@ -17,57 +17,95 @@ export function ComplianceFooter({ locale, dict, tier, utm }: ComplianceFooterPr
   const complianceHref = buildHrefWithParams('/compliance', { lang: locale, tier, utm });
 
   return (
-    <footer className="border-t border-[#7E8CA5]/25 bg-[#0E1117] py-14 text-[#C8D0E0]">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-7 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#6E63B5] to-[#C26D82]" />
-              <span className="text-sm font-semibold tracking-wide text-white">
-                {brandName}
-              </span>
+    <footer
+      id="pdpo-disclaimer"
+      className="border-t border-[#2A3142] bg-[#10131A] py-12 text-[#9BA7BC]"
+    >
+      <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6 lg:px-8">
+        {/* Top Row: Brand, UMAO Disclaimer & Links */}
+        <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-7 md:flex-row md:items-center">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-white">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#C96678]" />
+              <span>{brandName}</span>
             </div>
-
             <div
               data-disclaimer="umao"
-              className="rounded-2xl border border-white/12 bg-white/[0.04] p-4 text-xs leading-relaxed text-[#E1E6F0]"
+              className="text-xs leading-relaxed text-[#D8DFEC]"
             >
               {dict.footer.umaoDisclaimer}
             </div>
-
-            <p className="text-xs leading-relaxed text-[#A6B2C8]">
-              {dict.footer.tdoDisclosure}
-            </p>
           </div>
 
-          <div className="md:col-span-5 flex flex-col justify-between space-y-4 text-xs text-[#A6B2C8] md:items-end md:text-right">
-            <div className="space-y-2">
-              <p>{dict.footer.pdpoContact}</p>
-              <p>{dict.footer.supportContact}</p>
-              <div className="flex flex-wrap gap-2 pt-2 md:justify-end">
-                <Link
-                  href={privacyHref}
-                  className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-[#E1E6F0] transition-colors hover:border-[#8A6FB8] hover:text-white"
-                >
-                  {locale === 'zh-HK' ? '私隱政策 (PDPO)' : 'Privacy & PDPO'}
-                </Link>
-                <Link
-                  href={complianceHref}
-                  className="inline-flex items-center rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-[#E1E6F0] transition-colors hover:border-[#8A6FB8] hover:text-white"
-                >
-                  {locale === 'zh-HK' ? '合規聲明與退款條款' : 'Compliance & Refunds'}
-                </Link>
-                <Link
-                  href="/telemetry"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-medium text-[#E1E6F0] transition-colors hover:border-[#8A6FB8] hover:text-white"
-                >
-                  {dict.footer.telemetryLinkLabel}
-                </Link>
+          <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+            <Link
+              href={privacyHref}
+              className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[#D8DFEC] transition-colors hover:border-[#8A85D6] hover:text-white"
+            >
+              {locale === 'zh-HK' ? '私隱政策 (PDPO)' : 'Privacy & PDPO'}
+            </Link>
+            <Link
+              href={complianceHref}
+              className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[#D8DFEC] transition-colors hover:border-[#8A85D6] hover:text-white"
+            >
+              {locale === 'zh-HK' ? '合規與退款條款' : 'Compliance & Refunds'}
+            </Link>
+            <Link
+              href="/telemetry"
+              className="rounded-lg border border-white/12 bg-white/[0.04] px-3 py-1.5 text-[#D8DFEC] transition-colors hover:border-[#8A85D6] hover:text-white"
+            >
+              {dict.footer.telemetryLinkLabel}
+            </Link>
+          </div>
+        </div>
+
+        {/* Bottom Architectural Legal Disclaimers (Early-Access + PDPO Cap. 486 PICS) */}
+        <div className="grid gap-6 text-[11px] leading-relaxed md:grid-cols-2">
+          {/* Early-Access & Refund Terms */}
+          <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8DFEC]">
+              {dict.reservation.earlyAccessTitle}
+            </h3>
+            <ul className="mt-2.5 space-y-1.5 text-[#9BA7BC]">
+              {dict.reservation.earlyAccessBullets.map((bullet) => (
+                <li key={bullet}>• {bullet}</li>
+              ))}
+            </ul>
+          </div>
+
+          {/* PDPO Personal Information Collection Statement */}
+          <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4">
+            <h3 className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D8DFEC]">
+              {dict.pdpo.title}
+            </h3>
+            <dl className="mt-2.5 space-y-1.5 text-[#9BA7BC]">
+              <div>
+                <dt className="inline font-semibold text-[#CBD4E4]">{dict.pdpo.purposesLabel}: </dt>
+                <dd className="inline">{dict.pdpo.purposesBody}</dd>
               </div>
-            </div>
-
-            <p className="text-[#7E8CA5]">{dict.footer.copyright}</p>
+              <div>
+                <dt className="inline font-semibold text-[#CBD4E4]">{dict.pdpo.transfereesLabel}: </dt>
+                <dd className="inline">{dict.pdpo.transfereesBody}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#CBD4E4]">
+                  {dict.pdpo.mandatoryVoluntaryLabel}:{' '}
+                </dt>
+                <dd className="inline">{dict.pdpo.mandatoryVoluntaryBody}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-[#CBD4E4]">{dict.pdpo.accessRightsLabel}: </dt>
+                <dd className="inline">{dict.pdpo.accessRightsBody}</dd>
+              </div>
+            </dl>
           </div>
+        </div>
+
+        <div className="flex flex-col justify-between gap-2 border-t border-white/8 pt-5 font-mono text-[10px] text-[#6F7B91] sm:flex-row">
+          <span>
+            {dict.footer.pdpoContact} · {dict.footer.supportContact}
+          </span>
+          <span>{dict.footer.copyright}</span>
         </div>
       </div>
     </footer>

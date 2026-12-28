@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck } from 'lucide-react';
 import type { Dictionary } from '@/lib/i18n';
 import type { Locale, TierId, UtmParams } from '@/lib/types';
 import { buildHrefWithParams } from '@/lib/utm';
@@ -17,6 +16,7 @@ export interface PdpoPicsBoxProps {
   showMarketingOptIn?: boolean;
   marketingOptIn?: boolean;
   onMarketingOptInChange?: (checked: boolean) => void;
+  variant?: 'dark' | 'light';
 }
 
 export function PdpoPicsBox({
@@ -30,6 +30,7 @@ export function PdpoPicsBox({
   showMarketingOptIn = false,
   marketingOptIn = false,
   onMarketingOptInChange,
+  variant = 'light',
 }: PdpoPicsBoxProps) {
   const consentId = `${idPrefix}-pdpo-consent`;
   const marketingId = `${idPrefix}-marketing-opt-in`;
@@ -40,81 +41,78 @@ export function PdpoPicsBox({
     utm,
   });
 
+  const isDark = variant === 'dark';
+
   return (
-    <div className="rounded-2xl border border-[#7E8CA5]/25 bg-[#F7F9FC] p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#5A589C]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#6E63B5]" aria-hidden="true" />
-          <span>{dict.pdpo.title}</span>
-        </div>
-        <Link
-          href={privacyHref}
-          className="text-[11px] font-semibold text-[#5A589C] underline decoration-[#5A589C]/40 underline-offset-2 hover:text-[#141923]"
-        >
-          {activeLocale === 'zh-HK' ? '完整私隱政策及 PICS' : 'Full Privacy Policy & PICS'}
-        </Link>
-      </div>
+    <div
+      className={`space-y-2.5 rounded-xl border p-3.5 text-xs ${
+        isDark
+          ? 'border-white/12 bg-white/[0.03] text-[#C8D1E2]'
+          : 'border-[#CDD4DF] bg-[#F4F6F9] text-[#3E4756]'
+      }`}
+    >
+      <label
+        htmlFor={consentId}
+        className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
+          isDark ? 'text-[#E3E8F2]' : 'text-[#141923]'
+        }`}
+      >
+        <input
+          id={consentId}
+          name="pdpo_consent"
+          type="checkbox"
+          checked={pdpoConsent}
+          onChange={(e) => onPdpoConsentChange(e.target.checked)}
+          aria-required="true"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#6A67B3]"
+        />
+        <span>
+          <span className="mr-1 font-mono text-[10px] font-semibold text-[#C96678]">*</span>
+          {activeLocale === 'zh-HK'
+            ? '本人同意下方之《收集個人資料聲明》（香港法例第 486 章）。'
+            : 'I agree to the PDPO (Cap. 486) Privacy & Collection Notice below.'}{' '}
+          <a
+            href="#pdpo-disclaimer"
+            className={`underline underline-offset-2 ${
+              isDark ? 'text-[#B5B0EC] hover:text-white' : 'text-[#565892] hover:text-[#141923]'
+            }`}
+          >
+            {activeLocale === 'zh-HK' ? '查看聲明' : 'Read notice'}
+          </a>
+          {' · '}
+          <Link
+            href={privacyHref}
+            className={`underline underline-offset-2 ${
+              isDark ? 'text-[#9CA8BF] hover:text-white' : 'text-[#5A6578] hover:text-[#141923]'
+            }`}
+          >
+            {activeLocale === 'zh-HK' ? '完整私隱政策' : 'Full PICS'}
+          </Link>
+        </span>
+      </label>
 
-      <dl className="mt-3 space-y-2 text-xs leading-relaxed text-[#3E4756]">
-        <div>
-          <dt className="inline font-semibold text-[#141923]">{dict.pdpo.purposesLabel}: </dt>
-          <dd className="inline">{dict.pdpo.purposesBody}</dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold text-[#141923]">{dict.pdpo.transfereesLabel}: </dt>
-          <dd className="inline">{dict.pdpo.transfereesBody}</dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold text-[#141923]">
-            {dict.pdpo.mandatoryVoluntaryLabel}:{' '}
-          </dt>
-          <dd className="inline">{dict.pdpo.mandatoryVoluntaryBody}</dd>
-        </div>
-        <div>
-          <dt className="inline font-semibold text-[#141923]">{dict.pdpo.accessRightsLabel}: </dt>
-          <dd className="inline">{dict.pdpo.accessRightsBody}</dd>
-        </div>
-      </dl>
-
-      <div className="mt-4 space-y-3 border-t border-[#7E8CA5]/20 pt-3.5">
+      {showMarketingOptIn && onMarketingOptInChange ? (
         <label
-          htmlFor={consentId}
-          className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#141923]"
+          htmlFor={marketingId}
+          className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
+            isDark ? 'text-[#9FAAC0]' : 'text-[#4E596C]'
+          }`}
         >
           <input
-            id={consentId}
-            name="pdpo_consent"
+            id={marketingId}
+            name="marketing_opt_in"
             type="checkbox"
-            checked={pdpoConsent}
-            onChange={(e) => onPdpoConsentChange(e.target.checked)}
-            aria-required="true"
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#5A589C]"
+            checked={marketingOptIn}
+            onChange={(e) => onMarketingOptInChange(e.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#C96678]"
           />
           <span>
-            <span className="mr-1.5 inline-block rounded bg-[#5A589C]/12 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#5A589C]">
-              *
-            </span>
-            {dict.pdpo.consentCheckboxLabel}
+            {activeLocale === 'zh-HK'
+              ? '（選填）同意接收創始會籍及先導更新電郵（PDPO 第 VIA 部）。'
+              : '(Optional) Send me HK founding-cohort updates & offers (PDPO Part VIA).'}
           </span>
         </label>
-
-        {showMarketingOptIn && onMarketingOptInChange ? (
-          <label
-            htmlFor={marketingId}
-            className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[#4A5568]"
-          >
-            <input
-              id={marketingId}
-              name="marketing_opt_in"
-              type="checkbox"
-              checked={marketingOptIn}
-              onChange={(e) => onMarketingOptInChange(e.target.checked)}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#C26D82]"
-            />
-            <span>{dict.pdpo.marketingCheckboxLabel}</span>
-          </label>
-        ) : null}
-      </div>
+      ) : null}
     </div>
   );
 }

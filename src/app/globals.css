@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-slate-obsidian: #0e1117;
-  --color-slate-deep: #141923;
-  --color-slate-surface: #1b2230;
-  --color-silver-mist: #f3f5f8;
-  --color-silver-cloud: #e7ebf2;
-  --color-silver-hairline: #d4dbe6;
+  --color-slate-obsidian: #10131a;
+  --color-slate-deep: #151923;
+  --color-slate-surface: #1d2331;
+  --color-silver-chassis: #eaedf2;
+  --color-silver-plate: #f4f6f9;
+  --color-silver-hairline: #cdd4df;
   --color-ink-primary: #141923;
-  --color-ink-secondary: #4a5568;
-  --color-indigo-dusk: #5a589c;
-  --color-indigo-bloom: #6e63b5;
-  --color-plum-soft: #8a6fb8;
-  --color-rose-slate: #c26d82;
-  --color-rose-muted: #b56576;
+  --color-ink-secondary: #4e596c;
+  --color-indigo-dusk: #565892;
+  --color-indigo-bloom: #6a67b3;
+  --color-rose-signal: #c96678;
 
-  --font-sans: "Plus Jakarta Sans", "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
     "PingFang HK", "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
     Consolas, monospace;
@@ -24,13 +22,11 @@
 :root {
   color-scheme: light;
   --ease-spring-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --titanium-border: rgba(196, 206, 224, 0.22);
-  --titanium-border-light: rgba(126, 140, 165, 0.22);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #f3f5f8;
+  background-color: #eaedf2;
   color: #141923;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -39,80 +35,57 @@ html {
 
 body {
   min-height: 100vh;
-  background: linear-gradient(180deg, #f3f5f8 0%, #eef1f6 55%, #e7ebf2 100%);
+  background-color: #eaedf2;
+  background-image: radial-gradient(rgba(126, 140, 165, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: #141923;
   overflow-x: clip;
 }
 
-/* Slow ambient radial mesh drift for the hero obsidian-silver canvas */
-@keyframes vela-mesh-drift {
-  0% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(2.5%, 2%, 0) scale(1.06);
-  }
-  100% {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
+/* Tactile Teenage Engineering hardware slider */
+.vela-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e9eef7;
+  border: 2px solid #c96678;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms var(--ease-spring-soft);
 }
 
-@keyframes vela-float-subtle {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -5px, 0);
-  }
+.vela-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
 }
 
-.vela-ambient-mesh {
-  animation: vela-mesh-drift 22s var(--ease-spring-soft) infinite;
-  will-change: transform;
+.vela-scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e9eef7;
+  border: 2px solid #c96678;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
-.vela-float-widget {
-  animation: vela-float-subtle 9s ease-in-out infinite;
-}
-
-/* Spring-like surface transitions */
 .vela-card-transition {
   transition:
-    transform 420ms var(--ease-spring-soft),
-    border-color 320ms var(--ease-spring-soft),
-    box-shadow 420ms var(--ease-spring-soft),
-    background-color 320ms var(--ease-spring-soft);
+    transform 280ms var(--ease-spring-soft),
+    border-color 220ms var(--ease-spring-soft),
+    box-shadow 280ms var(--ease-spring-soft),
+    background-color 220ms var(--ease-spring-soft);
 }
 
 .vela-card-transition:hover {
   transform: translateY(-2px);
 }
 
-/* IntersectionObserver progressive reveal: visible by default when JS hasn't marked reveal-pending */
-.vela-reveal {
-  transition:
-    opacity 680ms var(--ease-spring-soft),
-    transform 680ms var(--ease-spring-soft);
-}
-
-.vela-reveal[data-reveal="pending"] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
-}
-
-.vela-reveal[data-reveal="visible"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* Focus visibility using twilight indigo-plum rather than corporate royal blue */
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #6e63b5;
+  outline: 2px solid #6a67b3;
   outline-offset: 2px;
 }
 
@@ -121,15 +94,8 @@ textarea:focus-visible {
     scroll-behavior: auto;
   }
 
-  .vela-ambient-mesh,
-  .vela-float-widget {
-    animation: none !important;
-  }
-
-  .vela-card-transition,
-  .vela-reveal {
+  .vela-card-transition {
     transition: none !important;
     transform: none !important;
-    opacity: 1 !important;
   }
 }

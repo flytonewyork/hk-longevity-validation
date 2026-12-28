@@ -2,24 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import {
-  Activity,
-  ArrowDownRight,
-  ChevronDown,
-  ClipboardCheck,
-  Dna,
-  HeartPulse,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
+import { ArrowDownRight } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
-import { formatHkd, getPlanById } from '@/config/plans';
+import { getPlanById } from '@/config/plans';
 import { trackPageView, trackTierSelected } from '@/lib/analytics';
 import { getDictionary } from '@/lib/i18n';
 import type { Locale, TierId, UtmParams } from '@/lib/types';
-import { buildHrefWithParams } from '@/lib/utm';
 import { ComplianceFooter } from './ComplianceFooter';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { LongevityProtocol3D } from './LongevityProtocol3D';
 import { PricingTiers } from './PricingTiers';
 import { ReservationCard } from './ReservationCard';
 import { WaitlistForm } from './WaitlistForm';
@@ -31,115 +22,55 @@ export interface LandingPageClientProps {
   stripeConfigured: boolean;
 }
 
-type PreviewTab = 'metabolic' | 'functional' | 'recovery';
-
-const PREVIEW_DATA: Record<
-  PreviewTab,
+const LOOP_STEPS = [
   {
-    label: Record<Locale, string>;
-    scoreLabel: Record<Locale, string>;
-    scoreValue: string;
-    deltaLabel: Record<Locale, string>;
-    metrics: Array<{
-      name: Record<Locale, string>;
-      value: string;
-      status: Record<Locale, string>;
-      fillPercent: number;
-    }>;
-  }
-> = {
-  metabolic: {
-    label: { en: 'Metabolic & Lipid', 'zh-HK': '代謝與血脂' },
-    scoreLabel: { en: 'Biological Age Pace', 'zh-HK': '生物年齡節奏' },
-    scoreValue: '0.84×',
-    deltaLabel: { en: '−3.4 yrs vs. chronological baseline', 'zh-HK': '較實際年齡基準年輕 3.4 歲' },
-    metrics: [
-      {
-        name: { en: 'ApoB Reference', 'zh-HK': 'ApoB 指標' },
-        value: '72 mg/dL',
-        status: { en: 'Optimal Zone', 'zh-HK': '理想區間' },
-        fillPercent: 86,
-      },
-      {
-        name: { en: 'Fasting Insulin', 'zh-HK': '空腹胰島素' },
-        value: '4.1 µIU/mL',
-        status: { en: 'Steady Trend', 'zh-HK': '穩定趨勢' },
-        fillPercent: 82,
-      },
-      {
-        name: { en: 'hs-CRP Balance', 'zh-HK': '超敏 C 反應蛋白' },
-        value: '0.4 mg/L',
-        status: { en: 'Calm Baseline', 'zh-HK': '平穩基準' },
-        fillPercent: 91,
-      },
-    ],
+    code: '01',
+    title: { en: 'MEASURE', 'zh-HK': '全面量化' },
+    stat: { en: '100+ Blood · DEXA · VO₂', 'zh-HK': '100+ 血液 · DEXA · VO₂' },
+    visual: (
+      <div className="flex h-9 items-end gap-1.5" aria-hidden="true">
+        {[34, 48, 30, 74, 58, 86, 68, 94, 78, 90].map((pct, i) => (
+          <span
+            key={i}
+            style={{ height: `${pct}%` }}
+            className={`flex-1 rounded-sm ${
+              i === 3 || i === 7 ? 'bg-[#C96678]' : 'bg-[#565892]/45'
+            }`}
+          />
+        ))}
+      </div>
+    ),
   },
-  functional: {
-    label: { en: 'VO₂ Max & DEXA', 'zh-HK': 'VO₂ Max 及 DEXA' },
-    scoreLabel: { en: 'Cardiorespiratory Percentile', 'zh-HK': '心肺適能百分位' },
-    scoreValue: 'Top 12%',
-    deltaLabel: { en: '+6.2% aerobic capacity over 6 mos', 'zh-HK': '過去 6 個月有氧適能提升 6.2%' },
-    metrics: [
-      {
-        name: { en: 'VO₂ Max Peak', 'zh-HK': '最大攝氧量' },
-        value: '49.5 mL/kg/min',
-        status: { en: 'High Capacity', 'zh-HK': '高適能水平' },
-        fillPercent: 88,
-      },
-      {
-        name: { en: 'Appendicular Lean Index', 'zh-HK': '四肢淨肌肉指數' },
-        value: '8.4 kg/m²',
-        status: { en: 'Balanced Mass', 'zh-HK': '均衡肌肉量' },
-        fillPercent: 84,
-      },
-      {
-        name: { en: 'Bone Mineral T-Score', 'zh-HK': '骨質密度 T 值' },
-        value: '+0.8 SD',
-        status: { en: 'Strong Density', 'zh-HK': '理想骨密度' },
-        fillPercent: 90,
-      },
-    ],
+  {
+    code: '02',
+    title: { en: 'SYNTHESIZE', 'zh-HK': '趨勢整合' },
+    stat: { en: 'AI Trends · Clinician Review', 'zh-HK': 'AI 縱向趨勢 · 臨床審閱' },
+    visual: (
+      <div className="flex h-9 items-center gap-2" aria-hidden="true">
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#DCE2EC]">
+          <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-[#565892] to-[#C96678]" />
+        </div>
+        <span className="font-mono text-[10px] font-semibold text-[#565892]">0.81×</span>
+      </div>
+    ),
   },
-  recovery: {
-    label: { en: 'Recovery & Minerals', 'zh-HK': '恢復與微量營養' },
-    scoreLabel: { en: 'Cellular Recovery Index', 'zh-HK': '細胞恢復指數' },
-    scoreValue: '91 / 100',
-    deltaLabel: { en: 'Clinician-reviewed wellness roadmap', 'zh-HK': '由專業臨床團隊審閱之優化方案' },
-    metrics: [
-      {
-        name: { en: 'Vitamin D (25-OH)', 'zh-HK': '維他命 D (25-OH)' },
-        value: '46 ng/mL',
-        status: { en: 'Target Met', 'zh-HK': '達標水平' },
-        fillPercent: 89,
-      },
-      {
-        name: { en: 'Ferritin Reserve', 'zh-HK': '鐵蛋白儲備' },
-        value: '98 ng/mL',
-        status: { en: 'Optimal Zone', 'zh-HK': '理想區間' },
-        fillPercent: 80,
-      },
-      {
-        name: { en: 'Omega-3 Index', 'zh-HK': 'Omega-3 指數' },
-        value: '8.2%',
-        status: { en: 'Optimal Zone', 'zh-HK': '理想區間' },
-        fillPercent: 87,
-      },
-    ],
+  {
+    code: '03',
+    title: { en: 'ACT IN HK', 'zh-HK': '實體據點' },
+    stat: { en: 'Labs · Physio · Diet · Sauna', 'zh-HK': '化驗 · 物理 · 膳食 · 桑拿' },
+    visual: (
+      <div className="flex h-9 items-center justify-between px-1" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#565892]" />
+        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
+        <span className="h-3 w-3 rounded-full bg-[#C96678]" />
+        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#565892]" />
+        <span className="h-px flex-1 border-t border-dashed border-[#8E9BB2]" />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#141923]" />
+      </div>
+    ),
   },
-};
-
-function PillarIcon({ id }: { id: 'biomarkers' | 'functional' | 'bioage' | 'action_plan' }) {
-  switch (id) {
-    case 'biomarkers':
-      return <Dna className="h-5 w-5 text-[#6E63B5]" aria-hidden="true" />;
-    case 'functional':
-      return <HeartPulse className="h-5 w-5 text-[#C26D82]" aria-hidden="true" />;
-    case 'bioage':
-      return <TrendingUp className="h-5 w-5 text-[#5A589C]" aria-hidden="true" />;
-    case 'action_plan':
-      return <ClipboardCheck className="h-5 w-5 text-[#8A6FB8]" aria-hidden="true" />;
-  }
-}
+];
 
 export function LandingPageClient({
   initialLocale,
@@ -149,23 +80,9 @@ export function LandingPageClient({
 }: LandingPageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [selectedTier, setSelectedTier] = useState<TierId>(initialTier);
-  const [previewTab, setPreviewTab] = useState<PreviewTab>('metabolic');
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   const dict = getDictionary(locale);
   const brandName = locale === 'zh-HK' ? BRAND_CONFIG.nameZh : BRAND_CONFIG.nameEn;
-  const activePlan = getPlanById(selectedTier);
-  const preview = PREVIEW_DATA[previewTab];
-  const privacyHref = buildHrefWithParams('/privacy', {
-    lang: locale,
-    tier: selectedTier,
-    utm: initialUtm,
-  });
-  const complianceHref = buildHrefWithParams('/compliance', {
-    lang: locale,
-    tier: selectedTier,
-    utm: initialUtm,
-  });
 
   useEffect(() => {
     document.documentElement.lang = locale === 'zh-HK' ? 'zh-HK' : 'en';
@@ -178,43 +95,7 @@ export function LandingPageClient({
       utm: initialUtm,
       tierId: initialTier,
     });
-    // Track initial landing view once per mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) return;
-
-    const elements = Array.from(document.querySelectorAll<HTMLElement>('.vela-reveal'));
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.setAttribute('data-reveal', 'visible');
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    for (const el of elements) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.95) {
-        el.setAttribute('data-reveal', 'pending');
-        observer.observe(el);
-      } else {
-        el.setAttribute('data-reveal', 'visible');
-      }
-    }
-
-    return () => observer.disconnect();
   }, []);
 
   const handleSelectTier = (tierId: TierId, annualPriceHkd?: number) => {
@@ -230,288 +111,161 @@ export function LandingPageClient({
 
   return (
     <div className="min-h-screen flex flex-col">
-      {/* Frosted Obsidian-Silver Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0E1117]/88 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-gradient-to-br from-[#5A589C]/40 to-[#C26D82]/35">
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#A9A4E8] to-[#E6A4B4]" />
-            </span>
-            <div>
-              <span className="block text-sm font-semibold tracking-wide text-white">
-                {brandName}
-              </span>
-              <span className="hidden text-[11px] text-[#9BA7BC] sm:block">
-                {dict.nav.brandTagline}
-              </span>
-            </div>
+      {/* Slim Teenage Engineering Instrument Header */}
+      <header className="sticky top-0 z-40 border-b border-[#CDD4DF] bg-[#EAEDF2]/90 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#141923]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#C96678] shadow-[0_0_8px_rgba(201,102,120,0.6)]" />
+            <span>{brandName}</span>
+            <span className="hidden text-[#7E8CA5] sm:inline">{'//'} HK 2027</span>
           </div>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-5 text-xs font-medium text-[#C8D0E0] md:flex"
+            className="hidden items-center gap-6 font-mono text-[11px] uppercase tracking-wider text-[#4E596C] md:flex"
           >
-            <a href="#pillars" className="transition-colors hover:text-white">
-              {dict.nav.pillarsLink}
+            <a href="#demo" className="transition-colors hover:text-[#141923]">
+              01 {locale === 'zh-HK' ? '互動示範' : 'DEMO'}
             </a>
-            <a href="#pricing" className="transition-colors hover:text-white">
-              {dict.nav.pricingLink}
+            <a href="#pricing" className="transition-colors hover:text-[#141923]">
+              02 {locale === 'zh-HK' ? '計劃' : 'PLANS'}
             </a>
-            <a href="#waitlist" className="transition-colors hover:text-white">
-              {dict.nav.waitlistLink}
+            <a href="#reserve" className="transition-colors hover:text-[#141923]">
+              03 {locale === 'zh-HK' ? '預留' : 'RESERVE'}
             </a>
-            <a href="#faq" className="transition-colors hover:text-white">
-              {dict.nav.faqLink}
-            </a>
-            <Link href={privacyHref} className="transition-colors hover:text-white">
-              {locale === 'zh-HK' ? '私隱聲明' : 'Privacy'}
-            </Link>
-            <Link href={complianceHref} className="transition-colors hover:text-white">
-              {locale === 'zh-HK' ? '合規條款' : 'Compliance'}
-            </Link>
-            <Link
-              href="/telemetry"
-              className="rounded-full border border-white/12 bg-white/5 px-3 py-1 text-[#D7DFEC] transition-colors hover:border-[#8A6FB8] hover:text-white"
-            >
-              {dict.nav.telemetryLink}
+            <Link href="/telemetry" className="transition-colors hover:text-[#141923]">
+              {locale === 'zh-HK' ? '數據' : 'TELEMETRY'}
             </Link>
           </nav>
 
-          <LanguageSwitcher
-            locale={locale}
-            pathname="/"
-            tier={selectedTier}
-            utm={initialUtm}
-            labelEn={dict.nav.langSwitchEn}
-            labelZh={dict.nav.langSwitchZh}
-            variant="dark"
-            onLocaleChange={setLocale}
-          />
+          <div className="flex items-center gap-2.5">
+            <LanguageSwitcher
+              locale={locale}
+              pathname="/"
+              tier={selectedTier}
+              utm={initialUtm}
+              labelEn="EN"
+              labelZh="繁"
+              variant="light"
+              onLocaleChange={setLocale}
+            />
+            <a
+              href="#reserve"
+              className="hidden items-center gap-1.5 rounded-full bg-[#10131A] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#565892] sm:inline-flex"
+            >
+              <span>{locale === 'zh-HK' ? '預留 HK$500' : 'RESERVE HK$500'}</span>
+            </a>
+          </div>
         </div>
       </header>
 
       <main className="flex-1">
-        {/* Hero: Deep Obsidian-Slate with Silver-Indigo / Rose-Slate Ambient Mesh */}
-        <section className="relative overflow-hidden bg-[#0E1117] pb-20 pt-14 text-[#F3F5F8] sm:pb-28 sm:pt-20">
-          {/* Ambient slow-drifting radial mesh */}
-          <div
-            aria-hidden="true"
-            className="vela-ambient-mesh pointer-events-none absolute inset-0 opacity-85"
-            style={{
-              background:
-                'radial-gradient(62% 52% at 22% 18%, rgba(90, 88, 156, 0.34) 0%, transparent 70%), radial-gradient(48% 48% at 82% 24%, rgba(194, 109, 130, 0.22) 0%, transparent 68%), radial-gradient(50% 50% at 54% 90%, rgba(138, 111, 184, 0.2) 0%, transparent 70%)',
-            }}
-          />
-
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              {/* Left Narrative */}
-              <div className="lg:col-span-7">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium tracking-wide text-[#D8DFEC] backdrop-blur-md">
-                    <Sparkles className="h-3.5 w-3.5 text-[#E39BAE]" aria-hidden="true" />
-                    <span>{dict.hero.badge}</span>
-                  </div>
-                  <span className="rounded-full border border-[#8A6FB8]/35 bg-[#5A589C]/20 px-3 py-1 font-mono text-[10px] tracking-wider text-[#DCD6F7]">
+        {/* BEAT 1: Hero + Interactive 3D Three.js Longevity Protocol Stage */}
+        <section id="demo" className="pb-10 pt-8 sm:pb-14 sm:pt-12">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid items-center gap-8 lg:grid-cols-12">
+              {/* Crisp Low-Text Hero Header & Unmistakable CTA */}
+              <div className="lg:col-span-5">
+                <div className="inline-flex items-center gap-2 rounded-md border border-[#CDD4DF] bg-white/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4E596C]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#565892]" />
+                  <span>
                     {locale === 'zh-HK'
-                      ? 'AI 縱向趨勢整合引擎'
-                      : 'ADAPTIVE BIOMARKER INTELLIGENCE'}
+                      ? '香港創始批次 · 2027 基準'
+                      : 'HK FOUNDING COHORT · 2027'}
                   </span>
                 </div>
 
-                <h1 className="mt-6 text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
-                  {dict.hero.headline}
+                <h1 className="mt-4 text-4xl font-semibold leading-[1.06] tracking-tight text-[#141923] sm:text-5xl">
+                  {locale === 'zh-HK' ? '身體數據，一覽無遺。' : 'Your body, instrumented.'}
                 </h1>
 
-                <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#C8D0E0] sm:text-lg">
-                  {dict.hero.subheadline}
+                <p className="mt-3.5 text-base leading-relaxed text-[#4E596C]">
+                  {locale === 'zh-HK'
+                    ? '100+ 生物標記 · DEXA + VO₂ · 直連香港化驗所、訓練、營養師與桑拿復原據點。'
+                    : '100+ biomarkers. DEXA + VO₂ max. Connected directly to real HK labs, training, diet & sauna.'}
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                {/* Primary & Secondary CTAs */}
+                <div className="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center">
                   <a
                     href="#reserve"
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#5A589C] via-[#6E63B5] to-[#B56576] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_-14px_rgba(110,99,181,0.65)] transition-all duration-300 hover:opacity-95"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#10131A] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(16,19,26,0.7)] transition-all duration-200 hover:bg-[#565892]"
                   >
-                    <span>{dict.hero.primaryCta}</span>
-                    <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      {locale === 'zh-HK'
+                        ? '預留 2027 名額 — HK$500'
+                        : 'Reserve 2027 Spot — HK$500'}
+                    </span>
+                    <ArrowDownRight className="h-4 w-4 text-[#E396A4]" aria-hidden="true" />
                   </a>
 
                   <a
                     href="#waitlist"
-                    className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/[0.05] px-7 py-3.5 text-sm font-semibold text-[#E8EDF5] backdrop-blur-md transition-colors duration-300 hover:border-white/35 hover:bg-white/10"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#BFC7D4] bg-white/85 px-5 py-3.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#141923] transition-colors hover:border-[#565892] hover:text-[#565892]"
                   >
-                    {dict.hero.secondaryCta}
+                    {locale === 'zh-HK' ? '免費候補' : 'WAITLIST'}
                   </a>
                 </div>
 
-                <ul className="mt-9 grid gap-2.5 text-xs text-[#C8D0E0] sm:grid-cols-2">
-                  {dict.hero.trustPoints.map((point) => (
-                    <li
-                      key={point}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C26D82]"
-                      />
-                      <span className="leading-relaxed">{point}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                <p className="mt-3 font-mono text-[10px] text-[#5E6A7E]">
+                  {locale === 'zh-HK'
+                    ? '100% 可退還訂金 · 7 個工作天退款 · 絕不自動扣款'
+                    : '100% refundable deposit · 7-day refund · No auto-charge'}
+                </p>
 
-              {/* Right Interactive Glassmorphic Biomarker Preview Widget */}
-              <div className="lg:col-span-5">
-                <div className="vela-float-widget rounded-[1.75rem] border border-white/15 bg-[#141923]/80 p-5 shadow-[0_30px_80px_-24px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:p-6">
-                  <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
-                    <div className="flex items-center gap-2.5">
-                      <Activity className="h-4 w-4 text-[#A9A4E8]" aria-hidden="true" />
-                      <div>
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#D7DFEC]">
-                          {locale === 'zh-HK' ? 'AI 縱向健康指標預覽' : 'AI Longitudinal Wellness Preview'}
-                        </span>
-                        <span className="block font-mono text-[10px] text-[#8E9BB2]">
-                          SIGNAL SYNTHESIS // MULTI-TIMEPOINT
-                        </span>
-                      </div>
-                    </div>
-                    <span className="rounded-full border border-[#8A6FB8]/40 bg-[#6E63B5]/20 px-2.5 py-0.5 text-[11px] font-medium text-[#DFD8F7]">
-                      {activePlan.name[locale]} • {formatHkd(activePlan.annualPriceHkd)}
+                {/* Compact 3-Metric Hardware Strip */}
+                <div className="mt-7 grid grid-cols-3 gap-2.5 border-t border-[#CDD4DF] pt-5 font-mono">
+                  <div>
+                    <span className="block text-xl font-semibold text-[#141923]">120+</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
+                      {locale === 'zh-HK' ? '生物標記' : 'MARKERS'}
                     </span>
                   </div>
-
-                  {/* Interactive Lens Switcher */}
-                  <div
-                    className="mt-4 grid grid-cols-3 gap-1.5 rounded-2xl border border-white/10 bg-white/[0.04] p-1"
-                    role="tablist"
-                    aria-label={
-                      locale === 'zh-HK' ? '健康指標類別切換' : 'Wellness preview categories'
-                    }
-                  >
-                    {(['metabolic', 'functional', 'recovery'] as const).map((tabKey) => {
-                      const active = previewTab === tabKey;
-                      return (
-                        <button
-                          key={tabKey}
-                          type="button"
-                          role="tab"
-                          aria-selected={active}
-                          onClick={() => setPreviewTab(tabKey)}
-                          className={`cursor-pointer rounded-xl px-2 py-2 text-[11px] font-medium transition-all duration-300 ${
-                            active
-                              ? 'bg-gradient-to-r from-[#5A589C] to-[#8A6FB8] text-white shadow-xs'
-                              : 'text-[#A6B2C8] hover:text-white'
-                          }`}
-                        >
-                          {PREVIEW_DATA[tabKey].label[locale]}
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  {/* Summary Stat */}
-                  <div className="mt-4 rounded-2xl border border-white/12 bg-gradient-to-br from-white/[0.07] to-white/[0.02] p-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-xs text-[#B8C2D4]">
-                        {preview.scoreLabel[locale]}
-                      </span>
-                      <span className="font-mono text-2xl font-semibold text-white">
-                        {preview.scoreValue}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-xs text-[#E3A6B5]">{preview.deltaLabel[locale]}</p>
-                  </div>
-
-                  {/* Metric Bars */}
-                  <div className="mt-4 space-y-3">
-                    {preview.metrics.map((metric) => (
-                      <div
-                        key={metric.name.en}
-                        className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
-                      >
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="font-medium text-[#E5EBF5]">{metric.name[locale]}</span>
-                          <span className="font-mono font-semibold text-white">
-                            {metric.value}
-                          </span>
-                        </div>
-                        <div className="mt-2 flex items-center gap-3">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#6E63B5] via-[#8A6FB8] to-[#C26D82] transition-all duration-500"
-                              style={{ width: `${metric.fillPercent}%` }}
-                            />
-                          </div>
-                          <span className="text-[10px] font-medium text-[#A6B2C8]">
-                            {metric.status[locale]}
-                          </span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* AI-native adaptive synthesis strip */}
-                  <div className="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[#8A6FB8]/25 bg-[#5A589C]/12 px-3.5 py-2.5 text-[11px] text-[#DCE1EE]">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#C6BEEF]">
-                      {locale === 'zh-HK' ? '智能趨勢摘要' : 'ADAPTIVE SYNTHESIS'}
+                  <div>
+                    <span className="block text-xl font-semibold text-[#141923]">113</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
+                      {locale === 'zh-HK' ? '港深據點' : 'HK/SZ SITES'}
                     </span>
-                    <span className="text-right text-[#D7DFEC]">
-                      {locale === 'zh-HK'
-                        ? '結合血液標記 + 體能基準，由專業臨床團隊審閱'
-                        : 'Biomarker + functional synthesis • Clinician-reviewed'}
+                  </div>
+                  <div>
+                    <span className="block text-xl font-semibold text-[#565892]">HK$500</span>
+                    <span className="text-[10px] uppercase tracking-wider text-[#5A6578]">
+                      {locale === 'zh-HK' ? '可退還訂金' : 'REFUNDABLE'}
                     </span>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* Four Pillars Section */}
-        <section id="pillars" aria-labelledby="pillars-heading" className="py-20 sm:py-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="vela-reveal mx-auto max-w-3xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#5A589C]">
-                {dict.pillars.eyebrow}
-              </p>
-              <h2
-                id="pillars-heading"
-                className="mt-3 text-3xl font-semibold tracking-tight text-[#141923] sm:text-4xl"
-              >
-                {dict.pillars.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#4A5568] sm:text-lg">
-                {dict.pillars.subtitle}
-              </p>
+              {/* Right: Interactive 3D Three.js Longevity Protocol Visualizer */}
+              <div className="lg:col-span-7">
+                <LongevityProtocol3D locale={locale} selectedTier={selectedTier} />
+              </div>
             </div>
 
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {dict.pillars.items.map((pillar) => (
-                <article
-                  key={pillar.id}
-                  className="vela-reveal vela-card-transition rounded-3xl border border-[#7E8CA5]/25 bg-white/85 p-6 shadow-[0_14px_38px_-24px_rgba(20,25,35,0.22)]"
+            {/* BEAT 2: Ultra-Compact Visual Closed Loop Strip (3 Hardware Tiles) */}
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {LOOP_STEPS.map((step) => (
+                <div
+                  key={step.code}
+                  className="rounded-2xl border border-[#CDD4DF] bg-[#F7F8FB]/95 p-4"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#5A589C]/20 bg-[#5A589C]/8">
-                      <PillarIcon id={pillar.id} />
-                    </div>
-                    <span className="rounded-full bg-[#E7EBF2] px-2.5 py-1 text-[11px] font-semibold text-[#3E4756]">
-                      {pillar.metric}
+                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[#565892]">
+                    <span>
+                      {step.code} {'//'} {step.title[locale]}
                     </span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#C96678]" />
                   </div>
-                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#141923]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4A5568]">
-                    {pillar.description}
+                  <div className="mt-2">{step.visual}</div>
+                  <p className="mt-1.5 font-mono text-[11px] font-medium text-[#374151]">
+                    {step.stat[locale]}
                   </p>
-                </article>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Interactive Annual Pricing Tiers */}
+        {/* BEAT 3: Compact Hardware Spec Pricing */}
         <PricingTiers
           locale={locale}
           dict={dict}
@@ -519,77 +273,35 @@ export function LandingPageClient({
           onSelectTier={(tierId, annualPriceHkd) => handleSelectTier(tierId, annualPriceHkd)}
         />
 
-        {/* Founding-Member HK$500 Refundable Deposit Card */}
-        <ReservationCard
-          locale={locale}
-          dict={dict}
-          selectedTier={selectedTier}
-          onSelectTier={(tierId) => handleSelectTier(tierId)}
-          utm={initialUtm}
-          stripeConfigured={stripeConfigured}
-        />
-
-        {/* Priority Waitlist & Qualification Form */}
-        <WaitlistForm
-          locale={locale}
-          dict={dict}
-          selectedTier={selectedTier}
-          onSelectTier={(tierId) => handleSelectTier(tierId)}
-          utm={initialUtm}
-        />
-
-        {/* FAQ Section */}
-        <section id="faq" aria-labelledby="faq-heading" className="py-16 sm:py-24">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#5A589C]">
-                {dict.faq.eyebrow}
-              </p>
-              <h2
-                id="faq-heading"
-                className="mt-3 text-3xl font-semibold tracking-tight text-[#141923]"
-              >
-                {dict.faq.title}
-              </h2>
-            </div>
-
-            <div className="mt-10 space-y-3.5">
-              {dict.faq.items.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <div
-                    key={item.question}
-                    className="rounded-2xl border border-[#7E8CA5]/25 bg-white/90 transition-colors hover:border-[#6E63B5]/40"
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left"
-                    >
-                      <span className="text-sm font-semibold text-[#141923] sm:text-base">
-                        {item.question}
-                      </span>
-                      <ChevronDown
-                        className={`h-4 w-4 shrink-0 text-[#5A589C] transition-transform duration-300 ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {isOpen ? (
-                      <div className="border-t border-[#7E8CA5]/15 px-6 pb-5 pt-3 text-sm leading-relaxed text-[#4A5568]">
-                        {item.answer}
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
+        {/* BEAT 4: Unified Side-by-Side Action Dock (Reserve HK$500 + Free Waitlist) */}
+        <section className="pb-16 pt-4 sm:pb-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid gap-5 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <ReservationCard
+                  locale={locale}
+                  dict={dict}
+                  selectedTier={selectedTier}
+                  onSelectTier={(tierId) => handleSelectTier(tierId)}
+                  utm={initialUtm}
+                  stripeConfigured={stripeConfigured}
+                />
+              </div>
+              <div className="lg:col-span-6">
+                <WaitlistForm
+                  locale={locale}
+                  dict={dict}
+                  selectedTier={selectedTier}
+                  onSelectTier={(tierId) => handleSelectTier(tierId)}
+                  utm={initialUtm}
+                />
+              </div>
             </div>
           </div>
         </section>
       </main>
 
+      {/* Bottom Disclaimers, Early-Access Refund Terms & PDPO PICS */}
       <ComplianceFooter
         locale={locale}
         dict={dict}
