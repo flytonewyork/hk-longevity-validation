@@ -1,16 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-alabaster: #faf9f6;
-  --color-stone-soft: #f3f2ee;
-  --color-hairline: #e5e3dc;
-  --color-ink: #181a1f;
-  --color-ink-secondary: #525660;
-  --color-ink-muted: #767a84;
-  --color-sage: #24614a;
-  --color-copper: #9a5b44;
+  --color-silver-ground: #f5f6f8;
+  --color-silver-surface: #eceff4;
+  --color-silver-border: #dde2ea;
+  --color-obsidian: #131720;
+  --color-ink: #161922;
+  --color-ink-muted: #525b6d;
+  --color-indigo-dusk: #5a589c;
+  --color-rose-slate: #bd6a7d;
 
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang HK",
+  --font-serif: "Instrument Serif", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang HK",
     "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
@@ -21,35 +22,38 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #faf9f6;
-  color: #181a1f;
+  background-color: #f5f6f8;
+  color: #161922;
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 body {
   min-height: 100vh;
-  background-color: #faf9f6;
-  color: #181a1f;
+  background-color: #f5f6f8;
+  color: #161922;
   overflow-x: clip;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
 .vela-ease {
   transition:
-    transform 280ms var(--ease-calm),
-    border-color 220ms var(--ease-calm),
-    background-color 220ms var(--ease-calm),
-    box-shadow 220ms var(--ease-calm),
-    color 220ms var(--ease-calm);
+    transform 360ms var(--ease-calm),
+    border-color 280ms var(--ease-calm),
+    background-color 280ms var(--ease-calm),
+    box-shadow 360ms var(--ease-calm),
+    opacity 280ms var(--ease-calm);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 1.5px solid #181a1f;
+  outline: 2px solid #5a589c;
   outline-offset: 2px;
 }
 

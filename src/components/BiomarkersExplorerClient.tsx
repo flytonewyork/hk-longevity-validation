@@ -30,7 +30,7 @@ export interface BiomarkersExplorerClientProps {
 
 function tierBadgeLabel(tier: TierId, locale: Locale): string {
   if (tier === 'essential') {
-    return locale === 'zh-HK' ? '基礎計劃起涵蓋' : 'From Essential';
+    return locale === 'zh-HK' ? '基礎計劃起涵蓋' : 'From Foundation';
   }
   if (tier === 'core') {
     return locale === 'zh-HK' ? '核心長壽起涵蓋' : 'From Core Longevity';
@@ -148,21 +148,21 @@ export function BiomarkersExplorerClient({
   })}#reserve`;
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#181A1F]">
-      {/* Restrained Editorial Header */}
-      <header className="sticky top-0 z-30 border-b border-[#E7E5DE] bg-[#FAF9F6]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
+    <div className="min-h-screen bg-[#F5F6F8] text-[#161922]">
+      {/* Lavender-Slate Editorial Header matching Homepage */}
+      <header className="sticky top-0 z-30 border-b border-[#DDE2EA] bg-[#F5F6F8]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <div className="flex items-center gap-4">
             <Link
               href={homeHref}
-              className="flex items-center gap-2.5 text-base font-semibold tracking-[-0.02em] text-[#181A1F]"
+              className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#161922]"
             >
-              <span className="h-2 w-2 rounded-full bg-[#181A1F]" />
+              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
               <span>{brandName}</span>
             </Link>
             <Link
               href={homeHref}
-              className="hidden items-center gap-1 text-sm font-medium text-[#525660] transition-colors hover:text-[#181A1F] sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] sm:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {locale === 'zh-HK' ? '返回主頁' : 'Overview'}
@@ -183,35 +183,36 @@ export function BiomarkersExplorerClient({
             />
             <Link
               href={reserveHref}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#181A1F] px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2C3038]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#161922] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C]"
             >
-              <span>{locale === 'zh-HK' ? '預留名額' : 'Reserve'}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>{locale === 'zh-HK' ? '預留 HK$500' : 'Reserve HK$500'}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-14">
+      <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pt-12">
         {/* Page Header + Search */}
-        <section className="flex flex-col justify-between gap-6 border-b border-[#E7E5DE] pb-8 lg:flex-row lg:items-end">
+        <section className="flex flex-col justify-between gap-6 border-b border-[#DDE2EA] pb-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl space-y-3">
-            <p className="text-sm font-medium text-[#767A84]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#5A589C]/20 bg-white/85 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A589C]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#BD6A7D]" />
               {locale === 'zh-HK'
-                ? '香港 SI 化驗單位 · 東亞族群理想區間'
+                ? '香港 SI 化驗單位 · 東亞族群參考區間'
                 : 'Hong Kong SI Units · East Asian Wellness Benchmarks'}
-            </p>
+            </span>
 
-            <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[#181A1F] sm:text-5xl">
+            <h1 className="font-editorial text-4xl leading-[1.08] tracking-[-0.02em] text-[#161922] sm:text-5xl">
               {locale === 'zh-HK'
                 ? '香港完整生物標記目錄'
                 : 'Every biomarker we track in Hong Kong.'}
             </h1>
 
-            <p className="text-base leading-relaxed text-[#525660]">
+            <p className="text-base leading-relaxed text-[#525B6D]">
               {locale === 'zh-HK'
-                ? '點擊左側互動 3D 人體器官或右側列表中的任何項目，查看清晰白話解釋、香港化驗所標準範圍及理想優化目標。'
-                : 'Select any organ on the 3D body or any row in the table to read a plain-English explanation alongside Hong Kong SI lab ranges and optimal targets.'}
+                ? '點擊左側透明 3D 生理結構圖中的任何器官標籤或右側列表項目，即時查看清晰白話解釋、香港化驗所標準範圍及理想目標。'
+                : 'Click any anatomical organ callout on the transparent 3D body or any row in the directory to read plain-English explanations alongside Hong Kong SI lab ranges and optimal targets.'}
             </p>
           </div>
 
@@ -221,7 +222,7 @@ export function BiomarkersExplorerClient({
             </label>
             <div className="relative">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8F99]"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#788296]"
                 aria-hidden="true"
               />
               <input
@@ -232,16 +233,16 @@ export function BiomarkersExplorerClient({
                 placeholder={
                   locale === 'zh-HK'
                     ? '搜尋 ApoB、三酸甘油酯、維他命 D...'
-                    : 'Search ApoB, Triglycerides, Vitamin D...'
+                    : 'Search ApoB, Triglycerides, HbA1c...'
                 }
-                className="w-full rounded-xl border border-[#DCD9D0] bg-white py-2.5 pl-10 pr-10 text-sm text-[#181A1F] placeholder:text-[#969AA3] focus:border-[#181A1F] focus:outline-none"
+                className="w-full rounded-2xl border border-[#D5DCE8] bg-white py-2.5 pl-10 pr-10 text-sm text-[#161922] placeholder:text-[#8A94A8] focus:border-[#5A589C] focus:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#767A84] hover:bg-[#F3F2EE] hover:text-[#181A1F]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#788296] hover:bg-[#ECEFF5] hover:text-[#161922]"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -256,16 +257,16 @@ export function BiomarkersExplorerClient({
             <button
               type="button"
               onClick={() => handleSelectCategoryFromBodyOrPill('all')}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                 activeCategory === 'all'
-                  ? 'bg-[#181A1F] text-white'
-                  : 'border border-[#E2E0D8] bg-white text-[#525660] hover:border-[#181A1F]/40 hover:text-[#181A1F]'
+                  ? 'bg-[#5A589C] text-white shadow-xs'
+                  : 'border border-[#D5DCE8] bg-white text-[#525B6D] hover:border-[#5A589C]/50 hover:text-[#161922]'
               }`}
             >
               <span>{locale === 'zh-HK' ? '全部系統' : 'All Systems'}</span>
               <span
-                className={`text-xs tabular-nums ${
-                  activeCategory === 'all' ? 'text-white/75' : 'text-[#8A8F99]'
+                className={`text-[11px] tabular-nums ${
+                  activeCategory === 'all' ? 'text-white/80' : 'text-[#788296]'
                 }`}
               >
                 {categoryCounts.all}
@@ -279,16 +280,16 @@ export function BiomarkersExplorerClient({
                   key={cat.id}
                   type="button"
                   onClick={() => handleSelectCategoryFromBodyOrPill(cat.id)}
-                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
+                  className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                     active
-                      ? 'bg-[#181A1F] text-white'
-                      : 'border border-[#E2E0D8] bg-white text-[#525660] hover:border-[#181A1F]/40 hover:text-[#181A1F]'
+                      ? 'bg-[#5A589C] text-white shadow-xs'
+                      : 'border border-[#D5DCE8] bg-white text-[#525B6D] hover:border-[#5A589C]/50 hover:text-[#161922]'
                   }`}
                 >
                   <span>{cat.label[locale]}</span>
                   <span
-                    className={`text-xs tabular-nums ${
-                      active ? 'text-white/75' : 'text-[#8A8F99]'
+                    className={`text-[11px] tabular-nums ${
+                      active ? 'text-white/80' : 'text-[#788296]'
                     }`}
                   >
                     {categoryCounts[cat.id]}
@@ -301,8 +302,8 @@ export function BiomarkersExplorerClient({
 
         {/* 2-Column Interactive Layout */}
         <section className="mt-2 grid items-start gap-8 lg:grid-cols-12">
-          {/* LEFT: Sticky 3D Body + Selected Biomarker Deep-Dive */}
-          <div className="space-y-6 lg:sticky lg:top-20 lg:col-span-5">
+          {/* LEFT: Sticky Transparent 3D Anatomy + Selected Biomarker Deep-Dive */}
+          <div className="space-y-6 lg:sticky lg:top-20 lg:col-span-6">
             <HumanBody3D
               locale={locale}
               activeCategory={activeCategory}
@@ -312,74 +313,74 @@ export function BiomarkersExplorerClient({
 
             <article
               data-testid="biomarker-detail-card"
-              className="rounded-2xl border border-[#E5E3DC] bg-white p-6"
+              className="rounded-3xl border border-[#DCE2EC] bg-white/95 p-6 shadow-[0_20px_50px_-28px_rgba(22,25,34,0.14)]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#24614A]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5A589C]/10 px-3 py-1 text-xs font-semibold text-[#5A589C]">
                   {selectedCategoryInfo.label[locale]}
                 </span>
-                <span className="rounded-full border border-[#E5E3DC] bg-[#FAF9F6] px-2.5 py-0.5 text-xs font-medium text-[#525660]">
+                <span className="rounded-full border border-[#DDE2EA] bg-[#F5F6F8] px-2.5 py-0.5 text-xs font-medium text-[#525B6D]">
                   {tierBadgeLabel(selectedBiomarker.includedFromTier, locale)}
                 </span>
               </div>
 
-              <h2 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-[#181A1F]">
+              <h2 className="mt-3 text-xl font-semibold tracking-tight text-[#161922]">
                 {locale === 'zh-HK'
                   ? selectedBiomarker.nameZh
                   : selectedBiomarker.technicalName}
               </h2>
 
-              <p className="mt-1 text-xs text-[#767A84]">
+              <p className="mt-1 text-xs text-[#788296]">
                 {locale === 'zh-HK'
                   ? `${selectedBiomarker.technicalName} · ${sampleBadgeLabel(selectedBiomarker.sampleType, locale)}`
                   : `${selectedBiomarker.nameZh} · ${sampleBadgeLabel(selectedBiomarker.sampleType, locale)}`}
               </p>
 
-              <p className="mt-3 text-sm leading-relaxed text-[#3C4049]">
+              <p className="mt-3 text-sm leading-relaxed text-[#434B5C]">
                 {selectedBiomarker.plainExplainer[locale]}
               </p>
 
               {/* HK Standard vs Optimal Ranges */}
               <div className="mt-5 grid grid-cols-2 gap-3 tabular-nums">
-                <div className="rounded-xl border border-[#EFEDE7] bg-[#FAF9F6] p-3.5">
-                  <p className="text-xs text-[#767A84]">
+                <div className="rounded-2xl border border-[#E5E9F2] bg-[#F5F6F8] p-3.5">
+                  <p className="text-xs text-[#788296]">
                     {locale === 'zh-HK' ? '香港標準範圍' : 'HK Lab Reference'}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#181A1F]">
+                  <p className="mt-1 text-sm font-semibold text-[#161922]">
                     {selectedBiomarker.hkStandardRange}
                   </p>
                 </div>
-                <div className="rounded-xl border border-[#24614A]/20 bg-[#F4F8F6] p-3.5">
-                  <p className="text-xs text-[#24614A]">
+                <div className="rounded-2xl border border-[#5A589C]/25 bg-[#5A589C]/[0.06] p-3.5">
+                  <p className="text-xs font-medium text-[#5A589C]">
                     {locale === 'zh-HK' ? '香港理想目標' : 'HK Optimal Target'}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#1B4A38]">
+                  <p className="mt-1 text-sm font-semibold text-[#3C3A73]">
                     {selectedBiomarker.hkOptimalRange}
                   </p>
                 </div>
               </div>
 
               {/* HK Demographic Context */}
-              <div className="mt-4 rounded-xl border border-[#EFEDE7] bg-[#FAF9F6] p-4">
-                <p className="text-xs font-semibold text-[#181A1F]">
+              <div className="mt-4 rounded-2xl border border-[#E5E9F2] bg-[#F8F9FC] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A589C]">
                   {locale === 'zh-HK'
                     ? '香港及東亞族群解讀重點'
                     : 'Hong Kong Demographic Context'}
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#525660]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#525B6D]">
                   {selectedBiomarker.hkDemographicNote[locale]}
                 </p>
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
-                <span className="text-xs text-[#767A84]">
+                <span className="text-xs text-[#788296]">
                   {locale === 'zh-HK'
                     ? '香港合作化驗所及中心檢測'
                     : 'Tested at HK partner labs'}
                 </span>
                 <Link
                   href={reserveHref}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#181A1F] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#2C3038]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#161922] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C]"
                 >
                   <span>
                     {locale === 'zh-HK' ? 'HK$500 預留基準測試' : 'Include in My Baseline'}
@@ -391,38 +392,38 @@ export function BiomarkersExplorerClient({
           </div>
 
           {/* RIGHT: Scrollable Superpower-Style Biomarker Table */}
-          <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-2xl border border-[#E5E3DC] bg-white">
+          <div className="lg:col-span-6">
+            <div className="overflow-hidden rounded-3xl border border-[#DCE2EC] bg-white shadow-[0_20px_50px_-28px_rgba(22,25,34,0.14)]">
               {/* Table Header */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEDE7] bg-[#FAF9F6] px-6 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EDF0F6] bg-[#F8F9FC] px-5 py-4">
                 <div>
-                  <h2 className="text-base font-semibold text-[#181A1F]">
+                  <h2 className="text-base font-semibold text-[#161922]">
                     {activeCategory === 'all'
                       ? locale === 'zh-HK'
                         ? '香港核心生物標記列表'
                         : 'Hong Kong Core Biomarker Directory'
                       : getCategoryById(activeCategory).label[locale]}
                   </h2>
-                  <p className="text-xs text-[#767A84]">
+                  <p className="text-xs text-[#788296]">
                     {locale === 'zh-HK'
                       ? `顯示 ${filteredBiomarkers.length} 項代表性核心指標（完整計劃涵蓋 70–120+ 項）`
                       : `Showing ${filteredBiomarkers.length} flagship markers (full panels span 70–120+ markers)`}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#525660]">
+                <span className="rounded-full bg-[#5A589C]/10 px-2.5 py-1 text-[11px] font-semibold text-[#5A589C]">
                   {locale === 'zh-HK' ? '香港 SI 單位' : 'HK SI Units'}
                 </span>
               </div>
 
-              {/* Column Headers */}
-              <div className="hidden grid-cols-12 items-center gap-4 border-b border-[#F2F0EB] bg-white px-6 py-3 text-xs font-medium text-[#767A84] sm:grid">
-                <div className="col-span-7">
+              {/* Column Headers — balanced widths so ranges never break mid-unit */}
+              <div className="hidden grid-cols-12 items-center gap-3 border-b border-[#EDF0F6] bg-white px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#788296] sm:grid">
+                <div className="col-span-6">
                   {locale === 'zh-HK'
                     ? '測試名稱與白話解釋'
                     : 'Biomarker & Plain-English Meaning'}
                 </div>
-                <div className="col-span-2 text-right">
-                  {locale === 'zh-HK' ? '標準範圍' : 'HK Lab'}
+                <div className="col-span-3 text-right">
+                  {locale === 'zh-HK' ? '香港標準' : 'HK Lab'}
                 </div>
                 <div className="col-span-3 text-right">
                   {locale === 'zh-HK' ? '理想目標' : 'HK Optimal'}
@@ -431,17 +432,17 @@ export function BiomarkersExplorerClient({
 
               {/* Scrollable Table Rows */}
               <div
-                className="max-h-[780px] divide-y divide-[#F2F0EB] overflow-y-auto"
+                className="max-h-[820px] divide-y divide-[#EDF0F6] overflow-y-auto"
                 data-testid="biomarker-table-list"
               >
                 {filteredBiomarkers.length === 0 ? (
                   <div className="px-6 py-14 text-center">
-                    <p className="text-sm font-semibold text-[#181A1F]">
+                    <p className="text-sm font-semibold text-[#161922]">
                       {locale === 'zh-HK'
                         ? '找不到相符的生物標記'
                         : 'No matching biomarkers found'}
                     </p>
-                    <p className="mt-1 text-xs text-[#767A84]">
+                    <p className="mt-1 text-xs text-[#788296]">
                       {locale === 'zh-HK'
                         ? '試試搜尋 ApoB、HbA1c、三酸甘油酯或維他命 D。'
                         : 'Try searching ApoB, Triglycerides, HbA1c, Vitamin D, or DEXA.'}
@@ -452,7 +453,7 @@ export function BiomarkersExplorerClient({
                         setSearchQuery('');
                         setActiveCategory('all');
                       }}
-                      className="mt-4 rounded-full bg-[#181A1F] px-4 py-2 text-xs font-medium text-white"
+                      className="mt-4 rounded-full bg-[#5A589C] px-4 py-2 text-xs font-semibold text-white"
                     >
                       {locale === 'zh-HK' ? '顯示全部標記' : 'Show All Biomarkers'}
                     </button>
@@ -469,41 +470,41 @@ export function BiomarkersExplorerClient({
                         onClick={() => handleSelectBiomarker(marker)}
                         data-testid={`biomarker-row-${marker.slug}`}
                         aria-pressed={isSelected}
-                        className={`block w-full px-6 py-4 text-left transition-colors ${
+                        className={`block w-full px-5 py-4 text-left transition-colors ${
                           isSelected
-                            ? 'bg-[#F5F4F0] ring-1 ring-inset ring-[#181A1F]/25'
-                            : 'bg-white hover:bg-[#FAF9F6]'
+                            ? 'bg-[#5A589C]/[0.07] ring-1 ring-inset ring-[#5A589C]/35'
+                            : 'bg-white hover:bg-[#F8F9FC]'
                         }`}
                       >
-                        <div className="grid items-start gap-3 sm:grid-cols-12 sm:gap-4">
-                          <div className="sm:col-span-7">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="text-sm font-semibold text-[#181A1F]">
+                        <div className="grid items-start gap-3 sm:grid-cols-12">
+                          <div className="sm:col-span-6">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="text-sm font-semibold text-[#161922]">
                                 {locale === 'zh-HK' ? marker.nameZh : marker.technicalName}
                               </span>
-                              <span className="text-xs text-[#8A8F99]">
+                              <span className="text-xs text-[#788296]">
                                 · {cat.shortLabel[locale]}
                               </span>
                             </div>
-                            <p className="mt-1 text-sm leading-relaxed text-[#525660]">
+                            <p className="mt-1 text-xs leading-relaxed text-[#525B6D]">
                               {marker.plainExplainer[locale]}
                             </p>
                           </div>
 
-                          <div className="flex items-center justify-between sm:col-span-2 sm:block sm:text-right tabular-nums">
-                            <span className="text-xs text-[#8A8F99] sm:hidden">
+                          <div className="flex items-center justify-between sm:col-span-3 sm:block sm:text-right tabular-nums">
+                            <span className="text-xs text-[#788296] sm:hidden">
                               {locale === 'zh-HK' ? '香港標準' : 'HK Lab'}
                             </span>
-                            <span className="text-xs font-medium text-[#525660]">
+                            <span className="text-xs font-medium text-[#525B6D]">
                               {marker.hkStandardRange}
                             </span>
                           </div>
 
                           <div className="flex items-center justify-between sm:col-span-3 sm:block sm:text-right tabular-nums">
-                            <span className="text-xs text-[#24614A] sm:hidden">
+                            <span className="text-xs text-[#5A589C] sm:hidden">
                               {locale === 'zh-HK' ? '理想目標' : 'HK Optimal'}
                             </span>
-                            <span className="text-xs font-semibold text-[#24614A]">
+                            <span className="inline-block rounded-full bg-[#5A589C]/10 px-2.5 py-0.5 text-xs font-semibold text-[#5A589C]">
                               {marker.hkOptimalRange}
                             </span>
                           </div>
@@ -516,14 +517,14 @@ export function BiomarkersExplorerClient({
             </div>
 
             {/* Bottom Callout */}
-            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E5E3DC] bg-white p-6 sm:flex-row sm:items-center">
-              <div className="max-w-lg">
-                <p className="text-base font-semibold text-[#181A1F]">
+            <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#DCE2EC] bg-white p-6 sm:flex-row sm:items-center">
+              <div className="max-w-md">
+                <p className="text-base font-semibold text-[#161922]">
                   {locale === 'zh-HK'
                     ? '建立您的 2027 香港個人健康基準'
                     : 'Establish your Hong Kong baseline.'}
                 </p>
-                <p className="mt-1 text-sm text-[#525660]">
+                <p className="mt-1 text-xs leading-relaxed text-[#525B6D]">
                   {locale === 'zh-HK'
                     ? '創始會員 HK$500 預留訂金可於啟動前 7 個工作天內全額退還，絕不自動扣除餘額。'
                     : 'Reserve Founding Cohort access with a HK$500 deposit—100% refundable within 7 business days before activation.'}
@@ -531,10 +532,10 @@ export function BiomarkersExplorerClient({
               </div>
               <Link
                 href={reserveHref}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#181A1F] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#2C3038]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#161922] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C]"
               >
                 <span>{locale === 'zh-HK' ? '前往 HK$500 預留' : 'Reserve HK$500'}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
