@@ -1,0 +1,25 @@
+{
+  "task_id": "T15",
+  "title": "HK/SZ 113-endpoint physical healthcare & wellness partner directory and PMF-first strategy",
+  "milestone": "M1",
+  "status": "done",
+  "owner_account": "flytonewyork",
+  "owner_agent_id": "PartnerResearch-BD",
+  "branch": "main",
+  "base_commit": "0a2654f",
+  "latest_commit": "partner-i18n-sync",
+  "owned_paths": [
+    "partners/hk_sz_endpoints.json",
+    "partners/README.md",
+    "docs/PARTNER_NETWORK_HK_SZ.md"
+  ],
+  "checkpoints": [
+    {
+      "ts": "2026-12-28T10:03:00Z",
+      "sha": "partner-i18n-sync",
+      "summary": "Verified 113 HK/SZ healthcare & wellness endpoints across all 11 categories (73 HK, 36 SZ, 4 HK/SZ) in partners/hk_sz_endpoints.json, partners/README.md, and docs/PARTNER_NETWORK_HK_SZ.md."
+    }
+  ],
+  "next_step": "Completed (Phase 1 referral access on activation; Phase 2 wholesale contracts post-PMF)",
+  "blockers": []
+}

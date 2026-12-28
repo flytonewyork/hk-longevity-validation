@@ -1,4 +1,4 @@
-# Task Index (`T01`–`T14`)
+# Task Index (`T01`–`T15`)
 
 Source of truth for task ownership, dependencies, and live handoff state lives in individual `.collab/tasks/<TASK_ID>.json` files and `.collab/leases/<TASK_ID>.lock.json`. Run `node scripts/collab.mjs status` for live status.
 
@@ -18,3 +18,4 @@ Source of truth for task ownership, dependencies, and live handoff state lives i
 | `T12` | M4 | `Implementer-M4` | `blocked` *(dry-run done; live blocked)* | `main` (`9fdb1dd`) | `T02` | `campaigns/google/*`, `scripts/publish_google_ads.mjs`, `scripts/validate_campaigns.mjs` | `.collab/tasks/T12.json` |
 | `T13` | M5 | `TestWriter-M5` | `done` | `main` (`49e07ef`) | `T05`, `T11`, `T12` | `tests/compliance.test.ts`, `tests/campaigns.test.ts` | `.collab/tasks/T13.json` |
 | `T14` | M5 | `TestWriter-M5` | `done` | `main` (`49e07ef`) | `T07`–`T10` | `tests/api.test.ts`, `tests/utm-analytics.test.ts`, `tests/ui.test.tsx` | `.collab/tasks/T14.json` |
+| `T15` | M1/M4 | `PartnerResearch-BD` | `done` | `main` | `T02` | `partners/hk_sz_endpoints.json`, `partners/README.md`, `docs/PARTNER_NETWORK_HK_SZ.md` | `.collab/tasks/T15.json` |

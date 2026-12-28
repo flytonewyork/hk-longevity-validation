@@ -43,6 +43,12 @@ All tiers are denominated in Hong Kong Dollars (`HK$`) with annual billing frami
 - **No Premature Clinical Build**: Zero EHR, laboratory LIS/HL7 integration, or patient-portal code is built until GTM distribution channels and HK demand hypotheses (H1–H4 + >= 1 live paying HK$500 reservation) are validated.
 - See `docs/GTM_PLAYBOOK.md` for Paid Search, Paid Social, HK organic/B2B distribution probes, and the automated compliant prompt-hacking workflow.
 
+### 1.5 Commercial Partner Strategy (PMF-First -> Wholesale-at-Scale & HK/SZ Dual-Hub)
+- **Physical Endpoint Grounding**: Actionable longevity connects longitudinal biomarker tracking directly to real physical healthcare, performance, and recovery endpoints across Hong Kong and Shenzhen (`partners/hk_sz_endpoints.json`, **113 verified endpoints** across 11 categories: `73 HK`, `36 SZ`, `4 HK/SZ`; documented in `docs/PARTNER_NETWORK_HK_SZ.md` and `partners/README.md`).
+- **Phase 1 (PMF-First Retail & Referral Access)**: During Founding Cohort validation (`2027 Baseline`), avoid multi-year wholesale volume minimums or custom HL7/LIS builds; coordinate early members via priority booking referrals and vouchers across established HK & SZ providers while validating H1–H4 and tier mix.
+- **Phase 2 (Wholesale-at-Scale & Cross-Border Arbitrage)**: Compress unit COGS 30–60% via custom white-label 70–120+ biomarker SKUs (`PHDiagnostics`, `PathLab`, `KingMed`, `Dian`, `BGI`), block-booked DEXA/VO₂ max slots (`HKU Active Health`, `Joint Dynamics`, `OT&P`), and optional cross-border HK–SZ imaging, GI endoscopy, and thermal recovery options (strictly under dual-jurisdiction PDPO/PIPL consent).
+- **Compliance Separation**: Partner clinic/entity names remain in `partners/` and private onboarding flows — public landing copy and paid ads preserve strict MCHK (no named HK doctors/clinic endorsements) and UMAO (Cap. 231) compliance.
+
 ---
 
 ## 2. System Architecture

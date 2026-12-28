@@ -22,51 +22,51 @@ export function buildEnDictionary(): Dictionary {
     },
     hero: {
       badge: 'Hong Kong Founding Cohort · 2027 Baseline',
-      headline: 'Measure what matters. Optimize your healthspan in Hong Kong.',
+      headline: 'From biomarker intelligence to real physical wellness endpoints.',
       subheadline:
-        'Begin 2027 with clarity — combine 70–120+ longitudinal biomarkers, DEXA body composition, VO₂ max cardiorespiratory benchmarking, and biological age trend tracking in one clinician-reviewed wellness membership.',
+        'Begin 2027 with clarity — bridge 70–120+ longitudinal biomarkers, pathology panels, DEXA, and VO₂ max directly with real Hong Kong physical endpoints across performance training, physiotherapy, clinical dietetics, and thermal sauna recovery.',
       primaryCta: 'Reserve Founding Access (HK$500)',
       secondaryCta: 'Join Priority Waitlist',
       trustPoints: [
-        '70–120+ blood, metabolic, lipid & micronutrient biomarkers',
-        'DEXA body composition & VO₂ max fitness testing via HK partner centres',
-        'Biological age & multi-year longitudinal wellness dashboard',
+        '70–120+ pathology, metabolic, lipid & micronutrient biomarkers',
+        'DEXA, VO₂ max & imaging linked to real physical wellness endpoints',
+        'Performance training, physiotherapy, dietetics & sauna/cold-plunge recovery',
         '100% refundable HK$500 founding deposit • 7-business-day refund guarantee',
       ],
     },
     pillars: {
-      eyebrow: 'Four Pillars of Preventative Longevity',
-      title: 'Built for proactive adults who want clarity before plateaus happen',
+      eyebrow: 'Evidence-Informed Care + Real Physical Endpoints',
+      title: 'Actionable health data bridged to real-world wellness services',
       subtitle:
-        'Move beyond fragmented annual check-ups with structured biomarker tracking, functional fitness metrics, and evidence-informed lifestyle guidance.',
+        'Beyond passive app tips or behavioural nudges. We connect evidence-based biomarker and physiological analysis directly with coordinated Hong Kong training, dietetics, recovery, and wellness endpoints—now onboarding partner sites for our 2027 Founding Cohort.',
       items: [
         {
           id: 'biomarkers',
-          title: 'Comprehensive Biomarker Panels',
+          title: 'Pathology & Biomarker Analysis',
           metric: '70–120+ Markers',
           description:
-            'Track metabolic, lipid, hormone, inflammation, and micronutrient markers over time across Hong Kong partner laboratories so subtle shifts are visible early.',
+            'Track metabolic, lipid, hormone, inflammation, and micronutrient panels across Hong Kong partner laboratories so every protocol starts from objective blood data.',
         },
         {
           id: 'functional',
-          title: 'DEXA & VO₂ Max Benchmarking',
-          metric: 'Body + Cardio Fitness',
+          title: 'DEXA, VO₂ Max & Imaging',
+          metric: 'Physiological Baseline',
           description:
-            'Quantify lean muscle mass, visceral adipose distribution, bone mineral density, and peak aerobic capacity at accredited Hong Kong testing centres.',
+            'Quantify lean muscle mass, visceral fat, bone mineral density, and peak aerobic capacity—translating physiological testing into measurable training and nutrition targets.',
         },
         {
           id: 'bioage',
-          title: 'Biological Age & Longitudinal Trends',
-          metric: 'Multi-Timepoint Trajectory',
+          title: 'Real Physical Wellness Endpoints',
+          metric: 'Training · Diet · Sauna',
           description:
-            'Compare your personal biomarker trajectory against age- and sex-adjusted wellness reference ranges rather than waiting for out-of-range surprises.',
+            'Connect your data directly with real-world sessions—high-end strength and conditioning, physiotherapy, clinical dietetics, and thermal sauna, cold-plunge, or spa recovery spaces.',
         },
         {
           id: 'action_plan',
-          title: 'Clinician-Reviewed Action Plans',
-          metric: 'Personalized Roadmap',
+          title: 'Integrated Management Protocols',
+          metric: 'Beyond Passive Advice',
           description:
-            'Receive practical nutrition, sleep, exercise, supplementation, and re-testing roadmaps reviewed by our clinical wellness team.',
+            'Clinician-reviewed wellness protocols that coordinate biomarker re-testing, nutrition, performance training, and recovery endpoints across one unified roadmap as our HK partner network onboards.',
         },
       ],
     },
@@ -190,9 +190,9 @@ export function buildEnDictionary(): Dictionary {
           answer: `You may request a full HK$500 refund anytime before your membership activates by emailing ${BRAND_CONFIG.supportEmail}. Refunds are returned to your original payment method within ${BRAND_CONFIG.refundBusinessDays} business days. If the founding cohort does not proceed, deposits are refunded automatically.`,
         },
         {
-          question: 'Where are blood draws, DEXA scans, and VO₂ max tests conducted in Hong Kong?',
+          question: 'How do biomarkers connect with real training, dietetics, and recovery endpoints in Hong Kong?',
           answer:
-            'Testing is coordinated across accredited partner laboratories and fitness/imaging centres across Hong Kong Island and Kowloon once your cohort membership activates.',
+            'Unlike passive habit apps that stop at general tips, VelaHealth HK coordinates partner pathology labs, imaging, and DEXA/VO₂ max testing directly with physical wellness endpoints—including high-end exercise training, physiotherapy, clinical dietetics, and thermal sauna/recovery spaces across Hong Kong Island and Kowloon as our 2027 Founding Cohort partner network onboards.',
         },
         {
           question: 'Is this a medical clinic or diagnostic service?',

@@ -27,6 +27,11 @@
       "ts": "2026-12-28T09:47:00Z",
       "sha": "cb8eeff",
       "summary": "Updated EN/zh-HK dictionaries with subtle Founding Cohort · 2027 Baseline editorial copy and verified compliance + UI tests."
+    },
+    {
+      "ts": "2026-12-28T10:03:00Z",
+      "sha": "partner-i18n-sync",
+      "summary": "Updated src/lib/i18n/en.ts and src/lib/i18n/zh-HK.ts (hero, pillars, faq) with PMF-first real physical healthcare & high-end wellness endpoint positioning."
     }
   ],
   "next_step": "Completed",

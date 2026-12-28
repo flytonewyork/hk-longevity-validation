@@ -1,0 +1,2065 @@
+{
+  "schema_version": "1.0.0",
+  "last_verified": "2026-12-28",
+  "scope": "Hong Kong (HK) & Shenzhen (SZ) Healthcare & Wellness Endpoints Directory",
+  "verification_policy": "All entities, domains, locations, and service scopes were verified via web search on 2026-12-28. Unverified direct phone numbers or personal emails are never fabricated and use `verify_via_official_site` or `null`.",
+  "categories": [
+    {
+      "key": "pathology_blood_labs",
+      "label_en": "Pathology & Blood Labs",
+      "label_zh": "病理及血液化驗室"
+    },
+    {
+      "key": "medical_imaging",
+      "label_en": "Medical Imaging (MRI / CT / Ultrasound)",
+      "label_zh": "醫學影像（MRI / CT / 超聲波）"
+    },
+    {
+      "key": "dexa_vo2_metabolic",
+      "label_en": "DEXA & VO₂ Max / Metabolic & Functional Testing",
+      "label_zh": "DEXA 骨密度體成分及 VO₂ Max 心肺代謝評估"
+    },
+    {
+      "key": "pharmacies_dispensaries",
+      "label_en": "Pharmacies & Compounding / Supplement Dispensaries",
+      "label_zh": "註冊藥房及營養補充劑配藥中心"
+    },
+    {
+      "key": "endoscopy_centres",
+      "label_en": "Endoscopy Centres (GI / Colonoscopy / Gastroscopy)",
+      "label_zh": "腸胃內視鏡中心（胃鏡 / 腸鏡）"
+    },
+    {
+      "key": "physiotherapy_rehab",
+      "label_en": "Physiotherapy & Rehabilitation",
+      "label_zh": "物理治療及運動康復中心"
+    },
+    {
+      "key": "personal_training_gyms",
+      "label_en": "Personal Training & High-End Performance Gyms",
+      "label_zh": "私人教練及高端體能訓練中心"
+    },
+    {
+      "key": "dietitians_nutrition",
+      "label_en": "Dietitians & Precision Nutrition",
+      "label_zh": "註冊營養師及精準營養管理"
+    },
+    {
+      "key": "recovery_wellness_centres",
+      "label_en": "Recovery & High-End Wellness Centres (Spa, Sauna, Cold Plunge, HBOT, Red Light)",
+      "label_zh": "身心恢復及高端水療中心（桑拿、冰浴、高壓氧、紅光）"
+    },
+    {
+      "key": "tcm",
+      "label_en": "Traditional Chinese Medicine (CMPs, Herbal, Acupuncture)",
+      "label_zh": "中醫診療、草本配方及針灸"
+    },
+    {
+      "key": "adjacent_health_services",
+      "label_en": "Adjacent Health Services (Sleep, Optometry, Dental, Mobile Phlebotomy, Concierge)",
+      "label_zh": "延伸健康服務（睡眠評估、視光、牙科、上門抽血及跨境醫療禮賓）"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "hk-lab-phdiagnostics",
+      "name_en": "PHC Medical Diagnostic Centre (PHDiagnostics / PHC Lab)",
+      "name_zh": "寶康醫療診斷中心 / PHC 化驗所",
+      "category": "pathology_blood_labs",
+      "city": "HK",
+      "district": "Central / Multi-district HK",
+      "official_url": "https://www.phclab.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Comprehensive blood chemistry panels",
+        "Lipid, metabolic, hormone, and thyroid biomarkers",
+        "Clinical pathology and phlebotomy"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Member voucher referral for 70-120+ biomarker panels. Phase 2: White-label custom VelaHealth longevity blood panel SKUs with bulk per-panel tiered pricing and HL7/JSON lab report delivery.",
+      "compliance_notes": "HK registered medical laboratory; requires clinician requisition for restricted tests; PDPO explicit consent before transmitting lab reports; no disease-cure claims on public marketing.",
+      "verification_source": "Verified active HK laboratory website phclab.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-lab-pathlab",
+      "name_en": "PathLab Medical Laboratories",
+      "name_zh": "栢立醫學化驗所",
+      "category": "pathology_blood_labs",
+      "city": "HK",
+      "district": "Central / Mong Kok / Multi-district HK",
+      "official_url": "https://www.pathlabhk.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Routine and specialty blood testing",
+        "Endocrinology, metabolic, and micronutrient panels",
+        "Walk-in phlebotomy centres across HK"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Direct outpatient referral across HK Island and Kowloon draw centres. Phase 2: Corporate panel rate card for high-frequency quarterly re-testing (Executive tier 4x/yr).",
+      "compliance_notes": "HK medical lab network; clinician referral protocol required; PDPO consent mandatory for longitudinal report ingestion.",
+      "verification_source": "Verified active HK laboratory website pathlabhk.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-lab-diagnostix",
+      "name_en": "Diagnostix Medical Centre & Pathology Laboratories",
+      "name_zh": "化驗室醫療診斷中心",
+      "category": "pathology_blood_labs",
+      "city": "HK",
+      "district": "Central / Tsim Sha Tsui / Causeway Bay",
+      "official_url": "https://www.diagnostix.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Hematology, biochemistry, and hormone testing",
+        "Combined blood pathology and baseline imaging workflows",
+        "Corporate health screening"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Priority booking for Central/TST cohorts. Phase 2: Bundled blood + baseline ultrasound/X-ray wholesale packages.",
+      "compliance_notes": "Must not name individual HK medical practitioners on public marketing; PDPO opt-in required for cross-system record transfer.",
+      "verification_source": "Verified active HK diagnostic centre website diagnostix.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-lab-hkmpdc",
+      "name_en": "Hong Kong Molecular Pathology Diagnostic Centre (HKMPDC)",
+      "name_zh": "香港分子病理檢驗中心",
+      "category": "pathology_blood_labs",
+      "city": "HK",
+      "district": "Kowloon Bay / Kwun Tong",
+      "official_url": "https://www.hkmpdc.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Molecular pathology and specialty biomarker assays",
+        "PCR, genomic, and precision specialty panels"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Specialty add-on tier for Executive members seeking advanced molecular panels. Phase 2: Volume-discounted specialty biomarker assays.",
+      "compliance_notes": "Strictly position as clinician-ordered wellness/biomarker intelligence; zero UMAO cancer-screening or diagnostic claims in public ads.",
+      "verification_source": "Verified active HK molecular lab website hkmpdc.com and ITC HK reference via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-lab-prenetics",
+      "name_en": "Prenetics / CircleDNA",
+      "name_zh": "Prenetics / CircleDNA",
+      "category": "pathology_blood_labs",
+      "city": "HK",
+      "district": "Quarry Bay / Hong Kong HQ",
+      "official_url": "https://prenetics.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Whole-exome / NGS wellness genomics (CircleDNA)",
+        "Nutrition, fitness, sleep, and longevity trait genomics",
+        "At-home saliva collection logistics"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Wholesale kit procurement as an Executive tier onboarding perk. Phase 2: API integration for genomic trait overlays inside biological-age dashboards.",
+      "compliance_notes": "Public framing must emphasize wellness, nutrition, and fitness traits rather than hereditary disease diagnosis (UMAO Cap. 231).",
+      "verification_source": "Verified HK-headquartered genomics provider prenetics.com and circledna.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-lab-bgi",
+      "name_en": "BGI Group / BGI Genomics",
+      "name_zh": "華大基因",
+      "category": "pathology_blood_labs",
+      "city": "SZ",
+      "district": "Yantian District, Shenzhen",
+      "official_url": "https://www.genomics.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "High-throughput genomics and multi-omics sequencing",
+        "Gut microbiome, metabolomics, and longevity omics research",
+        "Clinical mass spectrometry biomarker panels"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Specialty multi-omics/microbiome kit sourcing in Shenzhen. Phase 2: Deep wholesale pricing on gut microbiome and metabolomic longevity panels for cross-border Executive members.",
+      "compliance_notes": "Cross-border Mainland-HK genomic/biological sample & data transfers require strict Mainland PIPL and HK PDPO cross-border consent and regulatory compliance.",
+      "verification_source": "Verified BGI HQ No. 9 Yunhua Road, Yantian, Shenzhen and genomics.cn via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-lab-kingmed",
+      "name_en": "KingMed Diagnostics (Shenzhen Regional Lab)",
+      "name_zh": "金域醫學（深圳區域檢驗中心）",
+      "category": "pathology_blood_labs",
+      "city": "SZ",
+      "district": "Nanshan / Futian Regional Network, Shenzhen",
+      "official_url": "https://www.kingmed.com.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "3,000+ clinical pathology and esoteric biomarker tests",
+        "Mass spectrometry vitamins/amino acids/hormones",
+        "B2B medical institution specimen logistics"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Reference lab fulfillment via SZ partner clinics. Phase 2: Direct B2B lab agreement for ultra-low unit cost on 100+ biomarker longevity panels in SZ.",
+      "compliance_notes": "Operates B2B via licensed Mainland clinical entities; cross-border data sync requires explicit member authorization.",
+      "verification_source": "Verified KingMed official site kingmed.com.cn / en.kingmed.com.cn via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-lab-dian",
+      "name_en": "Dian Diagnostics (South China / Shenzhen Network)",
+      "name_zh": "迪安診斷（華南 / 深圳實驗室網絡）",
+      "category": "pathology_blood_labs",
+      "city": "SZ",
+      "district": "Shenzhen / South China Network",
+      "official_url": "https://www.dazd.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Comprehensive blood biochemistry and immunology",
+        "Mass spectrometry micronutrient and toxin panels",
+        "Precision health testing services"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Secondary lab redundancy via SZ clinics. Phase 2: Wholesale esoteric biomarker panel contracting.",
+      "compliance_notes": "B2B clinical laboratory fulfillment under PRC medical regulations; PDPO/PIPL transfer rules apply for HK member dashboards.",
+      "verification_source": "Verified Dian Diagnostics official website dazd.cn via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-procare",
+      "name_en": "ProCare Medical Imaging & Laboratory Centre (UMP Group)",
+      "name_zh": "普康醫學影像及化驗中心（聯合醫務旗下）",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Central / Causeway Bay / Admiralty / Tsim Sha Tsui / Jordan",
+      "official_url": "https://www.procaremedical.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI and multi-slice CT imaging",
+        "Ultrasound, mammography, and digital X-ray",
+        "PET-CT and cardiac imaging"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Multi-district HK convenience referral for Executive add-on imaging. Phase 2: Corporate network contract with UMP Healthcare Group covering imaging + GP/physio.",
+      "compliance_notes": "Clinician referral required for radiological scans in HK; do not promote imaging as cancer screening on public ads (UMAO).",
+      "verification_source": "Verified procaremedical.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-qhms",
+      "name_en": "Quality HealthCare Diagnostics & Imaging (Alpha / Central Medical Diagnostic)",
+      "name_zh": "卓健醫療診斷及放射影像中心",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Central / Mong Kok / Multi-district HK",
+      "official_url": "https://www.qhms.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI, CT, PET-CT, ultrasound, mammography, X-ray",
+        "Island-wide diagnostic and specialist clinic network",
+        "Outpatient phlebotomy and health checks"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Direct outpatient booking for members in Central/Kowloon. Phase 2: Enterprise TPA rate card across imaging, GP, and allied health.",
+      "compliance_notes": "MCHK rules prohibit naming individual QHMS physicians in VelaHealth marketing; PDPO consent required for report sharing.",
+      "verification_source": "Verified qhms.com Diagnostics & Imaging via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-hkidc",
+      "name_en": "Hong Kong Medical Diagnostic Centre (HKIDC)",
+      "name_zh": "香港醫學診斷中心",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Central / Tsim Sha Tsui",
+      "official_url": "https://www.hk-imaging.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "3T MRI and high-resolution CT scanning",
+        "Ultrasound, bone densitometry (DEXA), and X-ray"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Standalone rapid-turnaround imaging referral. Phase 2: Negotiated volume rebates on preventive MRI/DEXA bundles.",
+      "compliance_notes": "Requires clinician referral form; reports released solely with member consent.",
+      "verification_source": "Verified hk-imaging.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-precisionhealth",
+      "name_en": "Precision Health & Diagnostic Centre",
+      "name_zh": "精準醫療及診斷中心",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Tsim Sha Tsui (Harbour City)",
+      "official_url": "https://www.precisionhealth.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI, CT, and diagnostic ultrasound",
+        "Comprehensive health check-up packages",
+        "Genetic and molecular testing coordination"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Premium Kowloon Harbour City hub for cross-border HSR arrivals. Phase 2: Custom Executive check-up bundle co-design.",
+      "compliance_notes": "Avoid UMAO disease-screening claims in outward-facing VelaHealth campaigns.",
+      "verification_source": "Verified precisionhealth.com.hk (Harbour City, TST) via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-hksh",
+      "name_en": "Hong Kong Sanatorium & Hospital (HKSH) Radiology",
+      "name_zh": "養和醫院放射診斷部",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Happy Valley / Admiralty",
+      "official_url": "https://www.hksh.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "3T MRI, dual-source CT, PET-MRI / PET-CT",
+        "Cardiac calcium scoring and coronary CTA",
+        "Clinical DEXA and subspecialty radiology"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Premium tertiary escalation endpoint for Executive members requiring gold-standard hospital radiology. Phase 2: Corporate VIP liaison desk.",
+      "compliance_notes": "Do not imply HKSH institutional endorsement or name HKSH physicians in public marketing (MCHK).",
+      "verification_source": "Verified hksh.com Radiology Department via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-union",
+      "name_en": "Union Imaging & Healthcheck Centre (Union Hospital)",
+      "name_zh": "仁安醫學造影及體檢中心",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Tsim Sha Tsui / Tai Wai (Sha Tin)",
+      "official_url": "https://www.union.org/uih/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI, CT, ultrasound, mammography, and PET-CT",
+        "Executive health check-up packages",
+        "New Territories East and Kowloon access"
+      ],
+      "wholesale_partnership_angle": "Phase 1: New Territories / Kowloon East member convenience. Phase 2: Corporate volume agreement for NT/Kowloon cohorts.",
+      "compliance_notes": "Clinician referral required for diagnostic scans; PDPO consent required for report ingestion.",
+      "verification_source": "Verified union.org/uih/ via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-img-stteresa",
+      "name_en": "St. Teresa's Hospital Scanning Department",
+      "name_zh": "聖德肋撒醫院掃描部",
+      "category": "medical_imaging",
+      "city": "HK",
+      "district": "Kowloon City / Ma Tau Wai",
+      "official_url": "https://www.sthscan.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI, CT, PET-CT, nuclear medicine, ultrasound",
+        "Hospital-grade diagnostic scanning"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Competitive private hospital pricing in Kowloon for cash-paying Executive members. Phase 2: Structured outpatient referral workflow.",
+      "compliance_notes": "Requires registered physician referral; no public doctor endorsements.",
+      "verification_source": "Verified sthscan.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-img-hkuszh",
+      "name_en": "The University of Hong Kong-Shenzhen Hospital (HKU-SZH) Medical Imaging",
+      "name_zh": "香港大學深圳醫院醫學影像部",
+      "category": "medical_imaging",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.hku-szh.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "High-field MRI, multi-slice CT, PET-CT, SPECT-CT",
+        "International Medical Center (IMC) bilingual service",
+        "HK-governed clinical radiology standards"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Anchor cross-border HK-SZ arbitrage option via IMC for MRI/CT at ~40-60% lower cost than HK private hospitals. Phase 2: Formal cross-border IMC referral channel.",
+      "compliance_notes": "Bilingual reporting; cross-border medical image/report transfer requires explicit PDPO + PIPL consent.",
+      "verification_source": "Verified hku-szh.org Department of Medical Imaging and IMC via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-img-raffles",
+      "name_en": "Raffles Medical Shenzhen Radiology & Imaging",
+      "name_zh": "萊佛士醫療深圳放射及影像科",
+      "category": "medical_imaging",
+      "city": "SZ",
+      "district": "Nanshan / Futian, Shenzhen",
+      "official_url": "https://www.rafflesmedicalchina.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "MRI, CT with/without contrast, digital X-ray, mammography",
+        "Ultrasonography and English-speaking specialist care",
+        "International insurance direct billing"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Premium expat/HK-friendly private imaging option in SZ with minimal wait time. Phase 2: Corporate direct-billing and discounted screening packages.",
+      "compliance_notes": "Cross-border data sharing strictly opt-in; comply with PRC and HK privacy laws.",
+      "verification_source": "Verified rafflesmedicalchina.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-img-meinian",
+      "name_en": "Meinian Onehealth Shenzhen",
+      "name_zh": "美年大健康（深圳分院）",
+      "category": "medical_imaging",
+      "city": "SZ",
+      "district": "Nanshan (Shenzhen Bay) / Futian (Zhonggangcheng), Shenzhen",
+      "official_url": "https://www.health-100.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Low-dose chest CT, cranial MRI, abdominal/carotid ultrasound",
+        "Customizable preventative check-up bundles",
+        "Cantonese cross-border concierge and digital reports"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Accessible HK-facing SZ checkup arbitrage via existing HK portals. Phase 2: Wholesale corporate rate for bulk baseline imaging panels.",
+      "compliance_notes": "Ensure public VelaHealth marketing frames imaging as general wellness/baseline data rather than disease diagnosis.",
+      "verification_source": "Verified health-100.hk and szmed.hk cross-border booking presence via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-img-ikang",
+      "name_en": "iKang / iKang Evergreen Shenzhen",
+      "name_zh": "愛康國賓 / 愛康君安（深圳）",
+      "category": "medical_imaging",
+      "city": "SZ",
+      "district": "Futian / Nanshan, Shenzhen",
+      "official_url": "https://www.ikangevergreen.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Dual-source cardiac CT and AI-assisted coronary evaluation",
+        "Low-dose CT, MRI, ultrasound, and bone density screening",
+        "VIP executive screening lounges (Evergreen)"
+      ],
+      "wholesale_partnership_angle": "Phase 1: VIP Evergreen imaging referrals for cross-border Executive members. Phase 2: Tiered corporate check-up volume discounts.",
+      "compliance_notes": "Avoid UMAO prohibited cardiovascular/cancer disease claims in HK-facing promotional copy.",
+      "verification_source": "Verified ikang.com and ikangevergreen.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-dexa-hkuactive",
+      "name_en": "HKU Active Health Clinic (Centre for Sports and Exercise)",
+      "name_zh": "香港大學運動及健康中心（主動健康診所）",
+      "category": "dexa_vo2_metabolic",
+      "city": "HK",
+      "district": "Shek Tong Tsui (Pokfulam)",
+      "official_url": "https://www.hku.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "DXA whole-body composition & bone mineral density",
+        "VO₂ max & blood lactate threshold testing",
+        "Resting Metabolic Rate (RMR) calorimetry"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Academic gold-standard endpoint for Core Longevity & Executive DEXA + VO₂ max fulfillment. Phase 2: Reserved cohort testing blocks and exercise physiology data integration.",
+      "compliance_notes": "Purely functional fitness, body composition, and cardiorespiratory benchmarking — highly UMAO-safe.",
+      "verification_source": "Verified HKU Active Health Clinic (Shek Tong Tsui) DXA + VO2 max + RMR via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-dexa-otandp",
+      "name_en": "OT&P Healthcare (Longevity & Functional Assessments)",
+      "name_zh": "明德 / 歐美醫療集團（OT&P 長壽及機能評估）",
+      "category": "dexa_vo2_metabolic",
+      "city": "HK",
+      "district": "Central / Repulse Bay / Clearwater Bay",
+      "official_url": "https://www.otandp.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "DEXA body composition & hip/spine bone density",
+        "VO₂ max cardiorespiratory testing",
+        "Longevity biomarker reviews and GP consultations"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Benchmark Central medical-grade longevity partner for initial cohort overflow. Phase 2: Co-branded clinical governance or shared functional testing slots.",
+      "compliance_notes": "MCHK rules forbid naming individual OT&P practitioners in VelaHealth public ads.",
+      "verification_source": "Verified otandp.com longevity DEXA + VO2 max services via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-dexa-jointdynamics",
+      "name_en": "Joint Dynamics (VO₂ Max & Performance Lab)",
+      "name_zh": "Joint Dynamics 運動表現及心肺評估室",
+      "category": "dexa_vo2_metabolic",
+      "city": "HK",
+      "district": "Quarry Bay / Central",
+      "official_url": "https://www.jointdynamics.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "VO₂ max metabolic cart testing (Quarry Bay)",
+        "Blood lactate threshold profiling & heart-rate zone mapping",
+        "Integrated strength and movement screening"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Direct VO₂ max booking for Core/Executive members plus seamless handoff to their PT/physio teams. Phase 2: Volume-discounted annual VO₂ max test blocks.",
+      "compliance_notes": "Non-diagnostic fitness and aerobic capacity benchmarking; PDPO consent required to sync test metrics to VelaHealth dashboard.",
+      "verification_source": "Verified jointdynamics.com.hk VO2 max Quarry Bay via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-dexa-evangel",
+      "name_en": "Evangel Hospital (DEXA & Diagnostic Centre)",
+      "name_zh": "播道醫院（DEXA 骨密度及診斷服務）",
+      "category": "dexa_vo2_metabolic",
+      "city": "HK",
+      "district": "Kowloon City / Argyle Street",
+      "official_url": "https://www.evangel.org.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "DEXA bone mineral densitometry",
+        "Diagnostic imaging and outpatient pathology",
+        "Accessible Kowloon hospital pricing"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cost-effective Kowloon DEXA endpoint for Foundation add-on and Core members. Phase 2: Bulk outpatient referral scheduling.",
+      "compliance_notes": "Avoid osteoporosis diagnosis claims in public marketing (UMAO); frame as bone mineral density baseline tracking.",
+      "verification_source": "Verified evangel.org.hk DEXA services via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-dexa-hkuszh",
+      "name_en": "HKU-Shenzhen Hospital Bone Densitometry & Body Composition (DEXA)",
+      "name_zh": "香港大學深圳醫院 DEXA 骨密度及人體成分分析",
+      "category": "dexa_vo2_metabolic",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.hku-szh.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Clinical DXA bone density and body composition scans",
+        "Bilingual medical reporting",
+        "Nuclear medicine and orthopedic sports evaluation"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cross-border DEXA arbitrage paired with MRI/blood panels in a single Futian visit. Phase 2: Structured IMC appointment allocation.",
+      "compliance_notes": "PDPO/PIPL cross-border consent required for report upload.",
+      "verification_source": "Verified HKU-SZH DXA availability via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-dexa-szfitnessstation",
+      "name_en": "Shenzhen Physical Fitness Monitoring & Exercise Guidance Station",
+      "name_zh": "深圳市體質測定與運動健身指導站",
+      "category": "dexa_vo2_metabolic",
+      "city": "SZ",
+      "district": "Futian District (Shenzhen Swimming & Diving Hall)",
+      "official_url": "https://www.sz.gov.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Cardiorespiratory endurance & VO₂ fitness assessments",
+        "Body composition and precision strength testing",
+        "Data-driven exercise guidance reports"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Reference public sports-science benchmark in Futian. Phase 2: Co-hosted Shenzhen corporate wellness testing days.",
+      "compliance_notes": "Municipal sports-medicine facility; strictly non-diagnostic fitness testing.",
+      "verification_source": "Verified via sz.gov.cn municipal fitness upgrade release in search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-dexa-yuehaisports",
+      "name_en": "Nanshan Yuehai Medical Sports Health Centre",
+      "name_zh": "南山區粵海醫學運動健康中心",
+      "category": "dexa_vo2_metabolic",
+      "city": "SZ",
+      "district": "Nanshan District (Yuehai Cultural & Sports Center), Shenzhen",
+      "official_url": "https://www.nsqyljtzb.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Cardiorespiratory endurance testing systems",
+        "Body composition and muscle strength diagnostics",
+        "Sports injury rehab and exercise prescription"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Tech-park Nanshan access for cross-border members working in High-Tech Park. Phase 2: Corporate sports-medicine assessment collaboration.",
+      "compliance_notes": "Public-medical sports integration pilot; verify foreign/HK resident booking eligibility prior to member routing.",
+      "verification_source": "Verified via nsqyljtzb.cn Nanshan medical-sports integration report in search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rx-mannings",
+      "name_en": "Mannings Dispensary",
+      "name_zh": "萬寧註冊藥房",
+      "category": "pharmacies_dispensaries",
+      "city": "HK",
+      "district": "Territory-wide HK (Central, Causeway Bay, TST, Kowloon, NT)",
+      "official_url": "https://www.mannings.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Registered pharmacist dispensing (Authorized Seller of Poisons)",
+        "OTC micronutrients, omega-3, vitamin D, and magnesium",
+        "Pharmacist medication & supplement interaction review"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Standardize curated supplement SKUs available across 50+ HK dispensary branches. Phase 2: Corporate e-voucher / DFI Retail Health partnership for member supplement fulfillment.",
+      "compliance_notes": "Supplements must never be marketed as treating or preventing diseases (UMAO); prescription medications strictly require HK registered doctor Rx.",
+      "verification_source": "Verified mannings.com.hk and HK Drug Office registry via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rx-watsons",
+      "name_en": "Watsons Pharmacy / Dispensary",
+      "name_zh": "屈臣氏藥房",
+      "category": "pharmacies_dispensaries",
+      "city": "HK",
+      "district": "Territory-wide HK",
+      "official_url": "https://www.watsons.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "In-store registered pharmacist dispensary",
+        "Prescription fulfillment & clinical nutrition supplements",
+        "Online pharmacy ordering & HK delivery"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Easy consumer pickup for protocol-aligned supplements. Phase 2: Co-branded supplement pack fulfillment or AS Watson corporate wellness tie-up.",
+      "compliance_notes": "Comply with HK Pharmacy and Poisons Ordinance (Cap. 138) and UMAO supplement advertising rules.",
+      "verification_source": "Verified watsons.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rx-hkumedpharmacy",
+      "name_en": "HKUMed Community Pharmacy",
+      "name_zh": "香港大學醫學院社區藥房",
+      "category": "pharmacies_dispensaries",
+      "city": "HK",
+      "district": "Pokfulam / Sassoon Road",
+      "official_url": "https://hkumedpharmacy.hku.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Evidence-based pharmacist consultation & medication review",
+        "Chronic regimen adherence & polypharmacy optimization",
+        "Community dispensary services"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-trust clinical pharmacist review referral for complex supplement/medication regimens. Phase 2: Research or structured medication reconciliation collaboration.",
+      "compliance_notes": "Academic pharmacy entity; no unauthorized institutional endorsement claims.",
+      "verification_source": "Verified hkumedpharmacy.hku.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rx-gleneagles",
+      "name_en": "Gleneagles Hospital Hong Kong Dispensary & PharmaHome",
+      "name_zh": "港怡醫院藥房及 PharmaHome 送藥服務",
+      "category": "pharmacies_dispensaries",
+      "city": "HK",
+      "district": "Wong Chuk Hang (Southern District) / Territory-wide delivery",
+      "official_url": "https://gleneagles.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Inpatient & outpatient hospital pharmacy",
+        "PharmaHome doorstep prescription & OTC delivery",
+        "Specialty and cold-chain medication dispensing"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Reliable cold-chain and specialty prescription fulfillment for Southern/Central members. Phase 2: Integrated tele-pharmacy delivery API.",
+      "compliance_notes": "Prescription-only medicines require valid HK clinician Rx; PDPO consent for delivery address sharing.",
+      "verification_source": "Verified gleneagles.hk PharmaHome service via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rx-hksh",
+      "name_en": "HKSH Outpatient Pharmacy",
+      "name_zh": "養和醫院門診藥劑部",
+      "category": "pharmacies_dispensaries",
+      "city": "HK",
+      "district": "Happy Valley / Admiralty / Island East",
+      "official_url": "https://www.hksh.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Hospital-grade prescription dispensing",
+        "Specialty formulations and clinical pharmacist counseling"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Executive tier referral for hospital-grade pharmacy dispensing. Phase 2: Outpatient fulfillment coordination.",
+      "compliance_notes": "Strict HK Pharmacy and Poisons Ordinance compliance; no public endorsement claims.",
+      "verification_source": "Verified hksh.com outpatient pharmacy services via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rx-nepstar",
+      "name_en": "China Nepstar Chain Drugstore",
+      "name_zh": "中國海王星辰連鎖藥店",
+      "category": "pharmacies_dispensaries",
+      "city": "SZ",
+      "district": "Shenzhen HQ / All SZ Districts",
+      "official_url": "https://www.nepstar.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Extensive retail pharmacy & supplement chain",
+        "24-hour flagship stores in Futian and Nanshan",
+        "Vitamins, probiotics, and OTC health essentials"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Convenient SZ fulfillment for cross-border members. Phase 2: Regional Shenzhen corporate voucher partnership.",
+      "compliance_notes": "Cross-border carriage of prescription medicines into HK is regulated under HK Import & Export Ordinance.",
+      "verification_source": "Verified nepstar.cn (Shenzhen HQ) via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rx-dingdang",
+      "name_en": "Dingdang Fast Pharmacy / Dingdang Health",
+      "name_zh": "叮噹快藥 / 叮噹健康",
+      "category": "pharmacies_dispensaries",
+      "city": "SZ",
+      "district": "Futian / Nanshan / Luohu, Shenzhen",
+      "official_url": "https://www.ddky.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "28-minute O2O rapid pharmacy delivery across Shenzhen",
+        "Online pharmacist consultation",
+        "OTC supplements and health monitoring supplies"
+      ],
+      "wholesale_partnership_angle": "Phase 1: On-demand hotel/office delivery for HK members visiting SZ. Phase 2: O2O API fulfillment for SZ wellness kits.",
+      "compliance_notes": "PRC e-pharmacy regulations; Mainland-only delivery.",
+      "verification_source": "Verified ddky.com O2O pharmacy in Shenzhen via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rx-guoda",
+      "name_en": "Sinopharm Holding Guo Da Drugstores",
+      "name_zh": "國藥控股國大藥房",
+      "category": "pharmacies_dispensaries",
+      "city": "SZ",
+      "district": "Shenzhen Regional Network",
+      "official_url": "https://www.guodadrugstores.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "National DTP (Direct-to-Patient) specialty pharmacies",
+        "Cold-chain and chronic regimen medications",
+        "Pharmacist care and nutrition supplements"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Trusted state-backed specialty pharmacy channel in SZ. Phase 2: DTP cold-chain supply partnership.",
+      "compliance_notes": "Strict adherence to cross-border pharmaceutical import restrictions.",
+      "verification_source": "Verified guodadrugstores.com and sinopharm.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rx-dashenlin",
+      "name_en": "Dashenlin Pharmaceutical",
+      "name_zh": "大參林醫藥（深圳分店）",
+      "category": "pharmacies_dispensaries",
+      "city": "SZ",
+      "district": "Multi-district Shenzhen",
+      "official_url": "https://www.dslyy.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Retail OTC, prescription dispensing, and TCM herbal granules",
+        "Greater Bay Area pharmacy coverage"
+      ],
+      "wholesale_partnership_angle": "Phase 1: GBA-wide retail accessibility. Phase 2: Bulk supplement & herbal granule procurement.",
+      "compliance_notes": "Observe HK/PRC rules on Chinese herbal and OTC cross-border carriage.",
+      "verification_source": "Verified dslyy.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-hkendoscopy",
+      "name_en": "Hong Kong Endoscopy Centre / The Grand HD Endoscopy Centre",
+      "name_zh": "香港內視鏡中心 / 雅蘭高清腸胃內視鏡中心",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "Mong Kok (Grand Plaza)",
+      "official_url": "https://www.hkendoscopycentre.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "High-definition gastroscopy (OGD) and colonoscopy",
+        "Sedated day-procedure GI endoscopy",
+        "Polyp removal and histology coordination"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Rapid outpatient day-centre alternative to private hospital inpatient rates for Executive members. Phase 2: Negotiated fixed-price day-endoscopy package.",
+      "compliance_notes": "Do not advertise as cancer screening in public VelaHealth copy (UMAO Cap. 231); no individual surgeon names in ads (MCHK).",
+      "verification_source": "Verified hkendoscopycentre.com and endoscopy.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-virtus",
+      "name_en": "Virtus Medical (Vertue Endoscopy Surgery Centre)",
+      "name_zh": "尚至醫療（尚至內視鏡及日間手術中心）",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://virtusmedical.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Gastroscopy and colonoscopy under sedation",
+        "Day-surgery specialist endoscopy suites",
+        "Multi-specialty GI and general surgery support"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Premium Central day-surgery referral for Executive cohort. Phase 2: Corporate specialist group SLA covering GI, cardiology, and imaging.",
+      "compliance_notes": "Strict MCHK rule: never name individual Virtus doctors on landing page or ads.",
+      "verification_source": "Verified virtusmedical.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-chiron",
+      "name_en": "Chiron Medical (Chiron Endoscopy & Specialist Services)",
+      "name_zh": "楷和醫療（腸胃內視鏡及專科中心）",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "Central / Tsim Sha Tsui",
+      "official_url": "https://chiron.care",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Outpatient gastroscopy and colonoscopy",
+        "Multi-specialty medical consultations",
+        "Executive preventive packages"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Dual Central/TST specialist access. Phase 2: Preferred corporate day-procedure pricing.",
+      "compliance_notes": "MCHK compliance requires institutional-only reference; explicit PDPO consent for GI report upload.",
+      "verification_source": "Verified chiron.care via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-matilda",
+      "name_en": "Matilda International Hospital Endoscopy Centre",
+      "name_zh": "明德國際醫院內視鏡中心",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "The Peak / Central (Matilda Medical Centre)",
+      "official_url": "https://www.matilda.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Hospital-grade gastroscopy & colonoscopy",
+        "Monitored sedation and recovery suites",
+        "Integrated health screening & specialist referral"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-touch hospital option for Executive members prioritizing privacy. Phase 2: Corporate health-check & endoscopy tie-up.",
+      "compliance_notes": "No public disease-screening claims (UMAO) or doctor profiling (MCHK).",
+      "verification_source": "Verified matilda.org via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-adventist",
+      "name_en": "Hong Kong Adventist Hospital – Stubbs Road & Tsuen Wan Endoscopy",
+      "name_zh": "香港港安醫院（司徒拔道 / 荃灣）內視鏡中心",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "Happy Valley (Stubbs Road) / Tsuen Wan",
+      "official_url": "https://www.hkah.org.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Gastroscopy, colonoscopy, and capsule endoscopy",
+        "Diagnostic radiology and outpatient specialist clinics (adventistmedical.hk)"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Dual HK Island & NT West hospital coverage. Phase 2: Corporate packaged endoscopy + imaging rates.",
+      "compliance_notes": "Separate corporate referral channel; observe UMAO & MCHK marketing boundaries.",
+      "verification_source": "Verified hkah.org.hk, twah.org.hk, and adventistmedical.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-endo-stpaul",
+      "name_en": "St. Paul's Hospital Endoscopy Centre",
+      "name_zh": "聖保祿醫院內視鏡中心",
+      "category": "endoscopy_centres",
+      "city": "HK",
+      "district": "Causeway Bay",
+      "official_url": "https://www.stpaul.org.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Diagnostic & therapeutic GI endoscopy",
+        "Radiology and specialist outpatient centre"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Causeway Bay hospital convenience for Island East/Central members. Phase 2: Outpatient package scheduling.",
+      "compliance_notes": "Physician referral required; PDPO consent before sharing GI findings.",
+      "verification_source": "Verified stpaul.org.hk Endoscopy Centre via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-endo-ufh",
+      "name_en": "Shenzhen New Frontier United Family Hospital Gastroenterology & Endoscopy Center",
+      "name_zh": "深圳新風和睦家醫院消化內科及內鏡中心",
+      "category": "endoscopy_centres",
+      "city": "SZ",
+      "district": "Futian District (near Futian Port / Shawei), Shenzhen",
+      "official_url": "https://www.ufh.com.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Painless gastroscopy & colonoscopy under MAC sedation",
+        "Olympus HD electronic endoscopy",
+        "One-day & overnight PRO recovery endoscopy packages",
+        "JCI-accredited international standards & bilingual care"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Flagship HK-SZ cross-border endoscopy arbitrage (10 mins from Futian Port, JCI-accredited, 40-60% below HK private hospital fees). Phase 2: Dedicated VelaHealth Executive GI cross-border package.",
+      "compliance_notes": "Must not promote as cancer screening in HK public ads (UMAO); cross-border health record sync requires explicit PDPO + PIPL opt-in.",
+      "verification_source": "Verified ufh.com.cn and szufh.hk endoscopy packages via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-endo-distinct",
+      "name_en": "Distinct HealthCare Gastroenterology & Endoscopy",
+      "name_zh": "卓正醫療消化內科及內鏡中心",
+      "category": "endoscopy_centres",
+      "city": "SZ",
+      "district": "Futian (Convention Center) / Nanshan (Shenzhen Bay & Shekou), Shenzhen",
+      "official_url": "https://www.distinctmedicalgroup.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Painless gastroscopy & colonoscopy under sedation",
+        "Polyp removal and EMR/ESD capability",
+        "Cantonese-speaking medical team & online pre-op screening"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Seamless HK-member-friendly day-endoscopy right across Shenzhen Bay / Futian ports. Phase 2: Multi-specialty corporate agreement covering GI, nutrition, and primary care.",
+      "compliance_notes": "Pre-procedure clinical evaluation required; PDPO consent needed for cross-border record transfer.",
+      "verification_source": "Verified distinctmedicalgroup.com and distincthealth.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-jointdynamics",
+      "name_en": "Joint Dynamics Physiotherapy",
+      "name_zh": "Joint Dynamics 物理治療中心",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "Central / Quarry Bay",
+      "official_url": "https://www.jointdynamics.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Musculoskeletal & sports physiotherapy",
+        "Movement mechanics, dry needling, and manual therapy",
+        "Integrated rehab-to-strength programming"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Preferred physio + VO₂ max dual endpoint for Core/Executive members. Phase 2: Retainer block of physio/biomechanics sessions bundled into Executive tier.",
+      "compliance_notes": "HK registered physiotherapists; frame as mobility, biomechanics, and musculoskeletal optimization.",
+      "verification_source": "Verified jointdynamics.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-asiaphysio",
+      "name_en": "Asia Physio",
+      "name_zh": "Asia Physio 物理治療",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://www.asiaphysio.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Evidence-based orthopedic and sports physiotherapy",
+        "Postural correction and ergonomic assessments",
+        "Clinical pilates and functional rehabilitation"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Central CBD referral for executive desk-worker posture & spinal care. Phase 2: Corporate member rate card.",
+      "compliance_notes": "Do not name individual practitioners in public ads without consent/MCHK-style restraint.",
+      "verification_source": "Verified asiaphysio.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-byrnehickman",
+      "name_en": "Byrne, Hickman & Partners Physiotherapy",
+      "name_zh": "畢賀文物理治療師事務所",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "Central / Admiralty / Multi-district HK",
+      "official_url": "https://www.byrne-hickman.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Sports injury and orthopedic physiotherapy",
+        "Spinal rehabilitation and gait analysis",
+        "Post-operative functional recovery"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Established long-standing HK physio partner for insurance-friendly referrals. Phase 2: Preferred clinic network billing.",
+      "compliance_notes": "HK registered physiotherapy practice; PDPO consent required for functional mobility notes sharing.",
+      "verification_source": "Verified byrne-hickman.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-prohealth",
+      "name_en": "ProHealth Sports & Spinal Physiotherapy",
+      "name_zh": "ProHealth 運動及脊椎物理治療",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "Central / Tsim Sha Tsui / Quarry Bay",
+      "official_url": "https://www.prohealthasia-hk.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Sports performance & biomechanical screening",
+        "Spinal care, manual therapy, and dry needling",
+        "Strength & conditioning rehab"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cross-harbour Central/TST/Quarry Bay coverage for Founding Cohort. Phase 2: Bundled baseline movement screen + follow-up sessions.",
+      "compliance_notes": "Position as functional movement screening and athletic longevity.",
+      "verification_source": "Verified prohealthasia-hk.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-physiocentral",
+      "name_en": "PhysioCentral",
+      "name_zh": "中環物理治療中心",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://physio-central.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Musculoskeletal & sports physiotherapy",
+        "Women's health, ergonomics, and running biomechanics",
+        "Clinical pilates"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Central referral partner for high-volume running/endurance cohorts. Phase 2: Group rate on biomechanical assessments.",
+      "compliance_notes": "Standard PDPO data-sharing opt-in before exporting movement reports.",
+      "verification_source": "Verified physio-central.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-physio-matilda",
+      "name_en": "Matilda International Hospital Physiotherapy",
+      "name_zh": "明德國際醫院物理治療部",
+      "category": "physiotherapy_rehab",
+      "city": "HK",
+      "district": "The Peak / Central",
+      "official_url": "https://www.matilda.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Outpatient & inpatient musculoskeletal physiotherapy",
+        "Hydrotherapy, ergonomic coaching, and post-surgical rehab"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Executive outpatient rehab endpoint on HK Island. Phase 2: Corporate hospital outpatient arrangement.",
+      "compliance_notes": "Hospital outpatient compliance and PDPO consent apply.",
+      "verification_source": "Verified matilda.org Physiotherapy via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-physio-ufh",
+      "name_en": "Shenzhen New Frontier United Family Hospital Rehabilitative & Sports Medicine",
+      "name_zh": "深圳新風和睦家醫院康復醫學及運動醫學科",
+      "category": "physiotherapy_rehab",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.ufh.com.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Posture, gait, strength, and flexibility clinical evaluations",
+        "Manual therapy, exercise therapy, and sports rehab",
+        "Bilingual physiotherapists & international insurance billing"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cross-border physio option near Futian Port at Mainland private rates. Phase 2: Integrated sports-medicine + GI + imaging SLA with UFH.",
+      "compliance_notes": "Bilingual clinical records; cross-border sharing strictly consent-gated.",
+      "verification_source": "Verified ufh.com.cn Rehabilitative Medicine via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-physio-hkuszh",
+      "name_en": "HKU-Shenzhen Hospital Rehabilitation Medicine Center",
+      "name_zh": "香港大學深圳醫院康復醫學中心",
+      "category": "physiotherapy_rehab",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.hku-szh.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Multidisciplinary PT, OT, and speech rehabilitation",
+        "Robotic-assisted rehab and hydrotherapy",
+        "Orthopedic & sports injury recovery under HK clinical model"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Specialized tertiary rehab escalation in Shenzhen. Phase 2: IMC outpatient rehab coordination.",
+      "compliance_notes": "Public Grade-3A hospital protocols; explicit consent required for data sync.",
+      "verification_source": "Verified hku-szh.org Rehabilitation Medicine Center via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-purefitness",
+      "name_en": "PURE Fitness Hong Kong",
+      "name_zh": "PURE Fitness 香港",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Central / Admiralty / Causeway Bay / Quarry Bay / Tsim Sha Tsui / Mong Kok",
+      "official_url": "https://www.pure-fitness.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Full-service premium gyms across major HK business hubs",
+        "1-on-1 personal training and athletic conditioning",
+        "Group strength, mobility, and cardio classes + recovery lounges"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Co-marketing / member perks for Founding Cohort executives already training at PURE. Phase 2: Corporate gym + longevity membership co-bundle or PT referral revenue share.",
+      "compliance_notes": "Strictly position as strength, Zone 2/VO₂ conditioning, and longevity execution.",
+      "verification_source": "Verified pure-fitness.com and pure-international.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-atp",
+      "name_en": "ATP Personal Training Hong Kong",
+      "name_zh": "ATP 私人體能訓練中心",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://atp.fitness/hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Data-driven 1-on-1 personal training & body recomposition",
+        "Structured strength progression & nutrition accountability",
+        "Private transformation coaching studio"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-converting partner channel — ATP clients actively seek DEXA & blood biomarker proof of progress. Phase 2: Mutual referral / bundled DEXA + 12-week strength block.",
+      "compliance_notes": "Avoid medical weight-loss or disease claims; focus on lean mass, strength, and metabolic fitness.",
+      "verification_source": "Verified atp.fitness/hk/ via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-coastal",
+      "name_en": "Coastal Fitness Hong Kong",
+      "name_zh": "Coastal Fitness 香港",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "North Point / Quarry Bay",
+      "official_url": "https://www.coastalfitnesshk.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Strength & conditioning, functional fitness, and HYROX prep",
+        "Semi-private & 1-on-1 personal coaching",
+        "Aerobic capacity & endurance programming"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Endurance/HYROX athlete cohort acquisition channel for Core VO₂ max plans. Phase 2: Off-site biomarker + VO₂ testing pop-up days.",
+      "compliance_notes": "Athletic performance and longevity framing only.",
+      "verification_source": "Verified coastalfitnesshk.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-limitless",
+      "name_en": "Limitless HK",
+      "name_zh": "Limitless HK 私人訓練及健康中心",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://limitless.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Private personal training and metabolic conditioning",
+        "Lifestyle, sleep, and nutrition coaching",
+        "Holistic executive fitness"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Boutique Central wellness-aligned PT partner for biomarker-guided training execution. Phase 2: Integrated coaching protocol handoff.",
+      "compliance_notes": "Ensure lifestyle/coaching protocols do not cross into medical diagnosis.",
+      "verification_source": "Verified limitless.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-houseoffitness",
+      "name_en": "House of Fitness (HOF)",
+      "name_zh": "House of Fitness 體能訓練中心",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Sheung Wan (18 Possession Street)",
+      "official_url": "https://hofhk.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Strength, HIIT, and Hybrid / HYROX training classes",
+        "Personal training and performance conditioning"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Community workout partnership & Founding Cohort member trial passes. Phase 2: Performance testing + hybrid training bundle.",
+      "compliance_notes": "Fitness & conditioning scope only.",
+      "verification_source": "Verified hofhk.com (18 Possession Street, Sheung Wan) via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-movement",
+      "name_en": "Movement (Sai Ying Pun)",
+      "name_zh": "Movement 體能與康復訓練中心",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Sai Ying Pun",
+      "official_url": "https://www.movementfitnesshk.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Clinical rehabilitation and longevity-focused strength training",
+        "1-on-1 personal training for joint health and long-term capacity"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Ideal referral for older or mobility-sensitive Founding Cohort members near HKU/SYP. Phase 2: Rehab-to-strength continuity pricing.",
+      "compliance_notes": "Non-diagnostic movement and strength coaching.",
+      "verification_source": "Verified movementfitnesshk.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-xyz",
+      "name_en": "XYZ Studio",
+      "name_zh": "XYZ 室內單車及體能工作室",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Central (29 Queen's Road Central)",
+      "official_url": "https://www.youarexyz.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "High-intensity & endurance indoor cycling",
+        "Cardiorespiratory conditioning in Central CBD"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Co-branded New Year 2027 cardio baseline activation in Central. Phase 2: Corporate class pack perks for VelaHealth members.",
+      "compliance_notes": "Purely cardiorespiratory fitness lifestyle partner.",
+      "verification_source": "Verified youarexyz.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-pt-supermonkey",
+      "name_en": "Supermonkey",
+      "name_zh": "超級猩猩健身",
+      "category": "personal_training_gyms",
+      "city": "SZ",
+      "district": "Futian CBD / Nanshan (MixC, Coastal City, Science Park), Shenzhen",
+      "official_url": "https://www.super-monkey.com",
+      "contact_channel": "WeChat Mini-Program / verify_via_official_site",
+      "services_offered": [
+        "Pay-per-class strength, HIIT, boxing, cycling, and mobility studios",
+        "No lock-in contract digital WeChat booking across SZ"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Zero-friction workout access for HK members spending weekdays in Shenzhen. Phase 2: Corporate class-credit vouchers.",
+      "compliance_notes": "Lifestyle fitness only; note most studios lack showers/heavy barbell racks.",
+      "verification_source": "Verified super-monkey.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-pt-mandarinoriental",
+      "name_en": "Mandarin Oriental Shenzhen Sky View Fitness Centre",
+      "name_zh": "深圳文華東方酒店健身中心",
+      "category": "personal_training_gyms",
+      "city": "SZ",
+      "district": "Futian District (UpperHills), Shenzhen",
+      "official_url": "https://www.mandarinoriental.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Technogym luxury strength & cardio studio",
+        "Private functional training and Pilates coaching",
+        "Sky-view indoor pool and thermal recovery"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Executive concierge access for UpperHills / Futian members. Phase 2: Preferred hotel health club corporate membership rate.",
+      "compliance_notes": "Luxury hospitality fitness; adhere to hotel guest/member access policies.",
+      "verification_source": "Verified mandarinoriental.com Sky View Fitness Centre via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-pt-shangrila",
+      "name_en": "Futian Shangri-La Health Club",
+      "name_zh": "深圳福田香格里拉大酒店健體中心",
+      "category": "personal_training_gyms",
+      "city": "SZ",
+      "district": "Futian CBD, Shenzhen",
+      "official_url": "https://www.shangri-la.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "24/7 gym, indoor heated pool with hydrojet massage",
+        "Sauna, steam room, Jacuzzi, and outdoor tennis",
+        "Personal training sessions"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-end CBD exercise + sauna/hydrotherapy day pass near Futian HSR station. Phase 2: Corporate wellness club tie-up.",
+      "compliance_notes": "Hospitality wellness venue; non-medical.",
+      "verification_source": "Verified shangri-la.com Health Club Futian via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-pt-crossfitmoo",
+      "name_en": "CrossFit Moo Shenzhen",
+      "name_zh": "CrossFit Moo 深圳體能館",
+      "category": "personal_training_gyms",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.crossfit.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Coached functional strength & conditioning",
+        "Olympic lifting, metabolic conditioning, and community classes"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Performance-oriented SZ expat/local community outreach. Phase 2: Co-hosted cross-border athletic biomarker challenges.",
+      "compliance_notes": "Affiliate listing verified via crossfit.com; verify direct studio booking handle before outreach.",
+      "verification_source": "Verified CrossFit Moo Futian listing on crossfit.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-nutr-hkda",
+      "name_en": "Hong Kong Dietitians Association (HKDA) Accredited Network",
+      "name_zh": "香港營養師協會認可執業營養師名錄",
+      "category": "dietitians_nutrition",
+      "city": "HK",
+      "district": "Territory-wide HK",
+      "official_url": "https://hkda.com.hk/member/full-members/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Accredited Practising Dietitian (APD) directory",
+        "Evidence-based macronutrient & metabolic nutrition planning",
+        "Sports and longevity nutrition counseling"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Direct recruitment pool of credentialed HK dietitians for biomarker-linked nutrition plans. Phase 2: Per-consult contracted panel of specialist longevity dietitians.",
+      "compliance_notes": "Ensure nutrition guidance stays within wellness/dietetic scope and avoids claiming to cure chronic diseases (UMAO Cap. 231).",
+      "verification_source": "Verified hkda.com.hk/member/full-members/ via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-nutr-hkna",
+      "name_en": "Hong Kong Nutrition Association (HKNA)",
+      "name_zh": "香港營養學會",
+      "category": "dietitians_nutrition",
+      "city": "HK",
+      "district": "Territory-wide HK",
+      "official_url": "https://www.hkna.org.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Professional nutrition & dietetics practitioner society",
+        "Evidence-based nutritional science standards and directory"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Advisory and dietitian sourcing network for bilingual HK nutritionists. Phase 2: Continuing-education & clinical nutrition protocol alignment.",
+      "compliance_notes": "Academic/professional body; do not imply formal endorsement without written agreement.",
+      "verification_source": "Verified hkna.org.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-nutr-gleneagles",
+      "name_en": "Gleneagles Hospital Hong Kong Dietetic Services",
+      "name_zh": "港怡醫院營養部",
+      "category": "dietitians_nutrition",
+      "city": "HK",
+      "district": "Wong Chuk Hang (Southern District)",
+      "official_url": "https://gleneagles.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Outpatient & inpatient clinical dietetics",
+        "Weight, cardiovascular lipid, and allergy nutrition counseling"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Clinical escalation endpoint when blood biomarkers reveal complex metabolic or GI dietary needs. Phase 2: Outpatient nutrition referral agreement.",
+      "compliance_notes": "MCHK/hospital rules apply; no individual dietitian/doctor naming in public VelaHealth ads.",
+      "verification_source": "Verified gleneagles.hk Dietetic Services via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-nutr-adventist",
+      "name_en": "Hong Kong Adventist Hospital Nutrition Counseling & Dietetic Services",
+      "name_zh": "香港港安醫院營養輔導及膳食服務部",
+      "category": "dietitians_nutrition",
+      "city": "HK",
+      "district": "Happy Valley (Stubbs Road) / Tsuen Wan",
+      "official_url": "https://www.hkah.org.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Personalized medical & preventative nutrition counseling",
+        "Metabolic, weight, and plant-forward longevity nutrition"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Established clinical dietetics referral across HK Island and NT West. Phase 2: Structured outpatient consult rates.",
+      "compliance_notes": "Avoid UMAO disease-treatment claims in outward-facing VelaHealth materials.",
+      "verification_source": "Verified hkah.org.hk and twah.org.hk Dietetic Services via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-nutr-vitality",
+      "name_en": "Vitality Center Hong Kong",
+      "name_zh": "Vitality Center 香港營養及健康中心",
+      "category": "dietitians_nutrition",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://www.vitalitycenter.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Personalized nutrition counseling",
+        "Metabolic health, hormone balance, and weight optimization programs"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Boutique Central nutrition referral aligned with functional blood panels. Phase 2: Retainer nutrition coaching add-on.",
+      "compliance_notes": "Wellness & nutrition framing only; PDPO consent before sharing biomarker labs.",
+      "verification_source": "Verified vitalitycenter.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-nutr-hkuszh",
+      "name_en": "HKU-Shenzhen Hospital Clinical Nutrition Department",
+      "name_zh": "香港大學深圳醫院營養醫學部",
+      "category": "dietitians_nutrition",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.hku-szh.org",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Outpatient medical nutrition counseling & risk screening",
+        "Metabolic, weight, and specialized clinical nutrition support"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Bilingual clinical nutrition access in Futian alongside HKU-SZH lab/DEXA visits. Phase 2: IMC nutrition protocol coordination.",
+      "compliance_notes": "Cross-border medical nutrition record transfer gated by explicit PDPO + PIPL consent.",
+      "verification_source": "Verified hku-szh.org Clinical Nutrition Department via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-nutr-distinct",
+      "name_en": "Distinct HealthCare Clinical Nutrition & Weight Management",
+      "name_zh": "卓正醫療營養科及體重管理門診",
+      "category": "dietitians_nutrition",
+      "city": "SZ",
+      "district": "Futian / Nanshan (Shenzhen Bay / Shekou), Shenzhen",
+      "official_url": "https://www.distinctmedicalgroup.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Evidence-based outpatient nutrition & lifestyle management",
+        "Structured weight and metabolic optimization programs",
+        "Cantonese/English/Mandarin consultations"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Ideal cross-border nutrition follow-up for HK members in Shenzhen. Phase 2: Bundled biomarker + nutrition coaching package.",
+      "compliance_notes": "Maintain non-diagnostic wellness framing in HK ads (UMAO).",
+      "verification_source": "Verified distinctmedicalgroup.com and distinctclinic.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-asaya",
+      "name_en": "Asaya at Rosewood Hong Kong",
+      "name_zh": "香港瑰麗酒店 Asaya 綜合養生中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Tsim Sha Tsui (Victoria Dockside)",
+      "official_url": "https://www.rosewoodhotels.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "40,000 sq ft urban wellness sanctuary & thermal bathhouse",
+        "Traditional & infrared saunas, steam rooms, vitality pools",
+        "Asaya Kitchen nutrition & holistic recovery rituals"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Flagship Executive tier VIP recovery & dining privilege in TST. Phase 2: Co-curated 1-day Executive Longevity Immersion (biomarker debrief + thermal recovery + Asaya Kitchen).",
+      "compliance_notes": "Hospitality/lifestyle wellness framing; zero medical cure claims.",
+      "verification_source": "Verified rosewoodhotels.com Asaya Hong Kong via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-cryohk",
+      "name_en": "°CRYO Hong Kong",
+      "name_zh": "°CRYO 香港低溫冷凍恢復中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central (One Chinachem Central)",
+      "official_url": "https://cryo.com.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Whole-body cryotherapy (-140°C) & localized cryo",
+        "Infrared dry saunas & red light therapy",
+        "Hyperbaric oxygen therapy (HBOT) & pneumatic compression"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Direct Central recovery pack referral for Core/Executive members tracking HRV and hs-CRP recovery markers. Phase 2: Wholesale recovery session credits.",
+      "compliance_notes": "Must frame cryo, red light, and HBOT strictly for wellness recovery and relaxation, never disease treatment (UMAO Cap. 231).",
+      "verification_source": "Verified cryo.com.hk (One Chinachem Central) via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-floatco",
+      "name_en": "Float Co Hong Kong",
+      "name_zh": "Float Co 漂浮及冰浴恢復工作室",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Mid-Levels (Caine Road)",
+      "official_url": "https://www.floatco.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Epsom-salt sensory deprivation float pods",
+        "Outdoor cold plunge / ice bath sessions",
+        "Breathwork guidance for stress & HRV recovery"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Member perk / trial discount for stress-management & sleep-protocol cohorts. Phase 2: Monthly recovery credit bundle.",
+      "compliance_notes": "Wellness, relaxation, and stress-resilience framing only.",
+      "verification_source": "Verified floatco.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-pause",
+      "name_en": "PAUSE Health & Wellness",
+      "name_zh": "PAUSE 身心健康及遠紅外線桑拿中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central / Mui Wo",
+      "official_url": "https://www.pause.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Far-infrared sauna sessions",
+        "Yoga, pilates, and breathwork",
+        "Physical therapy and natural wellness"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Accessible Central infrared sauna & mobility recovery referral. Phase 2: Co-branded stress/recovery pack.",
+      "compliance_notes": "Avoid medical detox/cure claims; position around relaxation and recovery routines.",
+      "verification_source": "Verified pause.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-ceremony",
+      "name_en": "The Ceremony Wellness Club",
+      "name_zh": "The Ceremony 健康恢復會所",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central (H Queen's)",
+      "official_url": "https://theceremonyhk.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Custom Finnish/contrast saunas & cold plunges",
+        "Recovery massages & organic nutrition bar",
+        "Urban contrast-therapy wellness club"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-affinity Central social recovery partner for Founding Cohort community events & NYE/Q1 wellness mixers. Phase 2: Corporate club pass discounts.",
+      "compliance_notes": "Social contrast therapy & wellness club framing.",
+      "verification_source": "Verified theceremonyhk.com (H Queen's, Central) via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-asap",
+      "name_en": "ASAP — Alternate Sauna And Plunge",
+      "name_zh": "ASAP 桑拿及冰浴恢復俱樂部",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central (Stanley Street)",
+      "official_url": "https://www.comeasap.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Traditional Finnish sauna (85-95°C)",
+        "Individual stainless steel cold plunges (5-10°C)",
+        "Unlimited-time social contrast-therapy day passes"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-energy contrast-therapy partner in Central for cardiovascular/HRV recovery protocols and member meetups. Phase 2: Wholesale multi-pass blocks.",
+      "compliance_notes": "Standard thermal safety disclaimers; no therapeutic disease claims.",
+      "verification_source": "Verified comeasap.com (Stanley Street, Central) via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-hkhbot",
+      "name_en": "Hong Kong Hyperbaric Oxygen Treatment Centre (HKHBOT)",
+      "name_zh": "香港高壓氧治療中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Tsim Sha Tsui",
+      "official_url": "https://hbot.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Hyperbaric oxygen sessions (wellness & clinical grade)",
+        "Recovery & oxygenation support"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Specialty recovery endpoint in Kowloon for Executive members. Phase 2: Volume-discounted multi-session blocks.",
+      "compliance_notes": "Strict UMAO guardrail: VelaHealth marketing must NOT claim HBOT treats/cures specific diseases.",
+      "verification_source": "Verified hbot.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-asiahbot",
+      "name_en": "Asia Hyperbaric Centre",
+      "name_zh": "亞洲高壓氧中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Wong Chuk Hang / Ap Lei Chau",
+      "official_url": "https://www.asiahypox.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Hyperbaric oxygen chamber sessions",
+        "Sports recovery and longevity oxygenation sessions"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Southside HK Island HBOT option (near Gleneagles). Phase 2: Corporate session packages.",
+      "compliance_notes": "Wellness & recovery framing only in public copy (UMAO).",
+      "verification_source": "Verified asiahypox.com and hbohk.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-fourseasons",
+      "name_en": "The Spa at Four Seasons Hotel Hong Kong",
+      "name_zh": "香港四季酒店水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://www.fourseasons.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Thermal vitality pools, sauna, and steam facilities",
+        "Biologique Recherche & bespoke holistic recovery rituals",
+        "Luxury harborfront wellness sanctuary"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Executive tier VIP gifting / concierge booking. Phase 2: Corporate wellness hospitality tie-up.",
+      "compliance_notes": "Luxury hospitality spa; no medical claims.",
+      "verification_source": "Verified fourseasons.com Hong Kong Spa via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-ritzcarlton",
+      "name_en": "The Ritz-Carlton Spa, Hong Kong",
+      "name_zh": "香港麗思卡爾頓水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "West Kowloon (ICC 116/F)",
+      "official_url": "https://www.ritzcarlton.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Thermal relaxation lounges, sauna, and vitality pools",
+        "Restorative massage & cellular skincare therapies",
+        "Direct access adjacent to West Kowloon HSR terminal"
+      ],
+      "wholesale_partnership_angle": "Phase 1: West Kowloon HSR gateway Executive recovery privilege. Phase 2: Preferred corporate day-spa vouchers.",
+      "compliance_notes": "Hospitality wellness only.",
+      "verification_source": "Verified ritzcarlton.com and ritzcarltonhkshop.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-plateau",
+      "name_en": "Plateau Spa at Grand Hyatt Hong Kong",
+      "name_zh": "香港君悅酒店靜水沁園水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Wan Chai",
+      "official_url": "https://www.hyatt.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Residential spa suites, heated outdoor pool, fitness & thermal amenities",
+        "Holistic Eastern-inspired recovery treatments"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Wan Chai executive retreat option. Phase 2: Corporate spa & wellness retreat vouchers.",
+      "compliance_notes": "Hospitality wellness only.",
+      "verification_source": "Verified hyatt.com and hongkong.grand.hyattrestaurants.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-rec-bodywize",
+      "name_en": "Bodywize / DOMES Wellness & Spa",
+      "name_zh": "Bodywize / DOMES 養生水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Happy Valley / Causeway Bay",
+      "official_url": "https://www.immersions.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Day spa therapies, holistic bodywork, and facials",
+        "Aerial/hammock yoga and mindfulness recovery"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Happy Valley / Causeway Bay lifestyle recovery referral. Phase 2: Member perk vouchers.",
+      "compliance_notes": "Lifestyle wellness & stress recovery only.",
+      "verification_source": "Verified immersions.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rec-tenz",
+      "name_en": "Tenz Luxury Spa (Tangzaki)",
+      "name_zh": "湯崎・湯泉生活 TENZ",
+      "category": "recovery_wellness_centres",
+      "city": "SZ",
+      "district": "Futian District (Futian Port), Shenzhen",
+      "official_url": null,
+      "contact_channel": "Book via Klook / Trip.com / WeChat official account (verify_via_official_site)",
+      "services_offered": [
+        "Multi-temperature hot spring soaking pools & wet/dry saunas",
+        "Salt caves, therapeutic massages, and sleep/relaxation lounges",
+        "All-day recovery complex steps from Futian Port"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Post-endoscopy / post-screening cross-border recovery add-on 5 mins from Futian Port at ~1/4 of HK spa costs. Phase 2: Bulk corporate day-pass procurement.",
+      "compliance_notes": "No standalone corporate English domain verified in search; position purely as leisure/thermal recovery.",
+      "verification_source": "Verified active Futian Port operation via cathaypacific.com, littlestepsasia.com, and klook.com in search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rec-mandarinoriental",
+      "name_en": "The Spa at Mandarin Oriental, Shenzhen",
+      "name_zh": "深圳文華東方酒店水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "SZ",
+      "district": "Futian District (UpperHills 68/F), Shenzhen",
+      "official_url": "https://www.mandarinoriental.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Eastern & Western holistic recovery rituals",
+        "Thermal suites, vitality soaking, and 111SKIN therapies"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Ultra-luxury Executive cross-border sanctuary in Futian. Phase 2: Cross-property HK+SZ Mandarin Oriental corporate wellness tie-up.",
+      "compliance_notes": "Hospitality wellness framing only.",
+      "verification_source": "Verified mandarinoriental.com Shenzhen Spa via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rec-parkhyatt",
+      "name_en": "The Spa at Park Hyatt Shenzhen",
+      "name_zh": "深圳柏悅酒店水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "SZ",
+      "district": "Futian CBD, Shenzhen",
+      "official_url": "https://www.hyatt.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Meridian-focused oriental bodywork",
+        "Private high-rise wellness suites & Biologique Recherche",
+        "Indoor pool and thermal steam/sauna"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Futian CBD executive recovery booking. Phase 2: Corporate hospitality wellness partnership.",
+      "compliance_notes": "Hospitality wellness framing only.",
+      "verification_source": "Verified hyatt.com Park Hyatt Shenzhen Spa via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rec-raffles",
+      "name_en": "Raffles Spa Shenzhen",
+      "name_zh": "深圳鵬瑞萊佛士酒店水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "SZ",
+      "district": "Nanshan District (Shenzhen Bay), Shenzhen",
+      "official_url": "https://www.raffles.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Tailored personal wellness journeys & holistic spa treatments",
+        "High-altitude fitness & thermal hydro-recovery overlooking Shenzhen Bay"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Shenzhen Bay anchor for Nanshan tech-executive members. Phase 2: Preferred Executive day-retreat partnership.",
+      "compliance_notes": "Hospitality wellness framing only.",
+      "verification_source": "Verified raffles.com Shenzhen Spa via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-rec-chuan",
+      "name_en": "Chuan Spa at The Langham, Shenzhen",
+      "name_zh": "深圳東海朗廷酒店川水療中心",
+      "category": "recovery_wellness_centres",
+      "city": "SZ",
+      "district": "Futian District (Chegongmiao), Shenzhen",
+      "official_url": "https://www.langhamhotels.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "TCM Five-Elements-inspired spa & circulation therapies",
+        "24-hour fitness studio, sauna, and steam rooms"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Bridges TCM constitutional recovery with 5-star thermal facilities. Phase 2: Corporate wellness vouchers.",
+      "compliance_notes": "Avoid medical efficacy claims; frame as TCM Five-Elements relaxation.",
+      "verification_source": "Verified langhamhotels.com Chuan Spa Shenzhen via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-nongs",
+      "name_en": "Nong's Chinese Medicine Clinic",
+      "name_zh": "農本方中醫診所",
+      "category": "tcm",
+      "city": "HK",
+      "district": "Territory-wide HK (Central, Causeway Bay, Kowloon, NT)",
+      "official_url": "https://clinics.nongs.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Registered Chinese Medicine Practitioner (CMP) consultations",
+        "Standardized concentrated Chinese medicine granules (CCMG)",
+        "Acupuncture, cupping, and constitutional conditioning"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Territory-wide 50+ clinic network for convenient TCM herbal & acupuncture follow-up. Phase 2: Corporate panel rate card for bundled CMP consults + herbal granules.",
+      "compliance_notes": "Observe HK Chinese Medicine Ordinance (Cap. 549) and UMAO; do not advertise individual CMPs or claim disease cures.",
+      "verification_source": "Verified clinics.nongs.com and purapharm.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-euyansang",
+      "name_en": "Eu Yan Sang Medical Services / Chinese Medicine Clinic",
+      "name_zh": "余仁生中醫醫療中心",
+      "category": "tcm",
+      "city": "HK",
+      "district": "Central / Causeway Bay / Tsim Sha Tsui / Multi-district HK",
+      "official_url": "https://hk.euyansangclinic.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Registered CMP consultations & individualized herbal dispensing",
+        "Acupuncture, moxibustion, and bone-setting",
+        "Preventative seasonal conditioning"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Trusted heritage HK TCM brand for bilingual local demographics. Phase 2: Co-branded longevity constitution + herbal tonic wellness package.",
+      "compliance_notes": "Must comply with UMAO Schedule 1 & 2 prohibitions on disease claims.",
+      "verification_source": "Verified hk.euyansangclinic.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-hkbu",
+      "name_en": "HKBU School of Chinese Medicine Clinical Services",
+      "name_zh": "香港浸會大學中醫藥學院臨床部",
+      "category": "tcm",
+      "city": "HK",
+      "district": "Kowloon Tong / Causeway Bay / Tsim Sha Tsui / Multi-district HK",
+      "official_url": "https://cmc.hkbu.edu.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Specialist Chinese medicine consultations & acupuncture",
+        "Academic evidence-informed integrative TCM care",
+        "Automated online clinic booking (hkbucm.com)"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-credibility university-affiliated TCM referral endpoint. Phase 2: Integrative East-West biomarker + TCM constitution research collaboration.",
+      "compliance_notes": "Do not imply university endorsement in public ads; PDPO consent required for record sharing.",
+      "verification_source": "Verified cmc.hkbu.edu.hk and hkbucm.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-cuhk",
+      "name_en": "CUHK School of Chinese Medicine Specialty Clinic & Integrative Medical Centre (IIM)",
+      "name_zh": "香港中文大學中醫專科診所及中西醫結合醫務中心",
+      "category": "tcm",
+      "city": "HK",
+      "district": "Sha Tin / Wan Chai",
+      "official_url": "https://clinic.scm.cuhk.edu.hk/clinic/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrative East-West clinical consultations (IIM)",
+        "Specialist TCM herbal & acupuncture services",
+        "Evidence-based integrative wellness support"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Benchmark East-West integrative clinic model for members seeking dual Western + TCM alignment. Phase 2: Joint integrative protocol research.",
+      "compliance_notes": "Academic clinical governance; strict no-endorsement marketing policy.",
+      "verification_source": "Verified clinic.scm.cuhk.edu.hk/clinic/ and hkiim.cuhk.edu.hk/imc via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-hku",
+      "name_en": "HKU School of Chinese Medicine Clinical Centres",
+      "name_zh": "香港大學中醫藥學院臨床教研中心",
+      "category": "tcm",
+      "city": "HK",
+      "district": "Pokfulam / Central",
+      "official_url": "https://scm.hku.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Specialist TCM clinical consultations",
+        "Acupuncture and herbal medicine",
+        "Central & Pokfulam clinical access"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Convenient Pokfulam/Central complement to HKU Active Health DEXA/VO₂ testing. Phase 2: Academic integrative wellness referrals.",
+      "compliance_notes": "No individual CMP naming or university endorsement claims.",
+      "verification_source": "Verified scm.hku.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-tcm-tongrentang",
+      "name_en": "Beijing Tong Ren Tang (Hong Kong & Shenzhen)",
+      "name_zh": "北京同仁堂（香港及深圳連鎖中醫診所）",
+      "category": "tcm",
+      "city": "HK/SZ",
+      "district": "Central / Causeway Bay / TST (HK) & Futian / Nanshan (SZ)",
+      "official_url": "https://cm.tongrentang.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "TCM practitioner consultations across HK & SZ",
+        "Heritage Chinese herbal formulations & decoctions",
+        "Acupuncture and constitutional wellness tonics"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Dual-city cross-border TCM recognition across HK and SZ. Phase 2: Corporate herbal wellness gift & CMP consultation packages.",
+      "compliance_notes": "Cross-border herbal products subject to HK/PRC customs and Cap. 549 registration rules.",
+      "verification_source": "Verified cm.tongrentang.com, tongrentang.com.hk, and tongrentang.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-tcm-szszyy",
+      "name_en": "Shenzhen Hospital of Traditional Chinese Medicine",
+      "name_zh": "深圳市中醫院",
+      "category": "tcm",
+      "city": "SZ",
+      "district": "Futian / Guangming, Shenzhen",
+      "official_url": "https://www.szszyy.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Flagship Grade-3A public TCM hospital",
+        "National-level acupuncture-tuina, constitutional conditioning & preventive TCM ('Zhi Wei Bing')",
+        "Integrated herbal pharmacy"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Authoritative SZ tertiary TCM reference near Futian. Phase 2: Preventive TCM ('治未病') health-management exploration.",
+      "compliance_notes": "Public Grade-3A hospital; HK member navigation & translation support recommended.",
+      "verification_source": "Verified szszyy.cn and sz.gov.cn via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-tcm-pkuszh",
+      "name_en": "Peking University Shenzhen Hospital TCM & Rehabilitation Dept",
+      "name_zh": "北京大學深圳醫院中醫科及康復醫學科",
+      "category": "tcm",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.pkuszh.com.cn/ENGLISH",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrated TCM & Western rehabilitation services",
+        "Acupuncture, herbal medicine, and pain/recovery management",
+        "Participates in HK Elderly Health Care Voucher GBA Pilot Scheme"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cross-border HK-voucher-enabled Grade-3A hospital access in Futian. Phase 2: International outpatient coordination.",
+      "compliance_notes": "Observe PDPO/PIPL cross-border consent rules for clinical summaries.",
+      "verification_source": "Verified pkuszh.com.cn/ENGLISH and hcv.gov.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-tcm-integrated",
+      "name_en": "Shenzhen Hospital of Integrated Traditional Chinese and Western Medicine",
+      "name_zh": "深圳市中西醫結合醫院",
+      "category": "tcm",
+      "city": "SZ",
+      "district": "Bao'an District, Shenzhen",
+      "official_url": "https://www.bawjxt.net/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrated Western diagnostics + TCM clinical protocols",
+        "Rehabilitation, acupuncture, and preventative conditioning"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Western Shenzhen / Bao'an Airport corridor medical endpoint. Phase 2: Integrative health protocol referral.",
+      "compliance_notes": "Public hospital compliance; explicit consent for data transfer.",
+      "verification_source": "Verified bawjxt.net via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-tcm-shanclinic",
+      "name_en": "Shan Clinic Shenzhen",
+      "name_zh": "善元堂 / 山診療所（深圳福田及南山店）",
+      "category": "tcm",
+      "city": "SZ",
+      "district": "Futian CBD / Nanshan (Houhai & Dachong), Shenzhen",
+      "official_url": "https://www.shancliniccn.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrative TCM, medical Tui Na, and acupuncture",
+        "Sports injury recovery & myofascial pain management"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Private, modern clinic experience in Futian/Nanshan for HK cross-border professionals. Phase 2: Bundled acupuncture + sports recovery sessions.",
+      "compliance_notes": "Private clinic; frame as musculoskeletal recovery and relaxation.",
+      "verification_source": "Verified shancliniccn.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-cuhksleep",
+      "name_en": "CUHK Sleep Assessment Unit (Shatin Hospital)",
+      "name_zh": "香港中文大學睡眠檢查室（沙田醫院）",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Sha Tin",
+      "official_url": "https://www.cuhk.edu.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Overnight polysomnography (PSG) sleep architecture testing",
+        "Sleep respiratory & circadian evaluations"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Clinical escalation benchmark for members with poor wearable sleep/HRV scores. Phase 2: Academic sleep-longevity research collaboration.",
+      "compliance_notes": "Requires physician referral; avoid claiming sleep apnea diagnosis in public ads.",
+      "verification_source": "Verified cuhk.edu.hk Sleep Assessment Unit via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-hkshsleep",
+      "name_en": "HKSH Respiratory Medicine Centre (Sleep Diagnostics)",
+      "name_zh": "養和醫院呼吸系統科中心（睡眠測試）",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Happy Valley",
+      "official_url": "https://www.hksh.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Overnight hospital-based polysomnography (PSG)",
+        "Respiratory and sleep optimization specialist reviews"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Executive tier private overnight PSG referral. Phase 2: VIP sleep center scheduling.",
+      "compliance_notes": "MCHK rules forbid naming individual respiratory specialists.",
+      "verification_source": "Verified hksh.com Respiratory Medicine Centre via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-celki",
+      "name_en": "Celki VitalAire Hong Kong",
+      "name_zh": "家康醫療 Celki VitalAire（居家及臨床睡眠測試）",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central / Kowloon / Territory-wide Home Service",
+      "official_url": "https://www.celki.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Portable / home-based sleep study setups",
+        "Hospital-grade polysomnography & CPAP/sleep respiratory support"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Low-friction at-home sleep study rental for Executive members with poor HRV/nocturnal SpO2. Phase 2: Wholesale home-sleep-test kit pricing.",
+      "compliance_notes": "Home sleep data requires PDPO consent and clinician review.",
+      "verification_source": "Verified celki.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-polyuoptometry",
+      "name_en": "PolyU School of Optometry Clinic",
+      "name_zh": "香港理工大學眼科視光學診所",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Hung Hom",
+      "official_url": "https://www.polyu.edu.hk/so/optometry-clinic/about-us/",
+      "contact_channel": "Online booking at https://ocwb.polyu.edu.hk/ | verify_via_official_site",
+      "services_offered": [
+        "Comprehensive optometric & retinal fundus imaging",
+        "OCT ocular vascular/nerve layer baseline scans",
+        "Glaucoma/macular wellness monitoring & binocular vision"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Retinal vascular imaging as a non-invasive vascular-aging biomarker add-on. Phase 2: Corporate ocular longevity screening days.",
+      "compliance_notes": "Optometrists Part I registry rules apply; frame retinal imaging as ocular wellness baseline rather than systemic disease diagnosis.",
+      "verification_source": "Verified polyu.edu.hk/so/optometry-clinic and ocwb.polyu.edu.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-bupadental",
+      "name_en": "Bupa Dental Centre & Medical Network",
+      "name_zh": "保柏牙科中心及醫療網絡",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central / Causeway Bay / Tsim Sha Tsui / Multi-district HK",
+      "official_url": "https://dental.bupa.com.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Periodontal wellness & preventive dental hygiene",
+        "Oral microbiome / inflammatory gum baseline checks",
+        "Integrated corporate dental & medical network (bupa.com.hk)"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Oral-systemic inflammation checkup referral (periodontal health correlates with hs-CRP/cardiovascular aging). Phase 2: Corporate dental + wellness integration.",
+      "compliance_notes": "HK Dental Council ethical rules prohibit advertising individual dentists.",
+      "verification_source": "Verified dental.bupa.com.hk and bupa.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-imi",
+      "name_en": "IMI (Integrated Medicine Institute)",
+      "name_zh": "IMI 綜合醫療中心",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central (Stanley Street)",
+      "official_url": "https://www.imi.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrative GP, naturopathy, osteopathy, and clinical psychology",
+        "Heavy metal, stool/gut, and functional hormone panels",
+        "Extensive practitioner-grade supplement dispensary"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Established Central functional medicine & supplement dispensary partner. Phase 2: Wholesale practitioner supplement fulfillment or functional lab coordination.",
+      "compliance_notes": "Avoid naming individual HK doctors; frame functional labs strictly as wellness optimization.",
+      "verification_source": "Verified imi.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-lifeclinic",
+      "name_en": "LifeClinic / Life Hub",
+      "name_zh": "LifeClinic / Life Hub 抗衰老及功能醫學中心",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://www.lifeclinic.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Longevity & preventative wellness consultations",
+        "Micronutrient, heavy-metal, and metabolic optimization",
+        "IV nutrient wellness & recovery services"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Competitive benchmark & selective partner for Central IV/longevity procedures. Phase 2: Overflow clinical capacity for Executive cohort.",
+      "compliance_notes": "Strictly follow MCHK/UMAO rules — zero individual doctor endorsements or anti-aging disease-cure claims.",
+      "verification_source": "Verified lifeclinic.com.hk and thelifehub.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-restore",
+      "name_en": "Restore Integrative Medical Clinic",
+      "name_zh": "Restore 綜合功能醫學診所",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central",
+      "official_url": "https://www.restoreintegrativemedical.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Integrative medical & gut/hormone wellness panels",
+        "IV nutrient therapy, infrared sauna, and physiotherapy",
+        "Clinical nutrition coaching"
+      ],
+      "wholesale_partnership_angle": "Phase 1: All-in-one Central boutique partner combining clinical labs, physio, nutrition, and sauna. Phase 2: Co-packaged Executive wellness blocks.",
+      "compliance_notes": "No individual doctor naming in public marketing; PDPO consent for record exchange.",
+      "verification_source": "Verified restoreintegrativemedical.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-evercare",
+      "name_en": "Evercare Health (In-Home Nursing & Mobile Care)",
+      "name_zh": "Evercare 上門護理及健康服務",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Causeway Bay HQ / Territory-wide Home Visits",
+      "official_url": "https://www.yourevercare.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Registered nurse home visits & mobile phlebotomy coordination",
+        "Vital signs monitoring & post-procedure recovery escorts",
+        "Executive home-draw convenience across HK"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Turnkey mobile phlebotomy & post-endoscopy escort fulfillment for Executive tier (up to 4x/yr blood draws at home/office). Phase 2: Per-draw SLA contract.",
+      "compliance_notes": "Home blood draw requires licensed clinician lab requisition and cold-chain courier to partner pathology lab.",
+      "verification_source": "Verified yourevercare.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-indicaid",
+      "name_en": "INDICAID Lab / Phase Scientific",
+      "name_zh": "INDICAID 相達生物科技化驗所",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "Central (INDICAID lab) / Science Park",
+      "official_url": "https://www.indicaid.com",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "At-home self-collection wellness kits & rapid diagnostics",
+        "Central walk-in laboratory testing hub",
+        "Molecular assay R&D and logistics"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Central walk-in sample drop-off & at-home kit distribution. Phase 2: Custom white-label self-collection longevity kits.",
+      "compliance_notes": "Comply with UMAO Cap. 231 (do not market kits for scheduled disease screening in public ads).",
+      "verification_source": "Verified indicaid.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-adj-bowtie",
+      "name_en": "Bowtie Life Insurance (VHIS & Cross-Border Hospital Network)",
+      "name_zh": "保泰人壽 Bowtie（自願醫保及跨境醫院網絡）",
+      "category": "adjacent_health_services",
+      "city": "HK",
+      "district": "HK Digital / Designated GBA Hospital List",
+      "official_url": "https://www.bowtie.com.hk",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "VHIS medical coverage and wellness ecosystem",
+        "Designated Mainland/GBA hospital coverage guidelines",
+        "Digital-first HK health insurance infrastructure"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Distribution & co-marketing alignment with tech-native HK VHIS policyholders. Phase 2: Employer / insurer preventative wellness add-on partnership.",
+      "compliance_notes": "Insurance Authority (IA) licensing rules; keep insurance products clearly separated from VelaHealth wellness memberships.",
+      "verification_source": "Verified bowtie.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hksz-adj-cmer",
+      "name_en": "C-MER Eye Care Holdings",
+      "name_zh": "希瑪眼科醫療集團",
+      "category": "adjacent_health_services",
+      "city": "HK/SZ",
+      "district": "Central / Mong Kok (HK) & Futian / Bao'an (SZ)",
+      "official_url": "https://hkcmereye.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Retinal imaging, optical coherence tomography (OCT), and comprehensive eye checks",
+        "Dental and cross-border HK-SZ specialty eye hospitals",
+        "Seamless HK-SZ patient records"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Cross-border retinal vascular & ocular longevity endpoint across both HK and SZ. Phase 2: Group corporate screening agreement.",
+      "compliance_notes": "MCHK rules forbid featuring individual HK ophthalmologists by name in VelaHealth marketing.",
+      "verification_source": "Verified hkcmereye.com HK & Shenzhen operations via search_web on 2026-12-28."
+    },
+    {
+      "id": "hksz-adj-ump",
+      "name_en": "UMP Healthcare Holdings",
+      "name_zh": "聯合醫務集團",
+      "category": "adjacent_health_services",
+      "city": "HK/SZ",
+      "district": "Territory-wide HK & Greater Bay Area (SZ)",
+      "official_url": "https://www.ump.com.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "GP, specialist, dental, physiotherapy, and ProCare imaging",
+        "Cross-border GBA clinical governance & corporate medical networks"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Single B2B master-network candidate covering blood draw, imaging, physio, and dental across HK & GBA. Phase 2: Enterprise TPA API integration.",
+      "compliance_notes": "Institutional network agreement only; no named individual doctors.",
+      "verification_source": "Verified ump.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "hksz-adj-humanhealth",
+      "name_en": "Human Health Holdings",
+      "name_zh": "盈健醫療集團",
+      "category": "adjacent_health_services",
+      "city": "HK/SZ",
+      "district": "Territory-wide HK & Greater Bay Area",
+      "official_url": "https://humanhealth.com.hk/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Multi-disciplinary GP, specialist, dental, TCM, and diagnostic imaging",
+        "70+ medical centres across HK for easy local blood draw & follow-up"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High geographic density across Kowloon/NT/HK Island for Foundation tier blood draws. Phase 2: Corporate panel rate card.",
+      "compliance_notes": "Institutional phrasing only (MCHK); PDPO consent for lab transfers.",
+      "verification_source": "Verified humanhealth.com.hk via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-adj-szeyehospital",
+      "name_en": "Shenzhen Eye Hospital",
+      "name_zh": "深圳市眼科醫院",
+      "category": "adjacent_health_services",
+      "city": "SZ",
+      "district": "Futian District, Shenzhen",
+      "official_url": "https://www.sz.gov.cn",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Tertiary Grade-3A public ophthalmology hospital",
+        "Retinal, macular, and comprehensive ocular diagnostics"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Tertiary clinical ophthalmology escalation in Futian. Phase 2: Cross-border specialty navigation.",
+      "compliance_notes": "Public hospital; explicit PDPO/PIPL consent for report import.",
+      "verification_source": "Verified via sz.gov.cn Shenzhen Eye Hospital listing in search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-adj-arrail",
+      "name_en": "Arrail Dental Group (Shenzhen)",
+      "name_zh": "瑞爾齒科（深圳）",
+      "category": "adjacent_health_services",
+      "city": "SZ",
+      "district": "Futian / Nanshan, Shenzhen",
+      "official_url": "https://www.arrailgroup.com/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Premium periodontal wellness, preventive hygiene, and CBCT dental imaging",
+        "Bilingual clinical care for international/HK patients"
+      ],
+      "wholesale_partnership_angle": "Phase 1: High-end Shenzhen periodontal & oral-inflammatory screening perk for HK cross-border members. Phase 2: Corporate dental hygiene discount.",
+      "compliance_notes": "Oral wellness & hygiene framing; cross-border care disclosure.",
+      "verification_source": "Verified arrailgroup.com via search_web on 2026-12-28."
+    },
+    {
+      "id": "sz-adj-vickong",
+      "name_en": "Vickong Dental (Shenzhen)",
+      "name_zh": "維港口腔（深圳）",
+      "category": "adjacent_health_services",
+      "city": "SZ",
+      "district": "Futian / Luohu (Border Ports), Shenzhen",
+      "official_url": "https://www.vickong.cn/",
+      "contact_channel": "verify_via_official_site",
+      "services_offered": [
+        "Cantonese-speaking preventive dental & periodontal care",
+        "Port-adjacent clinics tailored to Hong Kong commuters"
+      ],
+      "wholesale_partnership_angle": "Phase 1: Port-adjacent periodontal hygiene & CBCT wellness endpoint for HK commuters. Phase 2: Member referral discount.",
+      "compliance_notes": "Ensure transparent pricing disclosures under TDO when presenting HK-facing cross-border options.",
+      "verification_source": "Verified vickong.cn and vickongdental.cn via search_web on 2026-12-28."
+    }
+  ]
+}
