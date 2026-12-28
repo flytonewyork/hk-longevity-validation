@@ -1,32 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-chassis: #eceef1;
-  --color-chassis-bright: #f5f6f8;
-  --color-chassis-line: #d3d7df;
-  --color-obsidian: #0d1016;
-  --color-obsidian-panel: #131720;
-  --color-obsidian-line: #232938;
-  --color-ink: #111318;
-  --color-ink-muted: #555e70;
-  --color-slate-indigo: #585ca6;
-  --color-slate-rose: #c85c6e;
+  --color-silver-ground: #f5f6f8;
+  --color-silver-surface: #eceff4;
+  --color-silver-border: #dde2ea;
+  --color-obsidian: #131720;
+  --color-ink: #161922;
+  --color-ink-muted: #525b6d;
+  --color-indigo-dusk: #5a589c;
+  --color-rose-slate: #bd6a7d;
 
-  --font-sans: "Space Grotesk", "Inter", -apple-system, BlinkMacSystemFont,
-    "PingFang HK", "Noto Sans HK", "Noto Sans TC", sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular,
-    Menlo, Monaco, Consolas, monospace;
+  --font-serif: "Instrument Serif", Georgia, "Noto Serif TC", "Songti TC", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang HK",
+    "Noto Sans HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --ease-te: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #eceef1;
-  color: #111318;
+  background-color: #f5f6f8;
+  color: #161922;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -34,76 +31,29 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: #eceef1;
-  color: #111318;
+  background-color: #f5f6f8;
+  color: #161922;
   overflow-x: clip;
 }
 
-/* Teenage Engineering machined fader track & thumb */
-.te-fader {
-  -webkit-appearance: none;
-  appearance: none;
-  background: transparent;
+.font-editorial {
+  font-family: var(--font-serif);
 }
 
-.te-fader::-webkit-slider-runnable-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #32394a 0%, #585ca6 60%, #c85c6e 100%);
-}
-
-.te-fader::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  margin-top: -7px;
-  width: 14px;
-  height: 18px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f5f7fa 0%, #cfd6e3 100%);
-  border: 1px solid #0d1016;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 3px 10px rgba(0, 0, 0, 0.55);
-  transition: transform 150ms var(--ease-te);
-}
-
-.te-fader::-webkit-slider-thumb:hover {
-  transform: scale(1.08);
-}
-
-.te-fader::-moz-range-track {
-  height: 4px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #32394a 0%, #585ca6 60%, #c85c6e 100%);
-}
-
-.te-fader::-moz-range-thumb {
-  width: 14px;
-  height: 18px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #f5f7fa 0%, #cfd6e3 100%);
-  border: 1px solid #0d1016;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
-}
-
-/* Tactile hardware keycap feel */
-.te-key {
+.vela-ease {
   transition:
-    background-color 180ms var(--ease-te),
-    border-color 180ms var(--ease-te),
-    color 180ms var(--ease-te),
-    transform 120ms var(--ease-te);
-}
-
-.te-key:active {
-  transform: translateY(1px);
+    transform 360ms var(--ease-calm),
+    border-color 280ms var(--ease-calm),
+    background-color 280ms var(--ease-calm),
+    box-shadow 360ms var(--ease-calm),
+    opacity 280ms var(--ease-calm);
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid #585ca6;
+  outline: 2px solid #5a589c;
   outline-offset: 2px;
 }
 
@@ -111,7 +61,7 @@ select:focus-visible {
   html {
     scroll-behavior: auto;
   }
-  .te-key {
+  .vela-ease {
     transition: none !important;
   }
 }
