@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CompliancePageClient } from '@/components/CompliancePageClient';
 import { LandingPageClient } from '@/components/LandingPageClient';
 import { PrivacyPageClient } from '@/components/PrivacyPageClient';
+import { SiteOfflineNotice } from '@/components/SiteOfflineNotice';
 
 describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
   beforeEach(() => {
@@ -124,5 +125,12 @@ describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
       screen.getByRole('heading', { name: /監管免責聲明、先導體驗範圍及退款條款/ })
     ).toBeInTheDocument();
     expect(document.querySelector('[data-disclaimer="umao"]')).not.toBeNull();
+  });
+
+  it('renders SiteOfflineNotice with zero doctor, clinical, or Stripe copy', () => {
+    const { container } = render(<SiteOfflineNotice />);
+    expect(screen.getByRole('heading', { name: /Site Currently Offline/i })).toBeInTheDocument();
+    const text = container.textContent ?? '';
+    expect(text).not.toMatch(/doctor|clinician|clinical|stripe|deposit|dexa|blood/i);
   });
 });
