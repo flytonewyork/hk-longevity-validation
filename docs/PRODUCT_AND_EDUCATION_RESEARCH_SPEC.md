@@ -4,6 +4,7 @@
 - **Brand & Aesthetic Direction:** Locked (~90–95% complete in [`public/brand-book.html`](../public/brand-book.html) and [`docs/BRAND_DESIGN_SYSTEM.md`](./BRAND_DESIGN_SYSTEM.md)).
 - **Website Build & Social Media Ads:** **PAUSED.** Zero social media or paid digital ad spend. Do not spend cycles restyling web pages until the service offering and research series are finalized.
 - **Active Priority:** Deep competitive & scientific research (**"What's True vs. What's Noise"**) to power the **Baseline Education Series**, refine our **service spec & unit economics**, and pitch **Baseline** as an understated, exclusive **physiological measurement add-on** that plugs directly into Central Hong Kong's top training and recovery ecosystem.
+- **First-10 Obsessed Cohort Strategy (Primary Validation Track):** See [`docs/FIRST_10_COHORT_STRATEGY.md`](./FIRST_10_COHORT_STRATEGY.md) for the dedicated playbook aligning primary discovery, scientific research, 4 live Central HK education briefings, and multi-cycle repeatability mechanics to acquire and retain our first **10 die-hard, repeat-paying Hong Kong users**.
 
 ---
 
