@@ -1,80 +1,83 @@
-# Baseline Quiet (`基準`) — Single-Frame Vision, Hardware Spec, Sensor Stack & Shenzhen BOM
+# Baseline Quiet (`基準`) — v2.0 Master Spec (Pixel- & Millimeter-Locked)
 
-**Status:** Design Locked (Golden Square Cube + Tight-Fitted Leica Matte-Black Foam Box)  
+**Status:** v2.0 Engineering & Industrial Design Revision (Post-Rams & Jobs Audit)  
 **Target Cohort:** Hong Kong Founding 30 (`001/030 – 030/030`), Doctor-Led by Dr. Thomas Hu (`+852 9573 7700`)  
-**Locked Hardware Renders:**
-- Bedside Instrument (Golden Proportions): [`docs/assets/baseline-quiet/baseline_quiet_golden_final.jpg`](assets/baseline-quiet/baseline_quiet_golden_final.jpg)
-- Founding 001/030 Matte-Black Box (Zero Visible Cable): [`docs/assets/baseline-quiet/baseline_quiet_leica_box_final.jpg`](assets/baseline-quiet/baseline_quiet_leica_box_final.jpg)
+**Locked Hardware Assets:**
+- Bedside 15° Wedge Instrument: [`docs/assets/baseline-quiet/baseline_quiet_v2_wedge.jpg`](assets/baseline-quiet/baseline_quiet_v2_wedge.jpg)
+- Founding 001/030 Matte-Black Box: [`docs/assets/baseline-quiet/baseline_quiet_v2_box.jpg`](assets/baseline-quiet/baseline_quiet_v2_box.jpg)
 
 ---
 
-## 1. The Overarching Single-Frame Vision ("The Razor's Edge")
+## 1. Overarching Single-Frame Vision ("The Razor's Edge")
 
-> **One 90-day clinical commitment. One tactile orange dial. Zero phone by the bed.**
+> **One 90-day clinical commitment. One silent click every night. Zero phone by the bed.**
 
-Phones destroy health adherence because they do a million things—blue light, alerts, 40 competing scores, and manual calorie forms. **Baseline Quiet** strips longevity hardware back **95%** for Launch `v1.0` so it executes **one habit loop with 10/10 joy**:
-
-1. **Physical Commitment on Your Nightstand (`07:14 Glance`):** A bead-blasted `6061-T6` aluminum cube (`~76 × 76 × 20 mm`) sits where your phone used to sit. Its flush, glare-free matte paper E-Ink screen quietly shows **one 90-day clinical biomarker target** (`e.g. TG 1.8 → <1.0 mmol/L`), your overnight Sleep score (synced from Apple Watch / Oura / Whoop), and your live Hong Kong bedroom `CO₂` level.
-2. **One 15-Second Daily Voice Ritual (`22:30 Hold Dial`):** Press and hold the vertical knurled `#E04F26` orange corner dial. Speak naturally for 15 seconds (*"Two whiskies at Yardbird, skipped the rice, took my omega-3s"*). Accurate transcription feeds a frontier LLM + **Anchor-style 90-day longitudinal memory**—it speaks back calmly through the Braun side grille, logs your adherence, and updates the E-Ink ruler.
-3. **Closed-Loop Clinical Truth (`Day 90 Proof`):** Fasting T1 venipuncture at **KingMed HK / QHMS** (signed directly by Dr. Thomas Hu) confirms real physiological movement, then you turn the dial to lock your next 90-day target.
-4. **Provisioned for 10× Later — Pure OTA:** Because the hardware is a thin Wi-Fi voice + E-Ink terminal (`ESP32-S3`), every advanced Baseline OS capability (calendar pre-briefings, Foodpanda/Gmail receipt ingestion, one-sentence KingMed lab re-booking, Dr. Thomas Hu SOAP escalation, switchable coach personas) ships **over-the-air** *only* when members actually ask for it.
-
----
-
-## 2. Locked Industrial Design & Proportions (Dieter Rams / iPhone Benchmark)
-
-- **Form Factor:** Compact square `6061-T6` CNC clear-anodized silver aluminum cube (`~76 × 76 × 20 mm`), bead-blasted `180-grit` matte finish, soft `R6` corner radii, crisp perimeter chamfer.
-- **Display:** Flush, zero-bezel matte paper E-Ink occupying ~66–70% of the top face with balanced iPhone-like perimeter borders. High-contrast typographic hierarchy:
-  - Top bar: `TUE 29 DEC · 07:14` + single emerald status dot
-  - Hero: bold `1.2 TG mmol/L`
-  - Progress: bottom-ruled tick-dash vernier ruler with tiny `#E04F26` downward triangle
-  - Bottom 3-column strip: `SLEEP 86` | `CO₂ 680` (w/ mini trend wave) | `RESP 13.4`
-- **Single Tactile Control:** Vertical stick-up knurled `#E04F26` signal-orange anodized aluminum rotary encoder (`Ø16 mm`, `+9 mm` protrusion) nestled cleanly in the lower-right corner notch (`Turn` = cycle screens/goals, `Short Click` = select, `Hold` = speak).
-- **Acoustic & Branding Discipline:** Dual tiny MEMS mic pinholes centered along the top edge; whisper-quiet `Baseline` etched ONLY on the left vertical wall; precision Braun micro-perforated speaker/CO₂ grille on the right vertical wall; smooth matte-vermilion coiled USB-C cable plugged into the rear-left port.
-- **RF Physics Rule:** Bottom plate MUST be RF-transparent matte dark polycarbonate/glass (not solid aluminum) so `2.4 GHz` Wi-Fi (`ESP32-S3`) has zero Faraday-cage attenuation.
-- **Packaging (`Locked`):** Tight-fitted dense matte-black CNC EVA foam inside an architectural hinged matte-black rigid box with thumb-notches and a clean lid pocket holding the `T0 PRE-FLIGHT PROTOCOL` cotton card. **Zero visible cable clutter** (cable sits beneath the lift-out foam tray).
+1. **Daily Moving Hero (`Zero Screen Blindness`):** Blood biomarkers (`TG 1.8 → <1.0 mmol/L`) stay static for weeks, so a static lab value teaches the brain to ignore the screen by Day 5. Instead, the hero moves **every single night**: **`DAY 18 / 90`** with a bottom-ruled vernier scale that physically ticks forward one notch the instant you click the orange dial.
+2. **1-Second Silent Click First; Voice Optional (`Zero 11pm Spouse Friction`):**
+   - **Default Nightly Ritual (`Short Click`):** One crisp tactile *thunk* on the `#E04F26` orange dial locks today's binary commitment → `300 ms` partial E-Ink refresh advances `DAY 18 → DAY 19` → **zero audio**.
+   - **Optional Voice Check-In (`Hold Dial`):** Speak a 10–15 second note anytime. During **Quiet Hours (`21:00–07:00`)**, the frontier AI + Anchor 90-day memory reply renders **silently on E-Ink** (speaker hard-muted). During daytime/morning (`07:00–21:00`), warm spoken coaching plays through the right Braun grille.
+3. **Closed-Loop Clinical Proof (`Dr. Thomas Hu`):** Fasting T1 venipuncture at KingMed HK / QHMS confirms real biomarker movement, then you turn the dial to lock your next 90-day target.
+4. **Provisioned for 10× Later — Pure OTA:** Thin `ESP32-S3` Wi-Fi hardware; calendar guardrails, receipt sync, one-sentence lab booking, and Dr. Hu SOAP briefs unlock over-the-air *only* when members ask.
 
 ---
 
-## 3. Exact Sensor Stack (What's In vs. Deliberately Cut)
+## 2. Exact Millimeter Mechanical & DFM Specification (Zero Collisions)
 
-| Subsystem | Exact Part (V1 Locked) | Why It's In / Engineering Rationale |
+Built strictly around a **real off-the-shelf fast-partial-refresh monochrome B/W E-Ink panel** — zero notched-glass fantasy, zero 15-second multi-color flash.
+
+| Dimension / Feature | Exact Millimeter Spec | Engineering & Ergonomic Proof |
 | :--- | :--- | :--- |
-| **MCU + Wi-Fi/BLE** | `ESP32-S3-WROOM-1-N16R8` (16MB Flash, 8MB PSRAM) | Pre-certified module (SRRC/FCC/CE/OFCA-aligned); 8MB PSRAM buffers real-time `16 kHz` PCM voice streaming effortlessly. |
-| **Display** | `2.7"` or `2.9"` Matte Paper E-Ink (Good Display / Waveshare) | Zero blue light, zero flicker, holds frame at `0 mW`, looks like printed Dieter Rams paper. *(Note: `2.7"` 264×176 or `2.13"`/`2.9"` square-cropped aspect fits the square cube best.)* |
-| **True Bedroom CO₂** | **Sensirion `SCD41`** (Photoacoustic NDIR CO₂ + Temp + RH) | **Real** CO₂ physics for sealed HK AC bedrooms (`1,200–1,600 ppm` spikes wreck slow-wave sleep). Never substitute cheap `$5` MOX `CCS811`/`ENS160` "eCO₂" chips. |
-| **Voice Input** | `2× INMP441` (or `ICS-43434`) I²S MEMS Mics | Clean digital I²S far-field voice capture for accurate Whisper / Gemini Live transcription. |
-| **Voice Output** | `MAX98357A` I²S Class-D Amp + `2030` 8Ω 2W Cavity Speaker | Warm, intelligible bedside spoken coaching through the side Braun grille. |
-| **Tactile Dial** | `ALPS EC11E` 20-detent Clickable Rotary Encoder | Crisp mechanical detent feel + push-to-talk switch. |
-| **DELIBERATELY CUT FROM V1** | `60 GHz mmWave Radar (Seeed MR60BHA2)` | Adds `HK$187/unit` AND requires cutting an RF-transparent radome window into the aluminum body. 95% of Founding 30 already wear Apple Watch / Oura / Whoop—sync sleep over Wi-Fi for V1; add radar in V2 only if demanded. |
+| **Footprint (`W × D`)** | **`84.0 × 72.0 mm`**, `R6.0 mm` outer corners | Compact bedside presence; generous interior volume for thermal isolation. |
+| **Ergonomic Bedside Angle** | **`15.0°` sloped wedge** (`12.0 mm` front edge → `31.3 mm` rear edge; sloped face length `74.5 mm`) | Effortlessly readable from a pillow at `60–90 cm` without lifting; eliminates flat-slab viewing glare. |
+| **E-Ink Panel (Real Part)** | **Good Display `GDEY027T91` (`2.7"` B/W, `264 × 176 px`, `0.3s` partial refresh)** | Physical outline `70.42 × 45.80 × 0.98 mm`; active area **`57.29 × 38.19 mm`**. Pure 1-bit B/W = crisp paper look + `300 ms` partial refresh. |
+| **Display Placement on Sloped Face** | Active window centered horizontally (`X = 13.35–70.65 mm`), `Y = 10.0–48.2 mm`, flush under `0.55 mm` anti-glare etched cover glass | `10.0 mm` top margin conceals the `7.5 mm` FPC tail + houses dual `Ø0.8 mm` MEMS mic pinholes at `Y = 5.0 mm`. Zero visible plastic bezel. |
+| **Rotary Encoder (`ALPS EC11E`)** | Centered at **`X = 68.0 mm, Y = 61.5 mm`** (lower-right aluminum deck below glass) | `Ø16.0 mm` knurled `#E04F26` orange aluminum cap (`+6.5 mm` protrusion from a `2.0 mm` recessed chamfered well). **`5.3 mm` solid aluminum bridge** to E-Ink glass edge; **`8.0 mm`** to right wall; **`5.0 mm`** to front edge. Zero glass/wall/boss collision; box lid foam has `8.5 mm` recessed relief pocket so knob never touches the cotton card. |
+| **Thermal & Acoustic Isolation (`SCD41` vs. Speaker)** | **`SCD41`** mounted on a **thermally slotted PCB peninsula** (`1.5 mm` air-gap routing slots) behind dedicated **`3×6` passive vent on LEFT wall**. **`2030` 8Ω 2W cavity speaker** gasket-sealed behind **`4×10` Braun grille on RIGHT wall**. `ESP32-S3` positioned rear-right. | Eliminates self-heating drift and speaker acoustic-pressure corruption of the photoacoustic `SCD41` CO₂ cavity. |
+| **Stability, Weight & RF Base** | **`140 g` CNC brass ballast plate** + matte dark **RF-transparent polycarbonate bottom plate** + full-perimeter **Shore 50A silicone foot ring** | Total mass **`~290 g`**. Zero sliding or rocking during off-center push-to-click; `2.4 GHz` Wi-Fi radiates freely through the non-metal base. |
+| **Power Entry & Cable** | Recessed **bottom-rear center USB-C port** + **limp, zero-memory soft-silicone matte-vermilion (`#E04F26`) USB-C cable** | Zero spring torque (never drags the instrument across stone); flush rear cable routing. |
+| **Branding Discipline** | Whisper-quiet `Baseline` laser-etched ONLY on the lower-left vertical side wall | Zero logos or Chinese characters cluttering the top display plane. |
 
 ---
 
-## 4. Weekend Hackable Toy Kit (`Qty 1`, 100% Off-the-Shelf, Zero PCB/CNC)
+## 3. Pixel-Accurate `264 × 176 px` Monochrome B/W E-Ink UI Specification
 
-Goal: **Talk to a working nightstand prototype by Sunday night** wired to **Gemini Live / OpenAI Realtime + Anchor-style 90-day memory JSON**.
+Pure **1-bit monochrome (`#141517` ink on `#F3F4EE` paper)** — zero color-ink fantasies. Every pixel serves one job:
 
-| Part | Exact Off-the-Shelf Module | Taobao / Shenzhen Search Term | Est. Cost (`USD` / `HKD`) |
+| Screen Zone | Pixel Band (`Y`) | Exact Content (Home Screen) | Why Every Pixel Earns Its Place |
+| :--- | :---: | :--- | :--- |
+| **Header Bar** | `Y = 0–24 px` (`1px` bottom rule) | Left: `TUE 29 DEC · 07:14` · Right: `CO₂ 680 ppm` (flips inverted black pill `CO₂ 1,380!` if `>1,100 ppm`) | Live time + live actionable HK bedroom air quality (nothing else). |
+| **Daily Hero** | `Y = 25–128 px` | Left: Giant `DAY 18` (`/ 90` muted) · Right: Crisp `LOCKED ✓` (solid black pill) or `CLICK TO LOCK` (outlined pill) · Below: Full-width **`240 px` bottom-ruled vernier tick ruler (`0–90`)** with solid black downward triangle pointer | Moves **every single night** upon 1-second click (`300 ms` partial refresh). Zero brain blindness. |
+| **Clinical Anchor Footer** | `Y = 129–176 px` (`1px` top rule) | Left: `TG 1.8 → <1.0 mmol/L` · Right: `T1 DRAW JAN 10` | Grounds the daily habit in real Dr. Thomas Hu blood pathology. Zero ghost metrics (`RESP` removed). |
+
+**4 Minimal E-Ink States (Turn Dial to Cycle, Click to Act):**
+1. **`01 HOME`** — Daily `DAY 18/90` commitment + live `CO₂` + `TG` anchor.
+2. **`02 CO₂ TREND`** — 8-hour overnight HK bedroom `SCD41` bar graph + peak timestamp (`1,420 ppm @ 03:40`) + 1-line vent cue.
+3. **`03 GOALS`** — Switch active 90-day clinical commitment (`TG`, `ApoB`, `DEXA VAT`, `Zone 2 VT1`).
+4. **`04 COACH`** — Silent text reply during Quiet Hours (`21:00–07:00`) or spoken transcript + Anchor memory confirmation during daytime.
+
+---
+
+## 4. Weekend Toy Kit (`HK$500`) & 30-Day Validation Gate (Anti-Shenzhen Trap)
+
+### 30-Day Execution Gate (Freeze CNC Until Proven!)
+1. **This Weekend (`Day 1–2`, `~HK$500`):** Build 1 breadboard/3D-printed `15°` wedge prototype for yourself (`Waveshare 2.7" B/W E-Ink` + `ESP32-S3-N16R8` + `SCD41` + `INMP441` + `MAX98357A` + `ALPS EC11`). Validate the 1-second silent click + silent post-21:00 E-Ink reply on your own nightstand.
+2. **Weeks 1–2 (`Days 3–16`, `HK$0` CNC):** Run the exact 90-day clinical commitment + nightly 1-second binary check-in / optional 15-second voice note on your **first 10 Founding members via WhatsApp + KingMed/QHMS T0 labs**.
+3. **Day 17 Gate (`≥8/10` active on Night 14):** Release the 30-unit Shenzhen CNC aluminum + JLCPCB PCBA order.
+
+### Weekend Toy Cart (`Qty 1`, Off-the-Shelf Shenzhen / Sham Shui Po)
+| Part | Exact Module | Taobao / SZ Search | Est. Cost |
 | :--- | :--- | :--- | :---: |
-| **Brain + E-Ink** | Waveshare `ESP32-S3-ePaper-2.9` (or `2.7"` + `ESP32-S3-N16R8`) | `微雪 ESP32-S3 2.9寸 墨水屏` | `US$25.99` (`HK$203`) |
-| **True CO₂** | Sensirion `SCD41` I²C Breakout | `SCD41 二氧化碳传感器 模块` | `US$25.00` (`HK$195`) |
-| **Mic** | `INMP441` I²S MEMS Mic Module (×2) | `INMP441 I2S 麦克风模块` | `US$2.00` (`HK$16`) |
-| **Amp + Speaker** | `MAX98357A` + `2030` 8Ω 2W Cavity Speaker | `MAX98357A 功放` + `2030 腔体喇叭` | `US$3.50` (`HK$27`) |
-| **Dial + Knob** | `ALPS EC11` Module + `16mm` Knurled Orange Alu Knob | `EC11 编码器模块` + `16mm 铝合金 旋钮 橙色` | `US$4.50` (`HK$35`) |
-| **Wires / Power** | Dupont Female-to-Female + Mini Breadboard + USB-C | Sham Shui Po (Apliu St / WECL) today | `US$3.00` (`HK$23`) |
-| **TOTAL WEEKEND CART** | **Core Voice Coach + E-Ink + True CO₂ + Dial (No Radar)** | **SF Express SZ → HK (24–36h)** | **`~US$64` (`HK$500`)** |
+| **Display + MCU** | `ESP32-S3-N16R8` + Waveshare `2.7"` B/W e-Paper (`264×176`, fast partial) | `ESP32-S3 N16R8` + `微雪 2.7寸 黑白 墨水屏` | `US$26` (`HK$203`) |
+| **True CO₂** | Sensirion `SCD41` I²C Breakout | `SCD41 二氧化碳传感器 模块` | `US$25` (`HK$195`) |
+| **Audio** | `INMP441` I²S Mic + `MAX98357A` Amp + `2030` Cavity Speaker | `INMP441` + `MAX98357A` + `2030 腔体喇叭` | `US$5.50` (`HK$43`) |
+| **Dial + Wires** | `ALPS EC11` + `16mm` Knurled Orange Knob + Dupont Jumpers | `EC11 编码器` + `16mm 橙色 旋钮` (SSP) | `US$7.50` (`HK$58`) |
+| **TOTAL** | **100% Off-the-Shelf, Ships SZ → HK in 24–36h** | — | **`~US$64` (`HK$500`)** |
 
----
-
-## 5. Realistic 30-Unit Founding Batch Costing (Shenzhen Production)
-
-| Cost Line (`Qty = 30`, V1 No Radar) | Per Unit (`USD`) | Per Unit (`HKD`) | Total × 30 (`HKD`) |
+### Realistic 30-Unit Shenzhen Production Cost (`v2.0`, Includes Brass Ballast & Silicone Foot)
+| Cost Line (`Qty = 30`) | Per Unit (`USD`) | Per Unit (`HKD`) | Total × 30 (`HKD`) |
 | :--- | :---: | :---: | :---: |
-| Electronics BOM (`ESP32-S3`, raw E-Ink, bare `SCD41`, mics/amp/spk, `ALPS EC11`, USB-C/passives) | `$44.00` | `HK$343` | `HK$10,290` |
-| JLCPCB 4-Layer ENIG PCB + Automated SMT Assembly (qty 30) | `$15.00` | `HK$117` | `HK$3,510` |
-| CNC `6061-T6` Square Cube + RF-Safe Base + `16mm` Knurled Orange Dial (Bao'an / JLCPCB CNC) | `$35.00` | `HK$273` | `HK$8,190` |
-| Tight-Fitted Matte-Black Rigid Box + CNC EVA Foam + Hidden Vermilion USB-C + Cotton `T0` Card | `$14.00` | `HK$109` | `HK$3,270` |
-| **TOTAL LANDED HARDWARE COST (V1)** | **`$108.00`** | **`HK$842`** | **`~HK$25,260`** |
-| *Optional One-Time NRE (Freelance SZ EE/ME for DFM CAD + 4-layer layout; or `~HK$5k` if DIY)* | — | — | *`HK$20k–HK$43k`* |
-
-**Unit Economics Reality Check:** At **`HK$842/unit`**, the physical hardware is only **`3.5%–5.5%`** of a `HK$15,000–HK$25,000/yr` Founding Membership—creating a permanent physical moat on every member's nightstand at negligible COGS.
+| Electronics BOM (`ESP32-S3`, raw `2.7"` B/W E-Ink, bare `SCD41`, `2× INMP441`, `MAX98357A`, `2030` spk, `ALPS EC11`, USB-C/passives) | `$44.00` | `HK$343` | `HK$10,290` |
+| JLCPCB 4-Layer ENIG PCB (w/ `SCD41` thermal isolation slots) + SMT Assembly | `$15.50` | `HK$121` | `HK$3,630` |
+| CNC `6061-T6` 15° Wedge + `140 g` Brass Ballast + RF Base + Shore 50A Foot + `16mm` Orange Dial | `$40.00` | `HK$312` | `HK$9,360` |
+| Tight-Fitted Matte-Black Rigid Box (w/ lid knob relief) + CNC EVA Foam + Hidden Limp Vermilion Silicone USB-C + Cotton `T0` Card | `$14.50` | `HK$113` | `HK$3,390` |
+| **TOTAL LANDED HARDWARE COST (`v2.0`)** | **`$114.00`** | **`HK$889`** | **`~HK$26,670`** |
