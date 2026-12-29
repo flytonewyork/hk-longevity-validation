@@ -1,36 +1,38 @@
-# Baseline (基準) — Hong Kong Organic, Partner & Referral GTM Playbook
+# Baseline (基準) — Hong Kong Ecosystem Plug-In & Education Series GTM Playbook
 
-**Principle:** **Zero Paid Ads in Hong Kong · Physical Artifact & Studio Partner Distribution**  
-**Target Market:** Hong Kong SAR (Bilingual English & Traditional Chinese `zh-HK`)
-
----
-
-## 1. Why Zero Meta or Google Paid Advertising in Hong Kong
-
-Under Hong Kong statutory healthcare communication rules (UMAO Cap. 231, MCHK ethical rules) and platform healthcare ad policies—combined with `Baseline`'s high-craft Bang & Olufsen / Teenage Engineering positioning—**`Baseline` (`基準`) runs zero Meta/Instagram or Google paid advertising in Hong Kong.**
-
-Avoiding paid social/search health funnels is a deliberate brand and economic advantage:
-1. **Zero D2C Snake-Oil Signal:** High-agency Central / Quarry Bay athletes and founders actively distrust sponsored Instagram clinic/supplement ads.
-2. **Zero Paid-CAC Tax:** Keeps unit economics focused on accredited Hong Kong laboratory assays, axial DEXA, and breath-by-breath `VO₂ max` fulfillment rather than ad auctions.
+**Principle:** **Zero Social or Search Ads · Understated Ecosystem Add-On & Evidence-Graded Education Series**  
+**Current Execution State (2026-12-29 HKT):** Social media ads **permanently off**; website UI build **paused** (`public/brand-book.html` direction locked); active focus on **Education Series research & partner offering spec** ([`docs/PRODUCT_AND_EDUCATION_RESEARCH_SPEC.md`](./PRODUCT_AND_EDUCATION_RESEARCH_SPEC.md)).
 
 ---
 
-## 2. Three Non-Paid Hong Kong Distribution Channels
+## 1. Understated, Non-Advertised Positioning
 
-### Channel 01: The One-Page Coach Plan as Studio Artifact (`utm_source=coach_plan&utm_medium=referral`)
-- Every `Assay 02` (`180-day cadence`) and `Assay 04` (`90-day cadence`) member receives a clean, Swiss-typeset **One-Page Coach Plan** (`A4` & mobile share sheet) setting exact Zone 2 wattage, unilateral lean-mass targets, daily protein targets, and sauna protocols.
-- Members hand this sheet directly to their independent Hong Kong personal trainers, running coaches, physiotherapists, and dietitians—turning unconflicted coaches into our highest-trust inbound referral engine.
+`Baseline` (`基準`) is intentionally **not** promoted via Meta, Instagram, TikTok, or Google paid health funnels. In Hong Kong, high-agency founders, executives, and serious lifters/endurance athletes associate sponsored wellness ads with overpriced IV clinics and supplement hype.
 
-### Channel 02: Strength, Endurance & Thermal Studio Partnerships (`utm_source=partner_studio&utm_medium=event`)
-- Co-hosted **180-Day Baseline Calibration Mornings** and locker-room specification cards across 73 mapped Hong Kong strength gyms, HYROX / Bowen Road running clubs, and contrast-sauna recovery studios (`docs/PARTNER_NETWORK_HK_SZ.md`).
-- Because `Baseline` owns zero gyms, zero IV chairs, and zero supplement brands, partner studios view `Baseline` as pure performance infrastructure that validates and programs their coaching.
+Instead, `Baseline` operates as an **understated, exclusive physiological measurement layer** (`Venous Assays + Axial DEXA + VO₂ Max -> One-Page Coach Plan`) that **plugs into Central Hong Kong's premier training and recovery ecosystem** as an unconflicted third-party add-on.
 
-### Channel 03: Batch 01 Private Member & Executive Allocations (`utm_source=batch01_invite&utm_medium=direct`)
-- Numbered **Batch 01 Anodized Aluminum Passes** and private invitation links shared peer-to-peer across Hong Kong finance, legal, tech, and endurance circles, plus small-team founder/executive desk allocations.
+---
+
+## 2. Three Ecosystem & Organic Distribution Pillars
+
+### Pillar 01: Central Ecosystem Plug-In Partnerships (`utm_source=partner_studio&utm_medium=ecosystem`)
+- **Priority Wave-1 Partner Triad (Central HK):**
+  1. **ONE Personal Training (`1PT` — Benny Liu, `45 Pottinger St H Code` & `28 QRC`):** Plugging `T0` and `T+90d / T+180d` venous metabolic/hormone panels + axial DEXA (`VAT` in grams & lean mass) into `1PT` transformation blocks—mirroring `1PT`'s trusted external meal partnership with Nutrition Kitchen.
+  2. **`°CRYO Hong Kong` (`One Chinachem Central`):** Pairing `-140°C` whole-body cryo, infrared sauna, red light, and HBOT memberships with 180-day `hs-CRP`, cortisol/DHEA-S, ferritin, and hypertrophy-safe cold/heat timing protocols.
+  3. **`Kinship` (`88 Caine Road, Central`):** Plugging into Central's social recovery Third Place (`0–1°C` ice plunge, `Aufguss` event sauna, shared social HBOT room, specialty café) via intimate evening longevity salons and seasonal 180-day member cohorts.
+- **Structural Moat:** Because `Baseline` sells zero PT hours, zero recovery sessions, and zero supplements, partners treat `Baseline` as objective physiological infrastructure that proves and programs their craft.
+
+### Pillar 02: "What's True, What's Noise" Education Series (`utm_source=education_series&utm_medium=monograph`)
+- Citation-backed, truth-first bilingual (`en` / `zh-HK`) monographs and 1-page print field notes separating Tier-A physiological science (`ApoB`, `cystatin C` in lifters, East Asian normal-BMI visceral fat, DEXA vs BIA noise, cold-plunge timing vs hypertrophy, sauna dosing) from Tier-C longevity hype (noisy biological-age clocks, non-specific tumor marker false positives, `NAD+` drips).
+- Used both as **partner outreach collateral** (establishing immediate scientific credibility with studio founders) and **co-hosted salon curriculum**.
+
+### Pillar 03: The One-Page Coach Plan & Batch 01 Member Passes (`utm_source=coach_plan` / `batch01_invite`)
+- Every member receives a Swiss-typeset **One-Page Coach Plan** handed directly to their trainer, plus numbered **Batch 01 Anodized Aluminum Passes** for peer-to-peer referrals.
 
 ---
 
 ## 3. Compliance & Funnel Verification
 
-Every public web page, partner invitation card, and member share sheet still passes automated statutory enforcement:
-- Run `npm test` (`src/lib/compliance.ts` + `tests/compliance.test.ts`) on every copy change to guarantee zero UMAO disease/treatment claims, zero named individual HK physicians (MCHK), unchecked-by-default PDPO Cap. 486 consent, transparent TDO Cap. 362 `HK$500` 7-business-day refund disclosures, and 100% pure Hong Kong Traditional Chinese (`zh-HK`).
+Every public web page, education monograph, partner invitation card, and member share sheet passes automated Hong Kong statutory enforcement:
+- Run `npm test` (`src/lib/compliance.ts` + `tests/compliance.test.ts`) on every copy change to guarantee zero UMAO Cap. 231 disease/treatment claims, zero named individual HK physicians on public marketing (MCHK), unchecked-by-default PDPO Cap. 486 consent, transparent TDO Cap. 362 `HK$500` 7-business-day refund disclosures, and 100% pure Hong Kong Traditional Chinese (`zh-HK`).
+

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "last_verified": "2026-12-28",
+  "last_verified": "2026-12-29",
   "scope": "Hong Kong (HK) & Shenzhen (SZ) Healthcare & Wellness Endpoints Directory",
   "verification_policy": "All entities, domains, locations, and service scopes were verified via web search on 2026-12-28. Unverified direct phone numbers or personal emails are never fabricated and use `verify_via_official_site` or `null`.",
   "categories": [
@@ -1318,7 +1318,7 @@
         "Infrared dry saunas & red light therapy",
         "Hyperbaric oxygen therapy (HBOT) & pneumatic compression"
       ],
-      "wholesale_partnership_angle": "Phase 1: Direct Central recovery pack referral for Core/Executive members tracking HRV and hs-CRP recovery markers. Phase 2: Wholesale recovery session credits.",
+      "wholesale_partnership_angle": "Priority Tier-1 Central Ecosystem Plug-In Target (alongside 1PT & Kinship): Pair °CRYO (-140°C whole-body cryo, infrared sauna, red light, mild HBOT) memberships with Baseline 180-day hs-CRP, ferritin, cortisol/DHEA-S, and recovery timing protocols (separating cryo >6h from hypertrophy sessions so clients maximize recovery without blunting muscle protein synthesis).",
       "compliance_notes": "Must frame cryo, red light, and HBOT strictly for wellness recovery and relaxation, never disease treatment (UMAO Cap. 231).",
       "verification_source": "Verified cryo.com.hk (One Chinachem Central) via search_web on 2026-12-28."
     },
@@ -2060,6 +2060,43 @@
       "wholesale_partnership_angle": "Phase 1: Port-adjacent periodontal hygiene & CBCT wellness endpoint for HK commuters. Phase 2: Member referral discount.",
       "compliance_notes": "Ensure transparent pricing disclosures under TDO when presenting HK-facing cross-border options.",
       "verification_source": "Verified vickong.cn and vickongdental.cn via search_web on 2026-12-28."
+    },
+    {
+      "id": "hk-pt-onept",
+      "name_en": "ONE Personal Training (1PT)",
+      "name_zh": "ONE Personal Training 中環私人健身中心",
+      "category": "personal_training_gyms",
+      "city": "HK",
+      "district": "Central (5/F H Code, 45 Pottinger St & 4/F 28 Queen's Road Central)",
+      "official_url": "https://onepersonaltraining.com.hk/",
+      "contact_channel": "Co-Founder & Director Benny Liu (direct founder pitch)",
+      "services_offered": [
+        "90-Day Transformation 1-on-1 personal training programs",
+        "Hypertrophy, body recomposition & nutrition coaching (partners externally with Nutrition Kitchen)",
+        "Bi-weekly in-gym progress tracking"
+      ],
+      "wholesale_partnership_angle": "Priority Tier-1 Central Ecosystem Plug-In Target (Benny Liu): Position Baseline as 1PT's 'trusted physiological measurement partner' (mirroring 1PT's existing Nutrition Kitchen meal partnership). Plug T0 & T+90d / T+180d venous metabolic/hormone assays + axial DEXA (visceral fat in grams & lean mass) + VO₂/Zone 2 calibration onto 1PT transformation blocks, delivering a co-branded One-Page Coach Plan with zero conflict against 1PT coaching revenue.",
+      "compliance_notes": "Non-medical fitness & performance partner; keep public pages free of named clinical endorsements (MCHK/UMAO Cap. 231).",
+      "verification_source": "Verified Central addresses (45 Pottinger St H Code & 28 QRC) and Benny Liu co-founder profile on 2026-12-29."
+    },
+    {
+      "id": "hk-rec-kinship",
+      "name_en": "Kinship",
+      "name_zh": "Kinship 中環冷熱交替及社交恢復空間",
+      "category": "recovery_wellness_centres",
+      "city": "HK",
+      "district": "Central / Mid-Levels (Shop A-C, G/F, 88 Caine Road)",
+      "official_url": "https://www.kinship.hk/",
+      "contact_channel": "hello@kinship.hk (direct founder pitch)",
+      "services_offered": [
+        "Guided Aufguss event sauna & hot Epsom salt pool",
+        "Three temperature-graded cold plunges (10–12°C communal down to 0–1°C ice plunge)",
+        "Shared multi-person social hyperbaric oxygen therapy (HBOT) room",
+        "Breathwork facilitation & specialty pour-over wellness café (08:00–21:00)"
+      ],
+      "wholesale_partnership_angle": "Priority Tier-1 Central Ecosystem Plug-In Target: Kinship operates Central's community-first 'living social recovery lab & third place' without in-house blood/DEXA/VO₂ testing. Co-host quarterly 'What's True, What's Noise' evidence-based Education Series salons in Kinship's café/lounge and offer Kinship members a 180-day Baseline recovery & cardiovascular assay add-on.",
+      "compliance_notes": "Frame contrast therapy and social HBOT strictly around recovery, autonomic balance, and wellness (UMAO Cap. 231).",
+      "verification_source": "Verified kinship.hk (Shop A-C, 88 Caine Road, Central, opened May 2026) on 2026-12-29."
     }
   ]
 }
