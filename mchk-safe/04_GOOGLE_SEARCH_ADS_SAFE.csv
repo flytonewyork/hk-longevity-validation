@@ -1,0 +1,37 @@
+Campaign,Ad_Group,Locale,Asset_Type,Text,Weighted_Char_Count,Max_Limit,Compliance_Status
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,VO2 Max & RMR Testing in HK,27,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Map Your Exact Training Zones,29,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,InBody & 3D Body Scan Central,29,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Athletic Fitness Benchmarks HK,30,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,HYROX & Marathon Zone Testing,29,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Resting Metabolic Rate Test HK,30,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Data-Driven Conditioning Packs,30,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,VO2 Max + Wearable Coaching,27,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Track Lean Mass & Aerobic Peak,30,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Headline,Built for Active HK Adults,26,30,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Description,"Measure VO2 max, RMR & InBody composition in HK. Pure sports-science benchmarking.",82,90,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Description,"Stop guessing Zone 2. Get exact heart-rate zones, grip benchmarks & 8-wk wearable plans.",88,90,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Description,"Performance packs from HK$2,800. Built with HK boutique gyms for HYROX & runners.",81,90,PASS
+G1_HK_EN_Performance_NonClinical,VO2_RMR_InBody_HK,en,Description,"General fitness & conditioning data only. Transparent HKD pricing, zero hidden fees.",84,90,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,HK Corporate Wellbeing Sprints,30,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,Onsite InBody & Energy Pop-Ups,30,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,6-Week Team Habit Challenges,28,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,Sports-Science Staff Wellbeing,30,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,Workplace Performance Programs,30,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,Central Office Fitness Demos,28,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,Anonymized HR Engagement Data,29,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Headline,"Pilots From HK$18,000 Per Team",30,30,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Description,"Onsite InBody, grip & movement pop-ups plus 6-wk wearable habit sprints for HK teams.",85,90,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Description,"Practical sleep, energy & conditioning workshops for Central finance, law & tech firms.",87,90,PASS
+G2_HK_EN_Corporate_Wellbeing,B2B_Team_Sprints_HK,en,Description,"Workplace fitness & habit pilots with PDPO-safe anonymized HR engagement dashboards.",84,90,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,香港 VO2 Max 心肺測試,21,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,精準量度 Zone 2 訓練區間,24,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,靜息代謝率 RMR 評估,19,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,InBody 身體組成基準分析,23,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,HYROX 及長跑體能測試,20,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,專業運動表現基準評估,20,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,透明定價 體能方案 HK$2800 起,28,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Headline,香港企業團隊體能工作坊,22,30,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Description,"於香港進行專業 VO2 Max、RMR 及 InBody 體能評估，精準制定訓練與恢復節奏。",72,90,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Description,"結合手錶睡眠及 HRV 數據，8 週生活習慣指導助你提升日常精力與運動表現。",69,90,PASS
+G3_HK_ZH_Performance_NonClinical,VO2_RMR_InBody_ZH,zh-HK,Description,"純屬一般健體與運動表現參考，專注體能數據與習慣優化。透明港幣收費，歡迎查詢。",76,90,PASS

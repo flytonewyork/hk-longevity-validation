@@ -177,6 +177,16 @@ export function BiomarkersExplorerClient({
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {locale === 'zh-HK' ? '返回主頁' : 'Overview'}
             </Link>
+            <Link
+              href={buildHrefWithParams('/learn', {
+                lang: locale,
+                tier: initialTier,
+                utm: initialUtm,
+              })}
+              className="hidden items-center gap-1 rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] sm:inline-flex"
+            >
+              {locale === 'zh-HK' ? '循證知識庫' : 'Knowledge Base'}
+            </Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -308,14 +318,48 @@ export function BiomarkersExplorerClient({
 
         {/* Clean 2-Column Layout: Sticky 3D Anatomy (Left) + Superpower System Accordion (Right) */}
         <section className="mt-2 grid items-start gap-8 lg:grid-cols-12">
-          {/* LEFT: Sticky Real 3D Medical Anatomy (Zero Competing Extra Cards) */}
-          <div className="lg:sticky lg:top-20 lg:col-span-5">
+          {/* LEFT: Sticky Real 3D Medical Anatomy + Balanced Knowledge Base Bridge */}
+          <div className="space-y-4 lg:sticky lg:top-20 lg:col-span-5">
             <HumanBody3D
               locale={locale}
               activeCategory={activeCategory}
               highlightedCategory={highlightedCategory}
               onSelectCategory={(cat) => handleSelectSystemFilter(cat)}
             />
+
+            <Link
+              href={buildHrefWithParams('/learn', {
+                lang: locale,
+                tier: initialTier,
+                utm: initialUtm,
+                extra: {
+                  guide:
+                    activeCategory === 'heart'
+                      ? 'apob-and-lpa-vs-ldl'
+                      : activeCategory === 'fitness'
+                        ? 'body-composition-beyond-bmi'
+                        : activeCategory === 'liver'
+                          ? 'whole-body-mri-honest-math'
+                          : 'hk-annual-checkup-gaps',
+                },
+              })}
+              className="group flex items-center justify-between gap-3 rounded-2xl border border-[#DCE2EC] bg-white px-4 py-3.5 text-left shadow-xs transition-colors hover:border-[#5A589C]"
+            >
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-[#5A589C]">
+                  {locale === 'zh-HK' ? '平衡循證知識庫' : 'Balanced Evidence Guide'}
+                </p>
+                <p className="mt-0.5 text-xs font-semibold text-[#161922]">
+                  {locale === 'zh-HK'
+                    ? '閱讀香港檢查優點、限制與假陽性解析'
+                    : 'Read pros, limitations & false-positive trade-offs'}
+                </p>
+              </div>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 text-[#5A589C] transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
           </div>
 
           {/* RIGHT: Clean Superpower-Style Grouped System Accordion */}

@@ -218,6 +218,16 @@ export function LandingPageClient({
             >
               {locale === 'zh-HK' ? '全部生物標記' : 'Biomarkers'}
             </Link>
+            <Link
+              href={buildHrefWithParams('/learn', {
+                lang: locale,
+                tier: selectedTier,
+                utm: initialUtm,
+              })}
+              className="transition-colors hover:text-[#161922]"
+            >
+              {locale === 'zh-HK' ? '循證知識庫' : 'Knowledge Base'}
+            </Link>
             <a href="#overview" className="transition-colors hover:text-[#161922]">
               {locale === 'zh-HK' ? '計劃內容' : 'What You Get'}
             </a>
