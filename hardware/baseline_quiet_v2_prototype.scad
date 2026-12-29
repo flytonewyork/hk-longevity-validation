@@ -125,9 +125,8 @@ module top_shell() {
                 translate([GLASS_X0, -(L_SLOPE - TOP_BORDER), -6.0])
                     cube([GLASS_W, GLASS_H, 4.9]);
 
-                // 3. Dual Top MEMS Mic Pinholes (Y_local = -78.0mm on upper bezel strip)
-                translate([W/2 - 14, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
-                translate([W/2 + 14, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
+                // 3. Single Centered Top MEMS Mic Pinhole (1x INMP441, X = W/2, Y_local = -78.0mm on upper bezel strip)
+                translate([W/2, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
 
                 // 4. Shallow 1.0mm Chamfered Dial Well + M7 EC11 Bushing Through-Hole
                 translate([DIAL_X, DIAL_Y_LOCAL, -DIAL_WELL_DEPTH]) cylinder(d=DIAL_WELL_D, h=6);
