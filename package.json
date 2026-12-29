@@ -9,8 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:compliance": "vitest run tests/compliance.test.ts",
-    "campaigns:dry-run": "node scripts/validate_campaigns.mjs && node scripts/publish_meta_ads.mjs --dry-run && node scripts/publish_google_ads.mjs --dry-run"
+    "test:compliance": "vitest run tests/compliance.test.ts"
   },
   "dependencies": {
     "@types/three": "^0.188.0",

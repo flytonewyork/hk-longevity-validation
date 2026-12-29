@@ -64,18 +64,18 @@ export function LanguageSwitcher({
 
   const wrapperClass =
     variant === 'dark'
-      ? 'inline-flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 backdrop-blur-md'
-      : 'inline-flex items-center rounded-full border border-[#7E8CA5]/25 bg-white/80 p-0.5 shadow-xs';
+      ? 'inline-flex items-center rounded-sm border border-[#2D3542] bg-[#161A20] p-0.5 font-mono-tabular'
+      : 'inline-flex items-center rounded-sm border border-[#C2C7C0] bg-[#F2F3F1] p-0.5 font-mono-tabular';
 
   const activeClass =
     variant === 'dark'
-      ? 'bg-[#6E63B5] text-white shadow-xs'
-      : 'bg-[#5A589C] text-white shadow-xs';
+      ? 'bg-[#F2F3F1] text-[#111213] font-semibold'
+      : 'bg-[#111213] text-[#F2F3F1] font-semibold';
 
   const inactiveClass =
     variant === 'dark'
-      ? 'text-[#C8D0E0] hover:text-white'
-      : 'text-[#4A5568] hover:text-[#141923]';
+      ? 'text-[#9BA5B4] hover:text-white'
+      : 'text-[#4A4F55] hover:text-[#111213]';
 
   return (
     <div
@@ -90,7 +90,7 @@ export function LanguageSwitcher({
         lang="en"
         onClick={(e) => handleClick('en', enHref, e)}
         aria-current={locale === 'en' ? 'true' : undefined}
-        className={`rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
+        className={`rounded-xs px-2.5 py-1 text-xs tracking-wide transition-colors duration-150 ${
           locale === 'en' ? activeClass : inactiveClass
         }`}
       >
@@ -102,7 +102,7 @@ export function LanguageSwitcher({
         lang="zh-HK"
         onClick={(e) => handleClick('zh-HK', zhHref, e)}
         aria-current={locale === 'zh-HK' ? 'true' : undefined}
-        className={`rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
+        className={`rounded-xs px-2.5 py-1 text-xs tracking-wide transition-colors duration-150 ${
           locale === 'zh-HK' ? activeClass : inactiveClass
         }`}
       >

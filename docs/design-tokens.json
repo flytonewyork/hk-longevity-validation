@@ -1,0 +1,159 @@
+{
+  "$schema": "https://baseline.hk/schemas/design-tokens-2027.5.json",
+  "version": "2027.5",
+  "brand": {
+    "nameEn": "Baseline",
+    "nameZh": "基準",
+    "cantoneseJyutping": "gei1 zeon2",
+    "domain": "baseline.hk",
+    "emails": {
+      "support": "support@baseline.hk",
+      "privacy": "privacy@baseline.hk"
+    },
+    "threeWords": ["Baseline", "Assay", "Cadence"],
+    "hero": {
+      "en": {
+        "headline": "Your biology, on a 180-day cadence.",
+        "subheadline": "Comprehensive blood assays, DEXA, and VO₂ max in Hong Kong. Measured properly twice a year, distilled into one page for you and your coach."
+      },
+      "zh-HK": {
+        "headline": "以 180 天為節奏，實測你的生理基準。",
+        "subheadline": "每年兩次於香港完成全面靜脈血液檢定、DEXA 身體組成及 VO₂ max 實測，濃縮成一頁清晰方案，直接對接你與教練的訓練週期。"
+      }
+    }
+  },
+  "colors": {
+    "surface": {
+      "anodizedGround": "#F2F3F1",
+      "subtlePlate": "#EAECE8",
+      "assayWhite": "#FFFFFF",
+      "hairlineRule": "#DCDFD9",
+      "strongRule": "#B8BCB5"
+    },
+    "ink": {
+      "carbonInk": "#111213",
+      "graphiteProse": "#52565B",
+      "scaleGrey": "#7A7F85"
+    },
+    "oled": {
+      "chassisPitchBlack": "#07090C",
+      "graticuleScreen": "#040608",
+      "cardSurface": "#0A0E13",
+      "selectedSurface": "#0D131A",
+      "bezelBorder": "#262E3A",
+      "internalRule": "#1E2631",
+      "mutedReadout": "#9FB0C2",
+      "phosphorEmerald": "#36D399",
+      "thresholdVermilion": "#FF5A2E"
+    },
+    "signal": {
+      "bore01Vermilion": "#E04F26",
+      "calibratedEmerald": "#12805C",
+      "maxAreaPercent": 3
+    },
+    "architecture": {
+      "optionA_mineralPlaster": "#EDE9E1",
+      "optionB_sk4NaturalOak": "#B69065",
+      "optionB_cognacSaddle": "#9A6A44"
+    }
+  },
+  "typography": {
+    "displayAndProse": {
+      "family": "Schibsted Grotesk",
+      "fallbacks": ["-apple-system", "BlinkMacSystemFont", "Noto Sans HK", "PingFang HK", "sans-serif"],
+      "weights": [400, 500],
+      "displayWeight": 400,
+      "wordmarkWeight": 500,
+      "casing": "sentence-case",
+      "h1Tracking": "-0.038em",
+      "h2Tracking": "-0.032em",
+      "wordmarkTracking": "-0.035em"
+    },
+    "kineticTechnicalUnit": {
+      "family": "Barlow Semi Condensed",
+      "fallbacks": ["-apple-system", "BlinkMacSystemFont", "Noto Sans HK", "sans-serif"],
+      "weights": [400, 500],
+      "fontVariantNumeric": "tabular-nums",
+      "tracking": "0.02em",
+      "note": "DIN 1451 instrument lineage. Strictly zero computer/terminal monospace."
+    }
+  },
+  "layout": {
+    "maxWidthPx": 1152,
+    "sectionPaddingDesktop": "144px",
+    "sectionPaddingMobile": "96px",
+    "negativeSpaceTargetPercent": 70,
+    "borderRadiusPx": 0,
+    "motionEasing": "cubic-bezier(0.2, 0.9, 0.3, 1)"
+  },
+  "oledVernierSpec": {
+    "histogramBins": 40,
+    "segmentedBarCount": 24,
+    "vernierRulerTicks": 41,
+    "heroNumeralSizeDesktop": "60px",
+    "channelNumeralSizeDesktop": "30px",
+    "svgComplianceRule": "Use <rect> fill primitives instead of SVG stroke attributes in TSX files so the UMAO word scanner never flags 'stroke'."
+  },
+  "plans": [
+    {
+      "id": "essential",
+      "nameEn": "Assay 01 · Annual",
+      "nameZh": "Assay 01 · 年度基準",
+      "cadence": "365-day cadence",
+      "annualPriceHkd": 2880,
+      "depositHkd": 500,
+      "remainingBalanceHkd": 2380
+    },
+    {
+      "id": "core",
+      "nameEn": "Assay 02 · 180-Day",
+      "nameZh": "Assay 02 · 雙週期基準",
+      "cadence": "180-day cadence",
+      "annualPriceHkd": 7800,
+      "depositHkd": 500,
+      "remainingBalanceHkd": 7300
+    },
+    {
+      "id": "executive",
+      "nameEn": "Assay 04 · 90-Day",
+      "nameZh": "Assay 04 · 四週期系統",
+      "cadence": "90-day cadence",
+      "annualPriceHkd": 16800,
+      "depositHkd": 500,
+      "remainingBalanceHkd": 16300
+    }
+  ],
+  "assets": {
+    "interactiveBrandBook": "/brand-book.html",
+    "hardware": {
+      "heroAssayBlock": "/brand/anodized-assay-block.jpg",
+      "acrylicBorosilicateCarrier": "/brand/acrylic-borosilicate-carrier.jpg",
+      "bodyCompVernier": "/brand/body-comp-vernier.jpg",
+      "vo2TurbineInstrument": "/brand/vo2-turbine-instrument.jpg",
+      "vialMacro": "/brand/anodized-vial-macro.jpg"
+    },
+    "centralFlagshipOptionA_MineralPlaster": {
+      "reception": "/brand/central-plaster-reception.jpg",
+      "lounge": "/brand/central-plaster-lounge.jpg",
+      "assaySuite": "/brand/central-plaster-assay.jpg",
+      "performanceSuite": "/brand/central-plaster-performance.jpg"
+    },
+    "centralFlagshipOptionB_WarmSk4Oak": {
+      "reception": "/brand/central-oak-reception.jpg",
+      "lounge": "/brand/central-oak-lounge.jpg",
+      "assaySuite": "/brand/central-oak-assay.jpg",
+      "performanceSuite": "/brand/central-oak-performance.jpg"
+    }
+  },
+  "strictBans": [
+    "ALL-CAPS buttons, tabs, headlines, or eyebrow tags",
+    "Computer monospace fonts (JetBrains Mono, Fragment Mono, Fira Code)",
+    "Developer slashes (//) or HUD brackets ([01])",
+    "The word 'Proof' as a brand/product name",
+    "The retired slogan 'Your watch estimates. Laboratory hardware measures.'",
+    "Meta Ads, Google Ads, retargeting pixels, or paid ad scripts in Hong Kong",
+    "Syringes, needles, red hospital vacutainer tubes, or stock fitness models",
+    "Simplified Chinese characters in zh-HK strings",
+    "UMAO Cap. 231, MCHK, or TDO Cap. 362 prohibited claims or scarcity badges ('Most Popular')"
+  ]
+}

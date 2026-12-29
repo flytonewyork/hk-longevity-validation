@@ -70,9 +70,9 @@ describe('Bilingual Landing Page, Privacy & Compliance UI', () => {
       />
     );
 
-    expect(screen.getByText('基礎優化計劃')).toBeInTheDocument();
-    expect(screen.getByText('核心長壽計劃')).toBeInTheDocument();
-    expect(screen.getByText('尊尚全方位計劃')).toBeInTheDocument();
+    expect(screen.getByText('Assay 01 · 年度基準')).toBeInTheDocument();
+    expect(screen.getByText('Assay 02 · 雙週期基準')).toBeInTheDocument();
+    expect(screen.getByText('Assay 04 · 四週期系統')).toBeInTheDocument();
     expect(screen.getByText('HK$2,880')).toBeInTheDocument();
     expect(screen.getByText('預售先導體驗及退款保障聲明')).toBeInTheDocument();
     expect(screen.queryByTestId('sandbox-mode-banner')).not.toBeInTheDocument();

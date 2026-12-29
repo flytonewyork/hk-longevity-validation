@@ -146,51 +146,17 @@ describe('Hong Kong Regulatory Compliance (UMAO, MCHK, TDO, PDPO, zh-HK)', () =>
     }
   });
 
-  it('enforces STRICT ZERO-exemption UMAO/MCHK/TDO/Simplified-char compliance across all campaigns/ JSON and CSV files', () => {
-    const campaignFiles = listFilesRecursive(path.join(ROOT_DIR, 'campaigns'), (p) =>
-      p.endsWith('.json') || p.endsWith('.csv')
-    );
+  it('confirms Meta and Google paid ad campaign directories are retired for Hong Kong and verifies zero Simplified-only chars in brand docs', () => {
+    expect(fs.existsSync(path.join(ROOT_DIR, 'campaigns/meta'))).toBe(false);
+    expect(fs.existsSync(path.join(ROOT_DIR, 'campaigns/google'))).toBe(false);
 
-    expect(campaignFiles.length).toBeGreaterThanOrEqual(8);
-
-    for (const filePath of campaignFiles) {
-      const rel = path.relative(ROOT_DIR, filePath);
-      const raw = fs.readFileSync(filePath, 'utf8');
-
-      // negative_keywords.json intentionally enumerates UMAO exclusion terms as negative match keywords
-      if (rel === 'campaigns/google/negative_keywords.json') {
-        const parsed = JSON.parse(raw) as { en: string[]; zh_hk: string[] };
-        for (const kw of parsed.zh_hk) {
-          expect(
-            findSimplifiedChineseChars(kw),
-            `Simplified char in negative_keywords.zh_hk "${kw}"`
-          ).toEqual([]);
-        }
-        continue;
-      }
-
-      if (filePath.endsWith('.json')) {
-        const parsed = JSON.parse(raw);
-        const isZhFile = rel.includes('zh-HK');
-        for (const item of collectStrings(parsed, rel)) {
-          const res = checkCompliance(item.text, {
-            allowUmaoDisclaimer: false,
-            locale: isZhFile ? 'zh-HK' : 'en',
-          });
-          expect(
-            res.violations,
-            `Strict campaign violation at ${item.path}: ${JSON.stringify(res.violations)}`
-          ).toEqual([]);
-        }
-      } else {
-        const isZhCsv = rel.includes('zh_hk');
-        const res = checkCompliance(raw, {
-          allowUmaoDisclaimer: false,
-          locale: isZhCsv ? 'zh-HK' : 'en',
-        });
+    for (const docRel of ['docs/BRAND_STRATEGY.md', 'docs/BRAND_DESIGN_SYSTEM.md', 'docs/GTM_PLAYBOOK.md']) {
+      const full = path.join(ROOT_DIR, docRel);
+      if (fs.existsSync(full)) {
+        const text = fs.readFileSync(full, 'utf8');
         expect(
-          res.violations,
-          `Strict CSV campaign violation in ${rel}: ${JSON.stringify(res.violations)}`
+          findSimplifiedChineseChars(text),
+          `Simplified-only chars found in ${docRel}`
         ).toEqual([]);
       }
     }

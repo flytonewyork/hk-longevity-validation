@@ -127,36 +127,36 @@ function CheckoutSuccessContent() {
   let badgeLabel = dict.checkoutSuccess.unpaidBadge;
   let title = dict.checkoutSuccess.unpaidTitle;
   let body = dict.checkoutSuccess.unpaidBody;
-  let badgeClass = 'border-[#C26D82]/35 bg-[#C26D82]/12 text-[#9D4A5E]';
+  let badgeClass = 'border-[#E04F26]/40 bg-[#E04F26]/10 text-[#B33512]';
   let Icon = XCircle;
 
   if (isLiveConfirmed) {
     badgeLabel = dict.checkoutSuccess.liveBadge;
     title = dict.checkoutSuccess.liveTitle;
     body = dict.checkoutSuccess.liveBody;
-    badgeClass = 'border-[#5A589C]/35 bg-[#5A589C]/12 text-[#5A589C]';
+    badgeClass = 'border-[#12805C]/35 bg-[#12805C]/10 text-[#12805C]';
     Icon = CheckCircle2;
   } else if (isSandbox) {
     badgeLabel = dict.checkoutSuccess.sandboxBadge;
     title = dict.checkoutSuccess.sandboxTitle;
     body = dict.checkoutSuccess.sandboxBody;
-    badgeClass = 'border-[#8A6FB8]/40 bg-[#8A6FB8]/12 text-[#5A589C]';
+    badgeClass = 'border-[#111213]/30 bg-[#EAECE8] text-[#111213]';
     Icon = FlaskConical;
   } else if (isPending) {
     badgeLabel = dict.checkoutSuccess.pendingBadge;
     title = dict.checkoutSuccess.pendingTitle;
     body = dict.checkoutSuccess.pendingBody;
-    badgeClass = 'border-[#7E8CA5]/35 bg-[#E7EBF2] text-[#3E4756]';
+    badgeClass = 'border-[#B4B9B2] bg-[#EAECE8] text-[#4A4F55]';
     Icon = Clock;
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-[#7E8CA5]/20 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+    <div className="min-h-screen flex flex-col bg-[#F2F3F1] text-[#111213]">
+      <header className="border-b border-[#D0D4CE] bg-[#EAECE8]">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link
             href={homeHref}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#5A589C] hover:text-[#141923]"
+            className="inline-flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#111213] hover:text-[#E04F26]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{dict.checkoutSuccess.backHomeCta}</span>
@@ -180,36 +180,36 @@ function CheckoutSuccessContent() {
 
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-2xl px-4 sm:px-6">
-          <div className="rounded-[2rem] border border-[#7E8CA5]/25 bg-white/95 p-7 shadow-[0_24px_60px_-28px_rgba(20,25,35,0.24)] sm:p-10">
+          <div className="rounded-md border border-[#D0D4CE] bg-white p-7 sm:p-10">
             <div
               data-testid="checkout-status-badge"
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold ${badgeClass}`}
+              className={`inline-flex items-center gap-2 rounded-xs border px-3 py-1.5 font-mono-tabular text-xs font-semibold ${badgeClass}`}
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               <span>{badgeLabel}</span>
             </div>
 
-            <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#141923] sm:text-3xl">
+            <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#111213] sm:text-3xl">
               {title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A5568] sm:text-base">{body}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#4A4F55] sm:text-base">{body}</p>
 
-            <dl className="mt-7 space-y-3 rounded-2xl border border-[#7E8CA5]/20 bg-[#F7F9FC] p-5 text-sm">
+            <dl className="mt-7 space-y-3 rounded-sm border border-[#D0D4CE] bg-[#F8F9F7] p-5 font-mono-tabular text-xs sm:text-sm">
               <div className="flex items-center justify-between gap-4">
-                <dt className="text-[#5A6578]">{dict.checkoutSuccess.tierLabel}</dt>
-                <dd className="font-semibold text-[#141923]">
+                <dt className="text-[#686E75]">{dict.checkoutSuccess.tierLabel}</dt>
+                <dd className="font-semibold text-[#111213]">
                   {plan.name[locale]} ({formatHkd(plan.annualPriceHkd)})
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-t border-[#7E8CA5]/15 pt-3">
-                <dt className="text-[#5A6578]">{dict.checkoutSuccess.amountLabel}</dt>
-                <dd className="font-semibold text-[#141923]">
+              <div className="flex items-center justify-between gap-4 border-t border-[#E4E7E2] pt-3">
+                <dt className="text-[#686E75]">{dict.checkoutSuccess.amountLabel}</dt>
+                <dd className="font-semibold text-[#111213]">
                   {formatHkd(result?.amount_hkd ?? DEPOSIT_AMOUNT_HKD)}
                 </dd>
               </div>
-              <div className="flex items-center justify-between gap-4 border-t border-[#7E8CA5]/15 pt-3">
-                <dt className="text-[#5A6578]">{dict.checkoutSuccess.referenceLabel}</dt>
-                <dd className="font-mono text-xs text-[#3E4756]">
+              <div className="flex items-center justify-between gap-4 border-t border-[#E4E7E2] pt-3">
+                <dt className="text-[#686E75]">{dict.checkoutSuccess.referenceLabel}</dt>
+                <dd className="text-xs text-[#4A4F55]">
                   {result?.stripe_session_id ||
                     result?.reservation_id ||
                     sessionId ||
@@ -219,14 +219,14 @@ function CheckoutSuccessContent() {
               </div>
             </dl>
 
-            <p className="mt-6 text-xs leading-relaxed text-[#4A5568]">
+            <p className="mt-6 text-xs leading-relaxed text-[#4A4F55]">
               {dict.checkoutSuccess.refundNotice}
             </p>
 
             <div className="mt-8">
               <Link
                 href={homeHref}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5A589C] to-[#6E63B5] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-95"
+                className="rams-ease inline-flex items-center gap-2 rounded-sm bg-[#111213] px-6 py-3 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#25282C]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>{dict.checkoutSuccess.backHomeCta}</span>
@@ -245,8 +245,8 @@ export default function CheckoutSuccessPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F3F5F8] text-sm text-[#4A5568]">
-          Loading reservation status…
+        <div className="flex min-h-screen items-center justify-center bg-[#F2F3F1] font-mono-tabular text-xs text-[#4A4F55]">
+          VERIFYING ALLOCATION STATUS…
         </div>
       }
     >

@@ -1,52 +1,36 @@
-# Hong Kong GTM & Market-Probing Playbook
+# Baseline (基準) — Hong Kong Organic, Partner & Referral GTM Playbook
 
-**Principle**: **Distribution-First Validation Before Clinical Build**  
-**Target Market**: Hong Kong SAR (Bilingual English & Traditional Chinese `zh-HK`)
-
----
-
-## 1. Core Sequencing Constraint (No Premature Clinical Build)
-
-**Zero underlying clinical platform, EHR, laboratory-integration, LIS/HL7, or patient-portal code is built until distribution channels and HK demand signals (H1–H4 + >= 1 live paying HK$500 reservation) are empirically validated.**
-
-All assets in this repository exist strictly to:
-1. Probe Hong Kong willingness-to-pay (`HK$2,880` / `HK$7,800` / `HK$16,800` per year + refundable `HK$500` Founding Cohort reservation).
-2. Measure channel-level funnel efficiency across English and `zh-HK` traffic (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`).
-3. Maintain strict Hong Kong statutory compliance across every public hook, ad variant, and form.
+**Principle:** **Zero Paid Ads in Hong Kong · Physical Artifact & Studio Partner Distribution**  
+**Target Market:** Hong Kong SAR (Bilingual English & Traditional Chinese `zh-HK`)
 
 ---
 
-## 2. Four HK Distribution-Probing Levers
+## 1. Why Zero Meta or Google Paid Advertising in Hong Kong
 
-### Lever 1: High-Intent Paid Search (`campaigns/google/`)
-- **Geo & Languages**: Hong Kong (`2344`) across EN (`search_campaigns.en.json`) and Cantonese-idiomatic Traditional Chinese (`search_campaigns.zh-HK.json`).
-- **Keyword Themes**: Longevity membership, comprehensive biomarker panels (70–120+), DEXA body composition & bone density, VO₂ max fitness benchmarking, biological age tracking.
-- **Compliance Safeguard**: Campaign-level `negative_keywords.json` blocks disease-screening and medical-treatment search queries; Responsive Search Ads strictly pass weighted character limits (`<= 30` headlines, `<= 90` descriptions) and zero-exemption UMAO/MCHK checks.
-- **Ready-to-Import Artifacts**: UTF-8 BOM Google Ads Editor CSVs (`google_ads_editor_en.csv`, `google_ads_editor_zh_hk.csv`) and `scripts/publish_google_ads.mjs`.
+Under Hong Kong statutory healthcare communication rules (UMAO Cap. 231, MCHK ethical rules) and platform healthcare ad policies—combined with `Baseline`'s high-craft Bang & Olufsen / Teenage Engineering positioning—**`Baseline` (`基準`) runs zero Meta/Instagram or Google paid advertising in Hong Kong.**
 
-### Lever 2: Paid Social (`campaigns/meta/`)
-- **Audience & Placements**: Hong Kong adults aged 28–60 across Facebook Feed and Instagram Feed/Reels/Stories (`en` and `zh-HK`).
-- **Visual & Aesthetic Direction**: Silver-slate (`#F3F5F8` / `#0E1117`) paired with twilight indigo-plum (`#5A589C` / `#6E63B5`) and subtle rose-slate (`#C26D82`) — calm, editorial, and tech-native (avoiding Meta royal blue and sterile hospital clichés).
-- **Three Non-Diagnostic A/B/C Angles + Subtle `2027 Baseline` Thread**:
-  1. *Executive Longevity Optimization* (Founding Cohort · 2027 Baseline framing — lock in founding annual pricing without loud discount banners or countdowns).
-  2. *Quantitative Biomarker & Biological Age Intelligence* (70–120+ longitudinal biomarkers + AI-assisted synthesis reviewed by our clinical wellness team).
-  3. *Functional DEXA + VO₂ Max Benchmarking* (visceral adipose, bone density, and cardiorespiratory capacity tracked via HK partner centres).
-
-### Lever 3: HK Organic, Community & B2B Distribution Probes (Zero-CAC)
-- **Finance & Tech Clusters**: Central, Admiralty, and Quarry Bay executive & founder wellness circles testing bilingual landing links tagged with `utm_source=community&utm_medium=organic`.
-- **Boutique Gyms & Longevity Studios**: Co-marketing probes with strength, Pilates, and endurance clubs around DEXA + VO₂ max baseline benchmarking.
-- **Corporate Wellness Benefit Pilots**: HR/founder outreach offering Founding Cohort early-access allocations for senior teams.
-- **Bilingual Conversational Hooks**: Threads, IG Reels, and HK forum-native posts comparing standard annual checkups against longitudinal 100+ biomarker + DEXA/VO₂ max tracking—every hook screened through the compliance gate before publishing.
-
-### Lever 4: Compliant "Prompt-Hacking" Iteration Workflow
-Rapidly iterate HK English & Cantonese-idiomatic Traditional Chinese marketing hooks while automating regulatory enforcement on every edit:
-1. Draft new bilingual copy or campaign variants in `src/lib/i18n/*` or `campaigns/*`.
-2. Run `npm run test:compliance` (`src/lib/compliance.ts` + `tests/compliance.test.ts`) to verify zero UMAO disease/action claims, zero individual HK doctor endorsements (MCHK), zero Simplified-only characters in `zh-HK`, and zero TDO countdown/scarcity violations.
-3. Run `npm run campaigns:dry-run` (`scripts/validate_campaigns.mjs`, `publish_meta_ads.mjs --dry-run`, `publish_google_ads.mjs --dry-run`) to validate RSA weighted bounds, negative keyword coverage, UTM templates, and Graph/Google Ads payloads before live spend.
+Avoiding paid social/search health funnels is a deliberate brand and economic advantage:
+1. **Zero D2C Snake-Oil Signal:** High-agency Central / Quarry Bay athletes and founders actively distrust sponsored Instagram clinic/supplement ads.
+2. **Zero Paid-CAC Tax:** Keeps unit economics focused on accredited Hong Kong laboratory assays, axial DEXA, and breath-by-breath `VO₂ max` fulfillment rather than ad auctions.
 
 ---
 
-## 3. Execution & Credential Activation Boundary
+## 2. Three Non-Paid Hong Kong Distribution Channels
 
-- **Autonomous Ready**: Landing page, bilingual EN/`zh-HK` routing, PDPO PICS forms, `/privacy`, `/compliance`, `/telemetry`, sandbox checkout verification, Google Ads Editor CSVs, and `--dry-run` API payloads.
-- **Live Activation Credentials**: Live Stripe charges require `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, and `STRIPE_WEBHOOK_SECRET` (+ Upstash/Vercel KV `KV_REST_API_URL` / `KV_REST_API_TOKEN` for durable production persistence); live ad publishing requires `META_*` and `GOOGLE_ADS_*` tokens (or interactive campaign execution via local `Muse.app` / Chrome using our exported `campaigns/` assets and live URL).
+### Channel 01: The One-Page Coach Plan as Studio Artifact (`utm_source=coach_plan&utm_medium=referral`)
+- Every `Assay 02` (`180-day cadence`) and `Assay 04` (`90-day cadence`) member receives a clean, Swiss-typeset **One-Page Coach Plan** (`A4` & mobile share sheet) setting exact Zone 2 wattage, unilateral lean-mass targets, daily protein targets, and sauna protocols.
+- Members hand this sheet directly to their independent Hong Kong personal trainers, running coaches, physiotherapists, and dietitians—turning unconflicted coaches into our highest-trust inbound referral engine.
+
+### Channel 02: Strength, Endurance & Thermal Studio Partnerships (`utm_source=partner_studio&utm_medium=event`)
+- Co-hosted **180-Day Baseline Calibration Mornings** and locker-room specification cards across 73 mapped Hong Kong strength gyms, HYROX / Bowen Road running clubs, and contrast-sauna recovery studios (`docs/PARTNER_NETWORK_HK_SZ.md`).
+- Because `Baseline` owns zero gyms, zero IV chairs, and zero supplement brands, partner studios view `Baseline` as pure performance infrastructure that validates and programs their coaching.
+
+### Channel 03: Batch 01 Private Member & Executive Allocations (`utm_source=batch01_invite&utm_medium=direct`)
+- Numbered **Batch 01 Anodized Aluminum Passes** and private invitation links shared peer-to-peer across Hong Kong finance, legal, tech, and endurance circles, plus small-team founder/executive desk allocations.
+
+---
+
+## 3. Compliance & Funnel Verification
+
+Every public web page, partner invitation card, and member share sheet still passes automated statutory enforcement:
+- Run `npm test` (`src/lib/compliance.ts` + `tests/compliance.test.ts`) on every copy change to guarantee zero UMAO disease/treatment claims, zero named individual HK physicians (MCHK), unchecked-by-default PDPO Cap. 486 consent, transparent TDO Cap. 362 `HK$500` 7-business-day refund disclosures, and 100% pure Hong Kong Traditional Chinese (`zh-HK`).

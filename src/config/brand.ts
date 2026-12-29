@@ -17,11 +17,11 @@ export interface BrandConfig {
 
 export function getBrandConfig(): BrandConfig {
   return {
-    nameEn: process.env.NEXT_PUBLIC_BRAND_NAME_EN?.trim() || 'VelaHealth HK',
-    nameZh: process.env.NEXT_PUBLIC_BRAND_NAME_ZH?.trim() || '維康長壽',
+    nameEn: process.env.NEXT_PUBLIC_BRAND_NAME_EN?.trim() || 'Baseline',
+    nameZh: process.env.NEXT_PUBLIC_BRAND_NAME_ZH?.trim() || '基準',
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'http://localhost:3000',
-    privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || 'privacy@velahealth.hk',
-    supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || 'support@velahealth.hk',
+    privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() || 'privacy@baseline.hk',
+    supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || 'support@baseline.hk',
     depositAmountHkd: DEPOSIT_AMOUNT_HKD,
     depositAmountCents: DEPOSIT_AMOUNT_CENTS,
     pdpoPolicyVersion: PDPO_POLICY_VERSION,

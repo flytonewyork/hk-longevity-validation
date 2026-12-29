@@ -36,12 +36,12 @@ function CheckoutCancelContent() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="border-b border-[#7E8CA5]/20 bg-white/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+    <div className="min-h-screen flex flex-col bg-[#F2F3F1] text-[#111213]">
+      <header className="border-b border-[#D0D4CE] bg-[#EAECE8]">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
           <Link
             href={backHref}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#5A589C] hover:text-[#141923]"
+            className="inline-flex items-center gap-2 font-mono-tabular text-xs font-semibold text-[#111213] hover:text-[#E04F26]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{dict.checkoutCancel.backHomeCta}</span>
@@ -60,26 +60,26 @@ function CheckoutCancelContent() {
 
       <main className="flex-1 py-16 sm:py-24">
         <div className="mx-auto max-w-xl px-4 sm:px-6">
-          <div className="rounded-[2rem] border border-[#7E8CA5]/25 bg-white/95 p-7 shadow-[0_24px_60px_-28px_rgba(20,25,35,0.22)] sm:p-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#7E8CA5]/30 bg-[#E7EBF2] px-3.5 py-1.5 text-xs font-semibold text-[#3E4756]">
+          <div className="rounded-md border border-[#D0D4CE] bg-white p-7 sm:p-10">
+            <span className="inline-flex items-center gap-2 rounded-xs border border-[#B4B9B2] bg-[#EAECE8] px-3 py-1.5 font-mono-tabular text-xs font-semibold text-[#111213]">
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{dict.checkoutCancel.badge}</span>
             </span>
 
-            <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#141923] sm:text-3xl">
+            <h1 className="mt-5 text-2xl font-semibold tracking-tight text-[#111213] sm:text-3xl">
               {dict.checkoutCancel.title}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A5568] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[#4A4F55] sm:text-base">
               {dict.checkoutCancel.body}
             </p>
-            <p className="mt-4 rounded-xl border border-[#5A589C]/20 bg-[#F7F9FC] p-4 text-xs leading-relaxed text-[#3E4756]">
+            <p className="mt-4 rounded-sm border border-[#D0D4CE] bg-[#F8F9F7] p-4 font-mono-tabular text-xs leading-relaxed text-[#4A4F55]">
               {dict.checkoutCancel.refundReminder}
             </p>
 
             <div className="mt-8">
               <Link
                 href={backHref}
-                className="inline-flex items-center gap-2 rounded-full bg-[#141923] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#5A589C]"
+                className="rams-ease inline-flex items-center gap-2 rounded-sm bg-[#111213] px-6 py-3 font-mono-tabular text-xs font-semibold uppercase tracking-wider text-white hover:bg-[#25282C]"
               >
                 <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 <span>{dict.checkoutCancel.backHomeCta}</span>
@@ -98,8 +98,8 @@ export default function CheckoutCancelPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen items-center justify-center bg-[#F3F5F8] text-sm text-[#4A5568]">
-          Loading…
+        <div className="flex min-h-screen items-center justify-center bg-[#F2F3F1] font-mono-tabular text-xs text-[#4A4F55]">
+          LOADING…
         </div>
       }
     >

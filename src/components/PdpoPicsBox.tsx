@@ -45,16 +45,16 @@ export function PdpoPicsBox({
 
   return (
     <div
-      className={`space-y-2.5 rounded-2xl border p-3.5 text-xs ${
+      className={`space-y-2.5 rounded-sm border p-3.5 text-xs ${
         isDark
-          ? 'border-white/10 bg-white/[0.03] text-[#C8D1E2]'
-          : 'border-[#E2E6EE] bg-[#F7F8FA] text-[#525B6D]'
+          ? 'border-[#2B313B] bg-[#161A20] text-[#B8C1CE]'
+          : 'border-[#D0D4CE] bg-[#F6F7F5] text-[#4A4F55]'
       }`}
     >
       <label
         htmlFor={consentId}
         className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
-          isDark ? 'text-[#E3E8F2]' : 'text-[#161922]'
+          isDark ? 'text-[#E6ECF5]' : 'text-[#111213]'
         }`}
       >
         <input
@@ -64,17 +64,17 @@ export function PdpoPicsBox({
           checked={pdpoConsent}
           onChange={(e) => onPdpoConsentChange(e.target.checked)}
           aria-required="true"
-          className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#5A589C]"
+          className="mt-0.5 h-4 w-4 shrink-0 rounded-xs border-[#8E97A4] accent-[#E04F26]"
         />
         <span>
-          <span className="mr-1 font-semibold text-[#BD6A7D]">*</span>
+          <span className="mr-1 font-mono-tabular font-bold text-[#E04F26]">*</span>
           {activeLocale === 'zh-HK'
             ? '本人同意頁尾之《收集個人資料聲明》（香港法例第 486 章）。'
             : 'I agree to the PDPO (Cap. 486) Privacy & Collection Notice below.'}{' '}
           <a
             href="#pdpo-disclaimer"
             className={`underline underline-offset-2 ${
-              isDark ? 'text-[#C6C1F2] hover:text-white' : 'text-[#5A589C] hover:text-[#161922]'
+              isDark ? 'text-[#36D399] hover:text-white' : 'text-[#12805C] hover:text-[#111213]'
             }`}
           >
             {activeLocale === 'zh-HK' ? '查看聲明' : 'Read notice'}
@@ -83,7 +83,7 @@ export function PdpoPicsBox({
           <Link
             href={privacyHref}
             className={`underline underline-offset-2 ${
-              isDark ? 'text-[#9CA8BF] hover:text-white' : 'text-[#525B6D] hover:text-[#161922]'
+              isDark ? 'text-[#9BA5B4] hover:text-white' : 'text-[#4A4F55] hover:text-[#111213]'
             }`}
           >
             {activeLocale === 'zh-HK' ? '完整私隱政策' : 'Full PICS'}
@@ -95,7 +95,7 @@ export function PdpoPicsBox({
         <label
           htmlFor={marketingId}
           className={`flex cursor-pointer items-start gap-2.5 leading-snug ${
-            isDark ? 'text-[#9FAAC0]' : 'text-[#525B6D]'
+            isDark ? 'text-[#9BA5B4]' : 'text-[#4A4F55]'
           }`}
         >
           <input
@@ -104,12 +104,12 @@ export function PdpoPicsBox({
             type="checkbox"
             checked={marketingOptIn}
             onChange={(e) => onMarketingOptInChange(e.target.checked)}
-            className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#7E8CA5]/50 accent-[#BD6A7D]"
+            className="mt-0.5 h-4 w-4 shrink-0 rounded-xs border-[#8E97A4] accent-[#12805C]"
           />
           <span>
             {activeLocale === 'zh-HK'
-              ? '（選填）同意接收創始會籍及先導更新電郵（PDPO 第 VIA 部）。'
-              : '(Optional) Send me HK founding-cohort updates & offers (PDPO Part VIA).'}
+              ? '（選填）同意接收 Batch 01 配額及生理遙測更新電郵（PDPO 第 VIA 部）。'
+              : '(Optional) Send me HK Batch 01 allocation & telemetry updates (PDPO Part VIA).'}
           </span>
         </label>
       ) : null}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BRAND_CONFIG } from '@/config/brand';
 import { formatHkd, getPlanById } from '@/config/plans';
 import { trackPageView, trackTierSelected } from '@/lib/analytics';
@@ -21,129 +21,133 @@ export interface LandingPageClientProps {
   stripeConfigured: boolean;
 }
 
-type MarketingAngleId = 'v1_biomarkers' | 'v2_bioage' | 'v3_2027';
-
-interface MarketingAngle {
-  id: MarketingAngleId;
-  tabLabel: Record<Locale, string>;
-  eyebrow: Record<Locale, string>;
-  headline: Record<Locale, string>;
-  subheadline: Record<Locale, string>;
+interface SampleBiomarker {
+  index: string;
+  name: { en: string; 'zh-HK': string };
+  source: { en: string; 'zh-HK': string };
+  value: string;
+  priorValue: string;
+  deltaLabel: { en: string; 'zh-HK': string };
+  unit: string;
+  note: { en: string; 'zh-HK': string };
+  priorPct: number;
+  positionPct: number;
+  targetRange: [number, number];
+  peakPct: number;
+  isThresholdCursor: boolean;
 }
 
-// Directly aligned with campaigns/meta/campaigns.{en,zh-HK}.json & campaigns/google/search_campaigns.*.json
-const MARKETING_ANGLES: MarketingAngle[] = [
+const SAMPLE_BIOMARKERS: SampleBiomarker[] = [
   {
-    id: 'v1_biomarkers',
-    tabLabel: { en: '100+ Biomarkers & DEXA', 'zh-HK': '100+ 生物標記與 DEXA' },
-    eyebrow: { en: 'Founding Cohort · Hong Kong', 'zh-HK': '香港創始會員先導計劃' },
-    headline: {
-      en: 'Go beyond basic annual checkups in Hong Kong.',
-      'zh-HK': '超越香港一般年度基本檢查。',
-    },
-    subheadline: {
-      en: '70 to 120+ blood biomarkers, DEXA body composition & bone density, VO₂ max fitness benchmarks, and a clinician-reviewed wellness plan—in one clear longitudinal view.',
-      'zh-HK': '為香港成年人整合 70 至 120+ 項生物標記分析、DEXA 體脂及骨質密度評估、VO₂ max 心肺適能測試，以及由專業臨床健康團隊審閱的個人健康優化方案。',
-    },
+    index: '01',
+    name: { en: 'Apolipoprotein B', 'zh-HK': 'ApoB 載脂蛋白' },
+    source: { en: 'Venous assay', 'zh-HK': '靜脈血液檢定' },
+    value: '68',
+    priorValue: '84',
+    deltaLabel: { en: '−16 mg/dL over 180d', 'zh-HK': '180 天 −16 mg/dL' },
+    unit: 'mg/dL',
+    note: { en: 'P88 HK · Optimal band', 'zh-HK': 'P88 香港 · 理想區間' },
+    priorPct: 58,
+    positionPct: 86,
+    targetRange: [60, 95],
+    peakPct: 52,
+    isThresholdCursor: false,
   },
   {
-    id: 'v2_bioage',
-    tabLabel: { en: 'Biological Age Trajectory', 'zh-HK': '生物年齡趨勢' },
-    eyebrow: { en: 'Longitudinal Tracking · Hong Kong', 'zh-HK': '長期縱向追蹤 · 香港' },
-    headline: {
-      en: 'Track your biological age over time, not single-day snapshots.',
-      'zh-HK': '追蹤生物年齡與代謝趨勢，告別單次報告限制。',
-    },
-    subheadline: {
-      en: 'Measure 100+ blood and metabolic markers twice a year alongside DEXA and VO₂ max through Hong Kong partner centres, guided by our clinical wellness team.',
-      'zh-HK': '每年兩次追蹤 100+ 項血液與代謝標記，配合香港合作中心 DEXA 及 VO₂ max 評估，由專業臨床健康團隊持續調整個人化優化方案。',
-    },
+    index: '02',
+    name: { en: 'Fasting insulin', 'zh-HK': '空腹胰島素' },
+    source: { en: 'Metabolic sensitivity', 'zh-HK': '代謝敏感度實測' },
+    value: '3.9',
+    priorValue: '5.4',
+    deltaLabel: { en: '−1.5 µIU/mL over 180d', 'zh-HK': '180 天 −1.5 µIU/mL' },
+    unit: 'µIU/mL',
+    note: { en: 'P85 HK · Optimal band', 'zh-HK': 'P85 香港 · 理想區間' },
+    priorPct: 61,
+    positionPct: 84,
+    targetRange: [58, 95],
+    peakPct: 48,
+    isThresholdCursor: false,
   },
   {
-    id: 'v3_2027',
-    tabLabel: { en: '2027 Baseline', 'zh-HK': '2027 健康基準' },
-    eyebrow: { en: 'Founding Cohort · 2027 Baseline', 'zh-HK': '創始會員 · 2027 健康基準' },
-    headline: {
-      en: 'Begin 2027 with a clearer baseline.',
-      'zh-HK': '為 2027 年建立更清晰的健康基準。',
-    },
-    subheadline: {
-      en: 'Founding Cohort priority onboarding is now open in Hong Kong. Reserve your place with a HK$500 deposit—100% refundable within 7 business days before activation.',
-      'zh-HK': '維康長壽 2027 創始會員優先登記現正開放。以 HK$500 預留名額，啟動前 7 個工作天內可隨時全額退還，絕不自動扣除餘額。',
-    },
-  },
-];
-
-function resolveInitialAngle(utm: UtmParams): MarketingAngleId {
-  const content = `${utm.utm_content ?? ''} ${utm.utm_campaign ?? ''}`.toLowerCase();
-  if (content.includes('biological_age') || content.includes('v2')) return 'v2_bioage';
-  if (content.includes('2027') || content.includes('nye') || content.includes('v3')) {
-    return 'v3_2027';
-  }
-  return 'v1_biomarkers';
-}
-
-const SAMPLE_BIOMARKERS = [
-  {
-    name: { en: 'ApoB', 'zh-HK': 'ApoB 載脂蛋白' },
-    category: { en: 'Lipid', 'zh-HK': '血脂' },
-    value: '72 mg/dL',
-    status: { en: 'Optimal', 'zh-HK': '理想區間' },
-    positionPct: 78,
-  },
-  {
-    name: { en: 'Fasting Insulin', 'zh-HK': '空腹胰島素' },
-    category: { en: 'Metabolic', 'zh-HK': '代謝' },
-    value: '4.1 µIU/mL',
-    status: { en: 'Optimal', 'zh-HK': '理想區間' },
-    positionPct: 82,
-  },
-  {
-    name: { en: 'Vitamin D (25-OH)', 'zh-HK': '維他命 D' },
-    category: { en: 'Micronutrient', 'zh-HK': '微量營養' },
-    value: '46 ng/mL',
-    status: { en: 'Target Met', 'zh-HK': '達標水平' },
-    positionPct: 74,
-  },
-  {
-    name: { en: 'hs-CRP', 'zh-HK': '超敏 C 反應蛋白' },
-    category: { en: 'Recovery', 'zh-HK': '恢復指標' },
-    value: '0.4 mg/L',
-    status: { en: 'Calm', 'zh-HK': '平穩基準' },
+    index: '03',
+    name: { en: 'Visceral adipose mass', 'zh-HK': 'DEXA 內臟脂肪質量' },
+    source: { en: 'Axial DEXA', 'zh-HK': '雙能中軸 DEXA' },
+    value: '340',
+    priorValue: '480',
+    deltaLabel: { en: '−140 g over 180d', 'zh-HK': '180 天 −140 g' },
+    unit: 'g',
+    note: { en: 'P89 HK · Optimal band', 'zh-HK': 'P89 香港 · 理想區間' },
+    priorPct: 64,
     positionPct: 88,
+    targetRange: [60, 96],
+    peakPct: 50,
+    isThresholdCursor: false,
+  },
+  {
+    index: '04',
+    name: { en: 'VO₂ max & Zone 2', 'zh-HK': 'VO₂ max 與 Zone 2 上限' },
+    source: { en: 'Breath-by-breath turbine', 'zh-HK': '呼吸代謝渦輪實測' },
+    value: '51.4',
+    priorValue: '46.8',
+    deltaLabel: { en: '+4.6 mL/kg/min · 215 W', 'zh-HK': '+4.6 mL/kg/min · 215 W' },
+    unit: 'mL/kg/min',
+    note: { en: 'P82 HK · 215 W ceiling', 'zh-HK': 'P82 香港 · 215 W 功率上限' },
+    priorPct: 62,
+    positionPct: 82,
+    targetRange: [65, 96],
+    peakPct: 46,
+    isThresholdCursor: true,
   },
 ];
 
-const PROPOSAL_CARDS = [
+const SPECTRUM_BINS = Array.from({ length: 40 }, (_, idx) => idx * 2.5 + 1.25);
+const MINI_SEGMENTS = Array.from({ length: 24 }, (_, idx) => Math.round(((idx + 0.5) / 24) * 100));
+
+const THREE_WORDS = [
   {
-    id: 'compare',
-    tag: { en: 'Beyond Standard Checkups', 'zh-HK': '超越傳統體檢' },
-    title: { en: '100+ markers instead of 14', 'zh-HK': '100+ 項標記，而非僅 14 項' },
-    body: {
-      en: 'Standard annual checkups hand you a one-off PDF. We track ApoB, fasting insulin, hormones, minerals, and biological age across the year.',
-      'zh-HK': '一般年度體檢只有一次靜態報告。我們全年持續追蹤 ApoB、空腹胰島素、荷爾蒙、微量營養及生物年齡趨勢。',
+    num: '01',
+    accent: 'text-[#E04F26]',
+    image: '/brand/acrylic-borosilicate-carrier.jpg',
+    imageAlt: {
+      en: 'Six optical borosilicate glass venous vials with knurled aluminum caps enclosed under a beveled crystal-clear optical acrylic hood on a 6061-T6 aluminum block',
+      'zh-HK': '厚層斜角光學壓克力保護罩下的六支硼矽玻璃靜脈採樣瓶與 6061-T6 陽極氧化鋁基座',
     },
-    metric: { en: '70–120+ Blood Markers', 'zh-HK': '70–120+ 項血液標記' },
+    title: { en: 'Baseline', 'zh-HK': 'Baseline · 基準' },
+    subtitle: { en: '70–120+ venous markers', 'zh-HK': '70–120+ 項靜脈指標' },
+    body: {
+      en: 'Know where you actually stand beneath the skin—ApoB, Lp(a), fasting insulin, ferritin, and hormone balance measured at accredited Hong Kong laboratories rather than inferred from wrist pulse.',
+      'zh-HK': '在香港認可化驗所精準實測 ApoB、Lp(a)、空腹胰島素、鐵蛋白與荷爾蒙平衡，掌握表皮以下真實生理起點，而非單憑手腕脈搏推算。',
+    },
   },
   {
-    id: 'dexa_vo2',
-    tag: { en: 'DEXA + VO₂ Max', 'zh-HK': '身體組成與心肺' },
-    title: { en: 'Measure muscle, bone & aerobic ceiling', 'zh-HK': '量化肌肉、骨質與心肺上限' },
-    body: {
-      en: 'Go past BMI with DEXA visceral fat and bone density scans paired with VO₂ max fitness benchmarking at Hong Kong partner centres.',
-      'zh-HK': '超越單純體重數字，於香港合作中心進行 DEXA 內臟脂肪、骨質密度及 VO₂ max 最大攝氧量評估。',
+    num: '02',
+    accent: 'text-[#12805C]',
+    image: '/brand/body-comp-vernier.jpg',
+    imageAlt: {
+      en: 'Anodized 6061-T6 aluminum densitometric readout console with flush optical-acrylic vernier slider and pitch-black OLED bars showing LEAN 64.2 kg, VAT 340 g, and BMD +0.9',
+      'zh-HK': '配備嵌入式光學壓克力游標尺與高對比 OLED（顯示 LEAN 64.2 kg、VAT 340 g、BMD +0.9）的陽極氧化鋁身體組成讀數儀',
     },
-    metric: { en: 'DEXA · VO₂ Max · Trends', 'zh-HK': 'DEXA · VO₂ Max · 趨勢' },
+    title: { en: 'Assay', 'zh-HK': 'Assay · 檢定' },
+    subtitle: { en: 'Axial DEXA & densitometry', 'zh-HK': '雙能 DEXA 身體組成實測' },
+    body: {
+      en: 'Pair blood chemistry with axial DEXA visceral fat in grams, lean mass, and spine-and-hip bone mineral density—giving your training block objective physical coordinates.',
+      'zh-HK': '結合靜脈血液化學、雙能 DEXA 內臟脂肪克數、淨肌肉量與脊椎髖部骨質密度，為每一個訓練週期建立客觀生理座標。',
+    },
   },
   {
-    id: 'endpoints',
-    tag: { en: 'Real HK Physical Endpoints', 'zh-HK': '香港實體服務網絡' },
-    title: { en: 'Turn data into real-world sessions', 'zh-HK': '從數據直連實體健康據點' },
-    body: {
-      en: 'Clinician-reviewed wellness plans that connect directly to Hong Kong pathology labs, strength & physio, clinical dietetics, and sauna recovery.',
-      'zh-HK': '由專業臨床健康團隊審閱方案，直接銜接香港化驗所、體能訓練、物理護理、營養師及桑拿復原空間。',
+    num: '03',
+    accent: 'text-[#111213]',
+    image: '/brand/vo2-turbine-instrument.jpg',
+    imageAlt: {
+      en: 'CNC 6061-T6 anodized aluminum spirometry flow turbine cylinder beside an OLED stepped spectrum analyzer showing VO2 51.4 and 215 W',
+      'zh-HK': '6061-T6 陽極氧化鋁呼吸代謝渦輪感測器與顯示 VO2 51.4 及 215 W 階梯頻譜的 OLED 分析儀',
     },
-    metric: { en: '113 HK / SZ Partner Sites Mapped', 'zh-HK': '已編目 113 個港深合作據點' },
+    title: { en: 'Cadence', 'zh-HK': 'Cadence · 節奏' },
+    subtitle: { en: 'VO₂ max · Every 180 days', 'zh-HK': 'VO₂ max · 每 180 天校準' },
+    body: {
+      en: 'Calibrate breath-by-breath VO₂ max and Zone 2 wattage twice a year, distilled into one clear page for you and your coach across 73 Hong Kong and 40 Greater Bay partner spaces.',
+      'zh-HK': '每 180 天重新校準呼吸代謝 VO₂ max 與 Zone 2 功率上限，濃縮成一頁清晰方案，串聯香港 73 個及西九 14 分鐘灣區 40 個合作空間。',
+    },
   },
 ];
 
@@ -155,15 +159,11 @@ export function LandingPageClient({
 }: LandingPageClientProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [selectedTier, setSelectedTier] = useState<TierId>(initialTier);
-  const [activeAngleId, setActiveAngleId] = useState<MarketingAngleId>(() =>
-    resolveInitialAngle(initialUtm)
-  );
+  const [activeMarkerIdx, setActiveMarkerIdx] = useState<number>(0);
 
   const dict = getDictionary(locale);
-  const brandName = locale === 'zh-HK' ? BRAND_CONFIG.nameZh : BRAND_CONFIG.nameEn;
-  const activeAngle =
-    MARKETING_ANGLES.find((a) => a.id === activeAngleId) ?? MARKETING_ANGLES[0];
   const activePlan = getPlanById(selectedTier);
+  const featuredMarker = SAMPLE_BIOMARKERS[activeMarkerIdx] ?? SAMPLE_BIOMARKERS[0];
 
   useEffect(() => {
     document.documentElement.lang = locale === 'zh-HK' ? 'zh-HK' : 'en';
@@ -191,37 +191,41 @@ export function LandingPageClient({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-[#161922]">
-      {/* Calm Editorial Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#DDE2EA] bg-[#F5F6F8]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+    <div className="min-h-screen flex flex-col bg-[#F2F3F1] text-[#111213]">
+      {/* Quiet Architectural Header — Generous Air, Sentence Case, Hairline Seam */}
+      <header className="sticky top-0 z-40 border-b border-[#DCDFD9] bg-[#F2F3F1]/92 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5 sm:px-10">
           <Link
             href={locale === 'zh-HK' ? '/?lang=zh-HK' : '/'}
-            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#161922]"
+            className="flex items-center gap-3 text-[#111213]"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
-            <span>{brandName}</span>
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E04F26]" aria-hidden="true" />
+            <span className="text-lg font-medium tracking-[-0.035em] sm:text-xl">
+              {BRAND_CONFIG.nameEn}
+            </span>
+            {locale === 'zh-HK' ? (
+              <span className="border-l border-[#CFD3CD] pl-3 text-xs font-normal tracking-[0.08em] text-[#52565B]">
+                {BRAND_CONFIG.nameZh}
+              </span>
+            ) : null}
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-[#525B6D] md:flex"
+            className="hidden items-center gap-9 text-sm font-normal text-[#52565B] md:flex"
           >
-            <a href="#overview" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '計劃內容' : 'What You Get'}
+            <a href="#overview" className="rams-ease hover:text-[#111213]">
+              {dict.nav.pillarsLink}
             </a>
-            <a href="#pricing" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '年度收費' : 'Plans'}
+            <a href="#pricing" className="rams-ease hover:text-[#111213]">
+              {dict.nav.pricingLink}
             </a>
-            <a href="#reserve" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '預留名額' : 'Reserve'}
+            <a href="#reserve" className="rams-ease hover:text-[#111213]">
+              Batch 01
             </a>
-            <Link href="/telemetry" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '驗證數據' : 'Telemetry'}
-            </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <LanguageSwitcher
               locale={locale}
               pathname="/"
@@ -234,253 +238,530 @@ export function LandingPageClient({
             />
             <a
               href="#reserve"
-              className="hidden rounded-full bg-[#161922] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C] sm:inline-flex"
+              className="rams-ease hidden items-center gap-2 bg-[#111213] px-4 py-2 text-xs font-medium text-[#F2F3F1] hover:bg-[#26292E] sm:inline-flex"
             >
-              {locale === 'zh-HK' ? '預留 HK$500' : 'Reserve HK$500'}
+              <span>{locale === 'zh-HK' ? '預留 Batch 01' : 'Reserve Batch 01'}</span>
             </a>
           </div>
         </div>
       </header>
 
       <main className="flex-1">
-        {/* HERO: Editorial Copy from Marketing A/B Proposals + Literal Biomarker & Longevity Cards */}
-        <section className="relative overflow-hidden border-b border-[#DDE2EA] bg-gradient-to-b from-[#F5F6F8] via-[#F1F3F7] to-[#EAEFF5] pb-16 pt-12 sm:pb-24 sm:pt-16">
-          {/* Subtle silver-indigo / rose-slate ambient wash */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-70"
-            style={{
-              background:
-                'radial-gradient(50% 55% at 78% 22%, rgba(90, 88, 156, 0.10) 0%, transparent 72%), radial-gradient(45% 45% at 15% 85%, rgba(189, 106, 125, 0.08) 0%, transparent 70%)',
-            }}
-          />
+        {/* HERO: Expansive Daylight Negative Space + Sculptural Assay Block Photograph */}
+        <section className="border-b border-[#DCDFD9] bg-[#F2F3F1] pb-24 pt-16 sm:pb-36 sm:pt-28">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <div className="max-w-3xl">
+              <p className="font-mono-tabular text-sm text-[#6B7075]">
+                {dict.hero.badge}
+              </p>
 
-          <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-            {/* Subtle A/B Marketing Angle Switcher (synced to utm_content) */}
-            <div className="mb-8 flex flex-wrap items-center gap-2">
-              {MARKETING_ANGLES.map((angle) => {
-                const isActive = angle.id === activeAngle.id;
-                return (
-                  <button
-                    key={angle.id}
-                    type="button"
-                    onClick={() => setActiveAngleId(angle.id)}
-                    aria-pressed={isActive}
-                    className={`vela-ease cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium ${
-                      isActive
-                        ? 'bg-[#161922] text-white shadow-xs'
-                        : 'border border-[#D5DCE6] bg-white/80 text-[#525B6D] hover:border-[#5A589C]/50 hover:text-[#161922]'
-                    }`}
-                  >
-                    {angle.tabLabel[locale]}
-                  </button>
-                );
-              })}
+              <h1 className="mt-5 text-4xl font-normal leading-[1.05] tracking-[-0.038em] text-[#111213] sm:text-6xl lg:text-[66px]">
+                {dict.hero.headline}
+              </h1>
+
+              <p className="mt-7 max-w-2xl text-lg font-normal leading-relaxed text-[#52565B] sm:text-xl">
+                {dict.hero.subheadline}
+              </p>
+
+              <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
+                <a
+                  href="#reserve"
+                  className="rams-ease inline-flex items-center justify-center gap-3 bg-[#111213] px-7 py-4 text-sm font-medium text-white hover:bg-[#26292E]"
+                >
+                  <span className="h-2 w-2 rounded-full bg-[#E04F26]" aria-hidden="true" />
+                  <span>{dict.hero.primaryCta}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+
+                <a
+                  href="#waitlist"
+                  className="rams-ease inline-flex items-center justify-center border border-[#C4C8C1] bg-white px-7 py-4 text-sm font-normal text-[#111213] hover:border-[#111213]"
+                >
+                  {dict.hero.secondaryCta}
+                </a>
+              </div>
+
+              <p className="mt-6 font-mono-tabular text-xs text-[#7A7F85]">
+                {locale === 'zh-HK'
+                  ? '年度會籍 HK$2,880 起 · HK$500 可退還訂金 · 7 個工作天 100% 原路退款 · 絕無自動扣款'
+                  : 'Annual cadences from HK$2,880 · HK$500 refundable deposit · 7-business-day 100% refund · No automatic balance charge'}
+              </p>
             </div>
 
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              {/* Left: Human Editorial Copy & Clear CTA */}
-              <div className="lg:col-span-6">
-                <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#5A589C]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#BD6A7D]" />
-                  <span>{activeAngle.eyebrow[locale]}</span>
-                </p>
-
-                <h1 className="font-editorial mt-4 text-5xl font-normal leading-[1.06] tracking-[-0.02em] text-[#161922] sm:text-6xl">
-                  {activeAngle.headline[locale]}
-                </h1>
-
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4C5567] sm:text-lg">
-                  {activeAngle.subheadline[locale]}
-                </p>
-
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <a
-                    href="#reserve"
-                    className="vela-ease inline-flex items-center justify-center gap-2 rounded-full bg-[#161922] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_-14px_rgba(22,25,34,0.55)] hover:bg-[#5A589C]"
-                  >
-                    <span>
-                      {locale === 'zh-HK'
-                        ? '預留 2027 創始名額 — HK$500'
-                        : 'Reserve 2027 Founding Spot — HK$500'}
-                    </span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </a>
-
-                  <a
-                    href="#waitlist"
-                    className="vela-ease inline-flex items-center justify-center rounded-full border border-[#CFD6E2] bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#161922] hover:border-[#5A589C] hover:text-[#5A589C]"
-                  >
-                    {locale === 'zh-HK' ? '加入免費候補名單' : 'Join Free Waitlist'}
-                  </a>
-                </div>
-
-                <p className="mt-4 text-xs text-[#646F82]">
+            {/* Gallery Frame: The Anodized Assay Block (Borosilicate Vials in 6061-T6 Aluminum) */}
+            <figure className="mt-16 sm:mt-24">
+              <div className="border border-[#DCDFD9] bg-white p-4 sm:p-10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/brand/anodized-assay-block.jpg"
+                  alt={
+                    locale === 'zh-HK'
+                      ? 'Baseline 6061-T6 陽極氧化鋁採樣基座、硼矽玻璃靜脈採樣瓶與直向全螢幕 OLED 生理指標讀數平板（顯示 ApoB 68、HbA1c 5.1%、VO2 51.4）'
+                      : 'Baseline 6061-T6 anodized aluminum assay block with optical borosilicate glass venous vials and full-screen portrait OLED biomarker slate'
+                  }
+                  className="block h-auto w-full"
+                />
+              </div>
+              <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-4 font-mono-tabular text-xs sm:text-sm text-[#6B7075]">
+                <span>
                   {locale === 'zh-HK'
-                    ? '年費由 HK$2,880 起 · HK$500 可退還訂金（7 個工作天內全額退還，絕不自動扣款）'
-                    : 'Plans from HK$2,880/yr · HK$500 refundable deposit (100% refund within 7 business days, no auto-charge)'}
-                </p>
-              </div>
-
-              {/* Right: Clean, Literal Editorial Biomarker & Longevity Cards (Instantly Understandable!) */}
-              <div className="lg:col-span-6">
-                <div className="space-y-4">
-                  {/* Primary Biomarker Panel Card */}
-                  <div className="rounded-3xl border border-[#DCE2EC] bg-white/95 p-6 shadow-[0_22px_55px_-28px_rgba(22,25,34,0.18)]">
-                    <div className="flex items-center justify-between border-b border-[#EBEEF4] pb-4">
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A589C]">
-                          {locale === 'zh-HK' ? '縱向血液生物標記範例' : 'Longitudinal Biomarker Panel'}
-                        </p>
-                        <h2 className="mt-0.5 text-lg font-semibold text-[#161922]">
-                          {locale === 'zh-HK'
-                            ? '104 項指標 · 2027 個人健康基準'
-                            : '104 Markers · 2027 Personal Baseline'}
-                        </h2>
-                      </div>
-                      <span className="rounded-full bg-[#F1F3F8] px-3 py-1 text-xs font-medium text-[#525B6D]">
-                        {activePlan.name[locale]} · {formatHkd(activePlan.annualPriceHkd)}
-                      </span>
-                    </div>
-
-                    <div className="mt-4 space-y-3.5">
-                      {SAMPLE_BIOMARKERS.map((marker) => (
-                        <div key={marker.name.en} className="space-y-1.5">
-                          <div className="flex items-baseline justify-between text-xs">
-                            <div className="flex items-center gap-2">
-                              <span className="font-semibold text-[#161922]">
-                                {marker.name[locale]}
-                              </span>
-                              <span className="text-[#788296]">{marker.category[locale]}</span>
-                            </div>
-                            <div className="flex items-center gap-2">
-                              <span className="font-semibold text-[#161922]">{marker.value}</span>
-                              <span className="rounded-full bg-[#5A589C]/10 px-2 py-0.5 text-[10px] font-semibold text-[#5A589C]">
-                                {marker.status[locale]}
-                              </span>
-                            </div>
-                          </div>
-                          {/* Clear 3-zone reference range bar */}
-                          <div className="relative h-2 w-full overflow-hidden rounded-full bg-[#ECEFF5]">
-                            <div className="absolute inset-y-0 left-[55%] right-[10%] rounded-full bg-gradient-to-r from-[#5A589C]/25 to-[#BD6A7D]/25" />
-                            <div
-                              className="absolute top-1/2 h-3 w-3 -translate-y-1/2 -translate-x-1/2 rounded-full border-2 border-white bg-[#5A589C] shadow-xs"
-                              style={{ left: `${marker.positionPct}%` }}
-                            />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Two Clean Side-by-Side Metric Cards (Bio Age + DEXA/VO2) */}
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="rounded-3xl border border-[#232836] bg-[#131720] p-5 text-white shadow-[0_20px_48px_-24px_rgba(19,23,32,0.45)]">
-                      <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#A2ADC2]">
-                        {locale === 'zh-HK' ? '生物年齡節奏' : 'Biological Age'}
-                      </p>
-                      <div className="mt-2 flex items-baseline gap-2">
-                        <span className="font-editorial text-4xl text-white">31.6</span>
-                        <span className="text-xs text-[#E4A1B0]">
-                          {locale === 'zh-HK' ? '較實際年齡 −3.4 歲' : '−3.4 yrs vs. 35.0'}
-                        </span>
-                      </div>
-                      <div className="mt-4 flex h-8 items-end gap-1.5" aria-hidden="true">
-                        {[72, 68, 64, 58, 52, 46, 42, 38].map((h, i) => (
-                          <span
-                            key={i}
-                            style={{ height: `${h}%` }}
-                            className={`flex-1 rounded-sm ${
-                              i >= 6 ? 'bg-[#BD6A7D]' : 'bg-[#6E63B5]/65'
-                            }`}
-                          />
-                        ))}
-                      </div>
-                      <p className="mt-2 text-[11px] text-[#98A4BC]">
-                        {locale === 'zh-HK'
-                          ? '每年 2–4 次追蹤變化趨勢'
-                          : 'Tracked longitudinally across 2–4 draws/yr'}
-                      </p>
-                    </div>
-
-                    <div className="rounded-3xl border border-[#DCE2EC] bg-white/95 p-5 shadow-[0_18px_40px_-24px_rgba(22,25,34,0.14)]">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#5A589C]">
-                        {locale === 'zh-HK' ? 'DEXA 與 VO₂ Max 評估' : 'DEXA & VO₂ Max'}
-                      </p>
-                      <div className="mt-3 space-y-2.5 text-xs">
-                        <div className="flex items-center justify-between border-b border-[#EFF2F7] pb-2">
-                          <span className="text-[#525B6D]">VO₂ Max</span>
-                          <span className="font-semibold text-[#161922]">
-                            49.5 <span className="font-normal text-[#5A589C]">(Top 12%)</span>
-                          </span>
-                        </div>
-                        <div className="flex items-center justify-between border-b border-[#EFF2F7] pb-2">
-                          <span className="text-[#525B6D]">
-                            {locale === 'zh-HK' ? '內臟脂肪' : 'Visceral Fat'}
-                          </span>
-                          <span className="font-semibold text-[#161922]">410 g</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <span className="text-[#525B6D]">
-                            {locale === 'zh-HK' ? '骨質密度 T 值' : 'Bone Density'}
-                          </span>
-                          <span className="font-semibold text-[#161922]">+0.8 SD</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+                    ? '6061-T6 陽極氧化鋁採樣基座 · 硼矽玻璃靜脈採樣瓶 · 直向全螢幕 OLED 指標讀數終端'
+                    : '6061-T6 anodized aluminum assay block · Borosilicate venous vessels · Portrait OLED biomarker terminal'}
+                </span>
+                <span>
+                  {activePlan.name[locale]} · {formatHkd(activePlan.annualPriceHkd)} {dict.pricing.perYear}
+                </span>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
-        {/* SECTION 2: The 3 Marketing Proposal Cards (Clear, Scannable, Zero Clutter) */}
-        <section id="overview" aria-labelledby="overview-heading" className="py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        {/* SECTION 2: Baseline / Assay / Cadence — 3-Instrument Hardware Suite + High-Contrast OLED Spectrum Console */}
+        <section id="overview" aria-labelledby="overview-heading" className="py-24 sm:py-36">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#5A589C]">
-                {locale === 'zh-HK' ? '為什麼選擇維康長壽' : 'How It Works in Hong Kong'}
+              <p className="font-mono-tabular text-sm text-[#6B7075]">
+                {dict.pillars.eyebrow}
               </p>
               <h2
                 id="overview-heading"
-                className="font-editorial mt-2 text-4xl font-normal tracking-[-0.02em] text-[#161922] sm:text-5xl"
+                className="mt-4 text-3xl font-normal leading-[1.1] tracking-[-0.032em] text-[#111213] sm:text-5xl"
               >
-                {locale === 'zh-HK'
-                  ? '看得懂的深度數據，配對真實的香港健康據點。'
-                  : 'Deep biomarker clarity, connected to real Hong Kong wellness spaces.'}
+                {dict.pillars.title}
               </h2>
+              <p className="mt-5 text-base leading-relaxed text-[#52565B] sm:text-lg">
+                {dict.pillars.subtitle}
+              </p>
             </div>
 
-            <div className="mt-10 grid gap-5 md:grid-cols-3">
-              {PROPOSAL_CARDS.map((card) => (
-                <article
-                  key={card.id}
-                  className="flex flex-col justify-between rounded-3xl border border-[#DDE2EA] bg-white p-6 shadow-[0_12px_34px_-24px_rgba(22,25,34,0.14)] sm:p-7"
-                >
-                  <div>
-                    <span className="inline-block rounded-full bg-[#F2F4F8] px-3 py-1 text-[11px] font-semibold text-[#5A589C]">
-                      {card.tag[locale]}
-                    </span>
-                    <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#161922]">
-                      {card.title[locale]}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#525B6D]">
-                      {card.body[locale]}
-                    </p>
+            {/* 3-Instrument Gallery + Open Swiss Hairline Columns */}
+            <div className="mt-16 grid gap-12 md:grid-cols-3 sm:mt-20">
+              {THREE_WORDS.map((item) => (
+                <article key={item.num} className="space-y-6">
+                  <div className="border border-[#DCDFD9] bg-white p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt[locale]}
+                      className="aspect-[4/3] w-full object-cover block"
+                    />
                   </div>
-
-                  <div className="mt-6 flex items-center gap-2 border-t border-[#EEF1F6] pt-4 text-xs font-semibold text-[#161922]">
-                    <Check className="h-4 w-4 text-[#BD6A7D]" aria-hidden="true" />
-                    <span>{card.metric[locale]}</span>
+                  <div className="border-t border-[#DCDFD9] pt-5">
+                    <div className="flex items-baseline justify-between">
+                      <span className={`font-mono-tabular text-sm font-medium ${item.accent}`}>
+                        {item.num}
+                      </span>
+                      <span className="font-mono-tabular text-xs sm:text-sm text-[#6B7075]">
+                        {item.subtitle[locale]}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-2xl font-normal tracking-[-0.025em] text-[#111213]">
+                      {item.title[locale]}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-[#52565B]">
+                      {item.body[locale]}
+                    </p>
                   </div>
                 </article>
               ))}
             </div>
+
+            {/* High-Contrast Recessed OLED 180-Day Radiation-Spectrum & Vernier Instrument Console */}
+            <div className="mt-20 border border-[#262E3A] bg-[#07090C] p-6 text-[#F4F7FA] shadow-[0_24px_60px_rgba(7,9,12,0.18)] sm:mt-28 sm:p-12">
+              {/* Instrument Chassis Header */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E2631] pb-7">
+                <div>
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full bg-[#36D399] shadow-[0_0_10px_#36D399]"
+                      aria-hidden="true"
+                    />
+                    <p className="font-mono-tabular text-sm text-[#B8C4D0]">
+                      {locale === 'zh-HK'
+                        ? '180 天縱向頻譜游標儀 · 香港同齡百分位分佈參照'
+                        : '180-day longitudinal vernier instrument · Hong Kong age-adjusted spectrum'}
+                    </p>
+                  </div>
+                  <h3 className="mt-2 text-2xl font-normal tracking-[-0.025em] text-white sm:text-3xl">
+                    {BRAND_CONFIG.nameEn}
+                    {locale === 'zh-HK' ? ` · ${BRAND_CONFIG.nameZh}` : ''} — {activePlan.name[locale]}
+                  </h3>
+                </div>
+                <span className="border border-[#36D399]/45 bg-[#12805C]/25 px-3.5 py-1.5 font-mono-tabular text-sm text-[#36D399]">
+                  {locale === 'zh-HK' ? 'T0 → T+180 天實測校準' : 'T0 → T+180d calibrated'}
+                </span>
+              </div>
+
+              {/* Active Channel Radiation-Screen Spectrum & Millimeter Vernier Window */}
+              <div className="mt-8 border border-[#1E2631] bg-[#040608] p-5 sm:p-9">
+                <div className="flex flex-wrap items-end justify-between gap-6">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span className="border border-[#2A3544] bg-[#0F141B] px-2.5 py-0.5 font-mono-tabular text-xs text-[#36D399]">
+                        CH {featuredMarker.index}
+                      </span>
+                      <span className="font-mono-tabular text-sm text-[#A8B4C2]">
+                        {featuredMarker.source[locale]}
+                      </span>
+                    </div>
+                    <p className="text-2xl font-normal tracking-[-0.02em] text-white sm:text-3xl">
+                      {featuredMarker.name[locale]}
+                    </p>
+                    <p className="font-mono-tabular text-sm text-[#9FB0C2]">
+                      {locale === 'zh-HK' ? '前次基準 T0: ' : 'Prior baseline T0: '}
+                      <span className="text-white">
+                        {featuredMarker.priorValue} {featuredMarker.unit}
+                      </span>
+                      {' · '}
+                      <span
+                        className={
+                          featuredMarker.isThresholdCursor ? 'text-[#FF6B42]' : 'text-[#36D399]'
+                        }
+                      >
+                        {featuredMarker.deltaLabel[locale]}
+                      </span>
+                    </p>
+                  </div>
+
+                  <div className="text-left sm:text-right">
+                    <div className="flex items-baseline gap-2 sm:justify-end">
+                      <span className="text-5xl font-normal leading-none tracking-[-0.035em] text-white tabular-nums sm:text-6xl">
+                        {featuredMarker.value}
+                      </span>
+                      <span className="font-mono-tabular text-lg text-[#B8C4D0] sm:text-xl">
+                        {featuredMarker.unit}
+                      </span>
+                    </div>
+                    <p
+                      className={`mt-2 font-mono-tabular text-sm sm:text-base ${
+                        featuredMarker.isThresholdCursor ? 'text-[#FF6B42]' : 'text-[#36D399]'
+                      }`}
+                    >
+                      {featuredMarker.note[locale]}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Quantized 40-Channel Radiation-Screen Stepped Histogram & Vernier Graticule */}
+                <div className="mt-7 w-full overflow-x-auto">
+                  <svg
+                    viewBox="0 0 800 196"
+                    className="h-auto w-full min-w-[540px] select-none"
+                    role="img"
+                    aria-label={`${featuredMarker.name[locale]}: ${featuredMarker.value} ${featuredMarker.unit}`}
+                  >
+                    {/* Backlit Graticule Mesh */}
+                    {[34, 68, 102, 136].map((y) => (
+                      <rect
+                        key={y}
+                        x={24}
+                        y={y}
+                        width={752}
+                        height={1}
+                        fill="#141D28"
+                      />
+                    ))}
+                    {[10, 25, 50, 75, 90].map((pct) => {
+                      const gx = 24 + (pct / 100) * 752;
+                      return (
+                        <rect
+                          key={pct}
+                          x={gx}
+                          y={20}
+                          width={1}
+                          height={124}
+                          fill="#16202C"
+                        />
+                      );
+                    })}
+
+                    {/* Optimal Target Band Backdrop */}
+                    {(() => {
+                      const [tStart, tEnd] = featuredMarker.targetRange;
+                      const x1 = 24 + (tStart / 100) * 752;
+                      const x2 = 24 + (tEnd / 100) * 752;
+                      return (
+                        <g>
+                          <rect
+                            x={x1}
+                            y={18}
+                            width={x2 - x1}
+                            height={126}
+                            fill="#12805C"
+                            fillOpacity="0.18"
+                          />
+                          <rect
+                            x={x1}
+                            y={18}
+                            width={1}
+                            height={126}
+                            fill="#36D399"
+                            fillOpacity="0.45"
+                          />
+                          <rect
+                            x={x2}
+                            y={18}
+                            width={1}
+                            height={126}
+                            fill="#36D399"
+                            fillOpacity="0.45"
+                          />
+                          <text
+                            x={x1 + 8}
+                            y={32}
+                            fill="#36D399"
+                            fontSize="12"
+                            fontFamily="var(--font-unit), sans-serif"
+                          >
+                            {locale === 'zh-HK'
+                              ? `理想目標區間 · P${tStart}–P${tEnd}`
+                              : `Target band · P${tStart}–P${tEnd}`}
+                          </text>
+                        </g>
+                      );
+                    })()}
+
+                    {/* 40 Stepped Quantized Cohort Spectrum Bars */}
+                    {SPECTRUM_BINS.map((binPct, idx) => {
+                      const [tStart, tEnd] = featuredMarker.targetRange;
+                      const dist = (binPct - featuredMarker.peakPct) / 24;
+                      const norm = Math.exp(-0.5 * dist * dist);
+                      const barH = Math.max(12, Math.round(14 + norm * 96));
+                      const bx = 24 + idx * (752 / 40) + 2;
+                      const bw = 752 / 40 - 4;
+                      const by = 144 - barH;
+                      const inTarget = binPct >= tStart && binPct <= tEnd;
+                      const isNearCursor = Math.abs(binPct - featuredMarker.positionPct) <= 1.6;
+                      const cursorColor = featuredMarker.isThresholdCursor ? '#FF5A2E' : '#36D399';
+                      const fill = isNearCursor
+                        ? cursorColor
+                        : inTarget
+                          ? '#15946B'
+                          : '#1D2734';
+                      const capColor = isNearCursor
+                        ? '#FFFFFF'
+                        : inTarget
+                          ? '#36D399'
+                          : '#334255';
+
+                      return (
+                        <g key={idx}>
+                          <rect
+                            x={bx}
+                            y={by}
+                            width={bw}
+                            height={barH}
+                            fill={fill}
+                            fillOpacity={isNearCursor ? '0.95' : inTarget ? '0.78' : '0.85'}
+                          />
+                          <rect x={bx} y={by} width={bw} height={2.5} fill={capColor} />
+                        </g>
+                      );
+                    })}
+
+                    {/* Prior T0 Ghost Marker */}
+                    {(() => {
+                      const px = 24 + (featuredMarker.priorPct / 100) * 752;
+                      return (
+                        <g>
+                          <rect
+                            x={px - 0.75}
+                            y={28}
+                            width={1.5}
+                            height={120}
+                            fill="#8D9DB0"
+                            fillOpacity="0.65"
+                          />
+                          <text
+                            x={px - 6}
+                            y={24}
+                            textAnchor="end"
+                            fill="#9FB0C2"
+                            fontSize="12"
+                            fontFamily="var(--font-unit), sans-serif"
+                          >
+                            {`T0 · P${featuredMarker.priorPct}`}
+                          </text>
+                        </g>
+                      );
+                    })()}
+
+                    {/* Active T+180d High-Contrast Instrument Cursor & Reticle */}
+                    {(() => {
+                      const cx = 24 + (featuredMarker.positionPct / 100) * 752;
+                      const activeHex = featuredMarker.isThresholdCursor ? '#FF5A2E' : '#36D399';
+                      const boxX = Math.min(cx - 46, 680);
+                      return (
+                        <g>
+                          <rect
+                            x={cx - 1.25}
+                            y={14}
+                            width={2.5}
+                            height={142}
+                            fill={activeHex}
+                          />
+                          <polygon
+                            points={`${cx - 6},12 ${cx + 6},12 ${cx},21`}
+                            fill={activeHex}
+                          />
+                          <polygon
+                            points={`${cx - 5},158 ${cx + 5},158 ${cx},150`}
+                            fill={activeHex}
+                          />
+                          <rect x={boxX} y={4} width={92} height={18} fill={activeHex} />
+                          <rect x={boxX + 1} y={5} width={90} height={16} fill="#0D131B" />
+                          <text
+                            x={boxX + 46}
+                            y={17}
+                            textAnchor="middle"
+                            fill="#FFFFFF"
+                            fontSize="12"
+                            fontFamily="var(--font-unit), sans-serif"
+                          >
+                            {`T+180d · P${featuredMarker.positionPct}`}
+                          </text>
+                        </g>
+                      );
+                    })()}
+
+                    {/* Machined Millimeter Vernier Ruler */}
+                    <rect x={24} y={148} width={752} height={1} fill="#3B4859" />
+                    {Array.from({ length: 41 }, (_, i) => {
+                      const pct = i * 2.5;
+                      const tx = 24 + (pct / 100) * 752;
+                      const isMajor = pct % 25 === 0 || pct === 10 || pct === 90;
+                      return (
+                        <g key={i}>
+                          <rect
+                            x={tx - (isMajor ? 0.75 : 0.5)}
+                            y={148}
+                            width={isMajor ? 1.5 : 1}
+                            height={isMajor ? 14 : 7}
+                            fill={isMajor ? '#A8B4C2' : '#465468'}
+                          />
+                          {isMajor && pct > 0 && pct < 100 ? (
+                            <text
+                              x={tx}
+                              y={180}
+                              textAnchor="middle"
+                              fill="#B8C4D0"
+                              fontSize="13"
+                              fontFamily="var(--font-unit), sans-serif"
+                            >
+                              {`P${pct}`}
+                            </text>
+                          ) : null}
+                        </g>
+                      );
+                    })}
+                  </svg>
+                </div>
+              </div>
+
+              {/* 4 Tactile Biomarker Channel Selector Cards with Segmented OLED Bar Meters */}
+              <div className="mt-6 grid gap-4 md:grid-cols-2">
+                {SAMPLE_BIOMARKERS.map((marker, idx) => {
+                  const isSelected = idx === activeMarkerIdx;
+                  const activeAccent = marker.isThresholdCursor
+                    ? 'border-[#FF5A2E]'
+                    : 'border-[#36D399]';
+                  return (
+                    <button
+                      key={marker.index}
+                      type="button"
+                      onClick={() => setActiveMarkerIdx(idx)}
+                      aria-pressed={isSelected}
+                      className={`rams-ease cursor-pointer border p-5 text-left sm:p-6 ${
+                        isSelected
+                          ? `${activeAccent} bg-[#0D131A]`
+                          : 'border-[#1E2631] bg-[#0A0E13] hover:border-[#3A4658]'
+                      }`}
+                    >
+                      <div className="flex items-baseline justify-between gap-3">
+                        <div>
+                          <span className="font-mono-tabular text-xs text-[#36D399]">
+                            {marker.index}
+                          </span>
+                          <span className="ml-2.5 text-base font-medium text-white sm:text-lg">
+                            {marker.name[locale]}
+                          </span>
+                          <span className="mt-0.5 block font-mono-tabular text-xs sm:text-sm text-[#9FB0C2]">
+                            {marker.source[locale]} · {marker.deltaLabel[locale]}
+                          </span>
+                        </div>
+                        <div className="text-right">
+                          <span className="text-2xl font-normal tracking-[-0.03em] text-white tabular-nums sm:text-3xl">
+                            {marker.value}
+                          </span>
+                          <span className="ml-1.5 font-mono-tabular text-sm text-[#B8C4D0]">
+                            {marker.unit}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* 24-Segment Quantized OLED Phosphor Vernier Meter */}
+                      <div className="mt-4 flex h-3.5 w-full items-stretch gap-1">
+                        {MINI_SEGMENTS.map((segPct, sIdx) => {
+                          const [tStart, tEnd] = marker.targetRange;
+                          const isCursor = Math.abs(segPct - marker.positionPct) <= 2.3;
+                          const inBand = segPct >= tStart && segPct <= tEnd;
+                          const segClass = isCursor
+                            ? marker.isThresholdCursor
+                              ? 'bg-[#FF5A2E] shadow-[0_0_8px_#FF5A2E]'
+                              : 'bg-[#FFFFFF] shadow-[0_0_8px_#36D399]'
+                            : inBand && segPct <= marker.positionPct
+                              ? 'bg-[#36D399]'
+                              : inBand
+                                ? 'bg-[#12805C]/55'
+                                : 'bg-[#1B2430]';
+                          return <span key={sIdx} className={`flex-1 ${segClass}`} />;
+                        })}
+                      </div>
+
+                      <div className="mt-2.5 flex justify-between font-mono-tabular text-xs sm:text-sm">
+                        <span className="text-[#8D9DB0]">
+                          {`T0: ${marker.priorValue} ${marker.unit}`}
+                        </span>
+                        <span
+                          className={
+                            marker.isThresholdCursor ? 'text-[#FF6B42]' : 'text-[#36D399]'
+                          }
+                        >
+                          {marker.note[locale]}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-10 grid gap-8 border-t border-[#1E2631] pt-8 sm:grid-cols-2">
+                <div>
+                  <span className="block font-mono-tabular text-sm text-[#9FB0C2]">
+                    {locale === 'zh-HK' ? '濃縮一頁式教練執行方案' : 'Distilled one-page coach plan'}
+                  </span>
+                  <span className="mt-1.5 block text-base font-normal text-white">
+                    {locale === 'zh-HK'
+                      ? '3× Zone 2（215 W 上限） · 每日 145 g 蛋白質 · 每週 3× 乾蒸桑拿 88°C'
+                      : '3× Zone 2 (215 W ceiling) · 145 g/day protein target · 3× dry sauna at 88°C'}
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-mono-tabular text-sm text-[#9FB0C2]">
+                    {locale === 'zh-HK' ? '香港核心 ＋ 西九十四分鐘跨境專線' : 'Onshore Hong Kong + 14-minute heavy imaging'}
+                  </span>
+                  <span className="mt-1.5 block text-base font-normal text-[#36D399]">
+                    {locale === 'zh-HK'
+                      ? '73 個香港化驗與訓練空間 · 按需連接 40 個 JCI 3T 影像及熱療空間'
+                      : '73 Hong Kong lab & training spaces · Optional 40 JCI 3T MRI & thermal partners'}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* SECTION 3: Calm Editorial Pricing Tiers */}
+        {/* SECTION 3: Assay 01 / 02 / 04 Membership Cadence */}
         <PricingTiers
           locale={locale}
           dict={dict}
@@ -488,10 +769,10 @@ export function LandingPageClient({
           onSelectTier={(tierId, annualPriceHkd) => handleSelectTier(tierId, annualPriceHkd)}
         />
 
-        {/* SECTION 4: Focused Founding Reservation + Quiet Waitlist */}
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="grid gap-6 lg:grid-cols-12">
+        {/* SECTION 4: Spacious Batch 01 Reservation + Waitlist */}
+        <section className="py-24 sm:py-36">
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <div className="grid gap-10 lg:grid-cols-12">
               <div className="lg:col-span-7">
                 <ReservationCard
                   locale={locale}
@@ -516,7 +797,6 @@ export function LandingPageClient({
         </section>
       </main>
 
-      {/* Bottom Legal, Refund & PDPO Disclaimers */}
       <ComplianceFooter
         locale={locale}
         dict={dict}

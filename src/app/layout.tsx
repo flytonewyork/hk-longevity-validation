@@ -4,9 +4,9 @@ import { AnalyticsScripts } from '@/components/AnalyticsScripts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: `${BRAND_CONFIG.nameEn} — Preventative Wellness & Longevity Membership (Hong Kong)`,
+  title: `${BRAND_CONFIG.nameEn} (${BRAND_CONFIG.nameZh}) — Your biology, on a 180-day cadence.`,
   description:
-    'Go beyond basic annual checkups in Hong Kong. 70–120+ blood biomarkers, DEXA body composition, VO₂ max fitness benchmarks, and clinician-reviewed wellness plans.',
+    'Comprehensive blood assays, DEXA, and VO₂ max in Hong Kong. Measured properly twice a year, distilled into one page for you and your coach.',
 };
 
 export default function RootLayout({
@@ -21,11 +21,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500&family=Noto+Sans+HK:wght@300;400;500;600&family=Schibsted+Grotesk:wght@400..600&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen antialiased selection:bg-[#5A589C]/15 selection:text-[#161922]">
+      <body className="min-h-screen antialiased selection:bg-[#E04F26]/15 selection:text-[#111213]">
         <AnalyticsScripts />
         {children}
       </body>
