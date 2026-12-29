@@ -42,17 +42,17 @@ export function CompliancePageClient({
     <div className="min-h-screen flex flex-col">
       <header className="sticky top-0 z-30 border-b border-[#7E8CA5]/20 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-4">
             <Link
               href={homeHref}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5A589C] hover:text-[#141923]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-[#5A589C] hover:text-[#141923]"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{locale === 'zh-HK' ? '返回主頁' : 'Back to Overview'}</span>
             </Link>
             <Link
               href={privacyHref}
-              className="hidden text-xs font-medium text-[#4A5568] hover:text-[#141923] sm:inline-block"
+              className="hidden shrink-0 whitespace-nowrap text-xs font-medium text-[#4A5568] hover:text-[#141923] sm:inline-block"
             >
               {locale === 'zh-HK'
                 ? '私隱政策及 PDPO 聲明'

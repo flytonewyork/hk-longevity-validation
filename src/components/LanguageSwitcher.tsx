@@ -64,8 +64,8 @@ export function LanguageSwitcher({
 
   const wrapperClass =
     variant === 'dark'
-      ? 'inline-flex items-center rounded-full border border-white/15 bg-white/5 p-0.5 backdrop-blur-md'
-      : 'inline-flex items-center rounded-full border border-[#7E8CA5]/25 bg-white/80 p-0.5 shadow-xs';
+      ? 'inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-white/15 bg-white/5 p-0.5 backdrop-blur-md'
+      : 'inline-flex shrink-0 items-center whitespace-nowrap rounded-full border border-[#7E8CA5]/25 bg-white/90 p-0.5 shadow-xs';
 
   const activeClass =
     variant === 'dark'
@@ -90,7 +90,7 @@ export function LanguageSwitcher({
         lang="en"
         onClick={(e) => handleClick('en', enHref, e)}
         aria-current={locale === 'en' ? 'true' : undefined}
-        className={`rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
+        className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
           locale === 'en' ? activeClass : inactiveClass
         }`}
       >
@@ -102,7 +102,7 @@ export function LanguageSwitcher({
         lang="zh-HK"
         onClick={(e) => handleClick('zh-HK', zhHref, e)}
         aria-current={locale === 'zh-HK' ? 'true' : undefined}
-        className={`rounded-full px-3 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
+        className={`shrink-0 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium tracking-wide transition-colors duration-200 ${
           locale === 'zh-HK' ? activeClass : inactiveClass
         }`}
       >

@@ -69,33 +69,33 @@ export function KnowledgeBaseClient({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-[#161922]">
-      {/* Calm Editorial Header */}
-      <header className="sticky top-0 z-30 border-b border-[#DDE2EA] bg-[#F5F6F8]/92 backdrop-blur-md">
+      {/* Calm Editorial Header (Zero-Wrap Across All Breakpoints) */}
+      <header className="sticky top-0 z-30 border-b border-[#DDE2EA] bg-[#F5F6F8]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-3.5">
             <Link
               href={homeHref}
-              className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#161922]"
+              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-semibold tracking-tight text-[#161922]"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
               <span>{brandName}</span>
             </Link>
             <Link
               href={homeHref}
-              className="hidden items-center gap-1 rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] md:inline-flex"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              {locale === 'zh-HK' ? '返回主頁' : 'Overview'}
+              <span>{locale === 'zh-HK' ? '返回主頁' : 'Overview'}</span>
             </Link>
             <Link
               href={biomarkersHref}
-              className="hidden items-center gap-1 rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] sm:inline-flex"
+              className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-[#DDE2EA] bg-white px-3 py-1 text-xs font-medium text-[#525B6D] transition-colors hover:border-[#5A589C] hover:text-[#161922] md:inline-flex"
             >
-              {locale === 'zh-HK' ? '3D 解剖與標記圖譜' : '3D Atlas & Biomarkers'}
+              <span>{locale === 'zh-HK' ? '檢測方案與 3D 圖譜' : 'Protocols & 3D Atlas'}</span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2.5">
             <LanguageSwitcher
               locale={locale}
               pathname="/learn"

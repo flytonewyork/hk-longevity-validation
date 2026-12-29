@@ -20,12 +20,15 @@ function resolveTierParam(rawTier: string | string[] | undefined): TierId {
 
 function resolveCategoryParam(
   rawCat: string | string[] | undefined
-): BiomarkerCategoryId | 'all' {
+): BiomarkerCategoryId | 'all' | undefined {
   const value = Array.isArray(rawCat) ? rawCat[0] : rawCat;
+  if (value === 'all') {
+    return 'all';
+  }
   if (value && BIOMARKER_CATEGORIES.some((c) => c.id === value)) {
     return value as BiomarkerCategoryId;
   }
-  return 'all';
+  return undefined;
 }
 
 export async function generateMetadata({

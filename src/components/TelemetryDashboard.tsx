@@ -78,26 +78,26 @@ export function TelemetryDashboard({ initialLocale = 'en' }: TelemetryDashboardP
           <div className="flex items-center gap-4">
             <Link
               href={locale === 'zh-HK' ? '/?lang=zh-HK' : '/'}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#E1E6F0] hover:bg-white/10"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-[#E1E6F0] hover:bg-white/10"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{dict.telemetry.backHomeCta}</span>
             </Link>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-base font-semibold sm:text-lg">{dict.telemetry.title}</h1>
               <p className="text-xs text-[#A6B2C8]">{dict.telemetry.subtitle}</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <button
               type="button"
               onClick={() => void fetchReport()}
               disabled={loading}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10 disabled:opacity-50"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-white/10 disabled:opacity-50"
             >
               <RefreshCw
-                className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 shrink-0 ${loading ? 'animate-spin' : ''}`}
                 aria-hidden="true"
               />
               <span>Refresh</span>

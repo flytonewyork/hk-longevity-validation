@@ -193,20 +193,20 @@ export function LandingPageClient({
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F6F8] text-[#161922]">
-      {/* Calm Editorial Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#DDE2EA] bg-[#F5F6F8]/92 backdrop-blur-md">
+      {/* Calm Editorial Navigation (Zero-Wrap Across All Breakpoints) */}
+      <header className="sticky top-0 z-40 border-b border-[#DDE2EA] bg-[#F5F6F8]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
           <Link
             href={locale === 'zh-HK' ? '/?lang=zh-HK' : '/'}
-            className="flex items-center gap-2.5 text-base font-semibold tracking-tight text-[#161922]"
+            className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-base font-semibold tracking-tight text-[#161922]"
           >
-            <span className="h-2.5 w-2.5 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-tr from-[#5A589C] to-[#BD6A7D]" />
             <span>{brandName}</span>
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-7 text-sm font-medium text-[#525B6D] md:flex"
+            className="hidden items-center gap-6 text-sm font-medium text-[#525B6D] lg:flex"
           >
             <Link
               href={buildHrefWithParams('/biomarkers', {
@@ -214,9 +214,9 @@ export function LandingPageClient({
                 tier: selectedTier,
                 utm: initialUtm,
               })}
-              className="transition-colors hover:text-[#161922]"
+              className="whitespace-nowrap transition-colors hover:text-[#161922]"
             >
-              {locale === 'zh-HK' ? '全部生物標記' : 'Biomarkers'}
+              {locale === 'zh-HK' ? '檢測方案' : 'Protocols & Markers'}
             </Link>
             <Link
               href={buildHrefWithParams('/learn', {
@@ -224,25 +224,19 @@ export function LandingPageClient({
                 tier: selectedTier,
                 utm: initialUtm,
               })}
-              className="transition-colors hover:text-[#161922]"
+              className="whitespace-nowrap transition-colors hover:text-[#161922]"
             >
               {locale === 'zh-HK' ? '循證知識庫' : 'Knowledge Base'}
             </Link>
-            <a href="#overview" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '計劃內容' : 'What You Get'}
-            </a>
-            <a href="#pricing" className="transition-colors hover:text-[#161922]">
+            <a href="#pricing" className="whitespace-nowrap transition-colors hover:text-[#161922]">
               {locale === 'zh-HK' ? '年度收費' : 'Plans'}
             </a>
-            <a href="#reserve" className="transition-colors hover:text-[#161922]">
+            <a href="#reserve" className="whitespace-nowrap transition-colors hover:text-[#161922]">
               {locale === 'zh-HK' ? '預留名額' : 'Reserve'}
             </a>
-            <Link href="/telemetry" className="transition-colors hover:text-[#161922]">
-              {locale === 'zh-HK' ? '驗證數據' : 'Telemetry'}
-            </Link>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2.5">
             <LanguageSwitcher
               locale={locale}
               pathname="/"
@@ -255,11 +249,41 @@ export function LandingPageClient({
             />
             <a
               href="#reserve"
-              className="hidden rounded-full bg-[#161922] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C] sm:inline-flex"
+              className="hidden shrink-0 whitespace-nowrap rounded-full bg-[#161922] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#5A589C] sm:inline-flex"
             >
               {locale === 'zh-HK' ? '預留 HK$500' : 'Reserve HK$500'}
             </a>
           </div>
+        </div>
+
+        {/* Clean single-row secondary nav strip on tablet & mobile (<1024px) */}
+        <div className="flex items-center gap-5 overflow-x-auto border-t border-[#E6EAF2] px-5 py-2 text-xs font-medium text-[#525B6D] sm:px-8 lg:hidden">
+          <Link
+            href={buildHrefWithParams('/biomarkers', {
+              lang: locale,
+              tier: selectedTier,
+              utm: initialUtm,
+            })}
+            className="shrink-0 whitespace-nowrap hover:text-[#161922]"
+          >
+            {locale === 'zh-HK' ? '檢測方案與標記' : 'Protocols & Markers'}
+          </Link>
+          <Link
+            href={buildHrefWithParams('/learn', {
+              lang: locale,
+              tier: selectedTier,
+              utm: initialUtm,
+            })}
+            className="shrink-0 whitespace-nowrap hover:text-[#161922]"
+          >
+            {locale === 'zh-HK' ? '循證知識庫' : 'Knowledge Base'}
+          </Link>
+          <a href="#pricing" className="shrink-0 whitespace-nowrap hover:text-[#161922]">
+            {locale === 'zh-HK' ? '年度收費' : 'Plans'}
+          </a>
+          <a href="#reserve" className="shrink-0 whitespace-nowrap hover:text-[#161922]">
+            {locale === 'zh-HK' ? '預留名額' : 'Reserve'}
+          </a>
         </div>
       </header>
 
@@ -315,22 +339,22 @@ export function LandingPageClient({
                   {activeAngle.subheadline[locale]}
                 </p>
 
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-8 flex flex-wrap items-center gap-3">
                   <a
                     href="#reserve"
-                    className="vela-ease inline-flex items-center justify-center gap-2 rounded-full bg-[#161922] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_-14px_rgba(22,25,34,0.55)] hover:bg-[#5A589C]"
+                    className="vela-ease inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#161922] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_32px_-14px_rgba(22,25,34,0.55)] hover:bg-[#5A589C]"
                   >
                     <span>
                       {locale === 'zh-HK'
                         ? '預留 2027 創始名額 — HK$500'
-                        : 'Reserve 2027 Founding Spot — HK$500'}
+                        : 'Reserve Founding Spot — HK$500'}
                     </span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </a>
 
                   <a
                     href="#waitlist"
-                    className="vela-ease inline-flex items-center justify-center rounded-full border border-[#CFD6E2] bg-white/90 px-6 py-3.5 text-sm font-semibold text-[#161922] hover:border-[#5A589C] hover:text-[#5A589C]"
+                    className="vela-ease inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-[#CFD6E2] bg-white/90 px-5 py-3.5 text-sm font-semibold text-[#161922] hover:border-[#5A589C] hover:text-[#5A589C]"
                   >
                     {locale === 'zh-HK' ? '加入免費候補名單' : 'Join Free Waitlist'}
                   </a>

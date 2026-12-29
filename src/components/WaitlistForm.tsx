@@ -155,34 +155,34 @@ export function WaitlistForm({
               />
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="waitlist-tier"
-                  className="block text-xs font-medium text-[#3F4859]"
-                >
-                  {dict.waitlist.preferredTierLabel} *
-                </label>
-                <select
-                  id="waitlist-tier"
-                  name="preferred_tier"
-                  value={preferredTier}
-                  onChange={(e) => {
-                    const next = e.target.value as TierId;
-                    setPreferredTier(next);
-                    onSelectTier?.(next);
-                  }}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
-                >
-                  {PLANS.map((plan) => (
-                    <option key={plan.id} value={plan.id}>
-                      {plan.name[locale]} — {formatHkd(plan.annualPriceHkd)}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label
+                htmlFor="waitlist-tier"
+                className="block text-xs font-medium text-[#3F4859]"
+              >
+                {dict.waitlist.preferredTierLabel} *
+              </label>
+              <select
+                id="waitlist-tier"
+                name="preferred_tier"
+                value={preferredTier}
+                onChange={(e) => {
+                  const next = e.target.value as TierId;
+                  setPreferredTier(next);
+                  onSelectTier?.(next);
+                }}
+                className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+              >
+                {PLANS.map((plan) => (
+                  <option key={plan.id} value={plan.id}>
+                    {plan.name[locale]} — {formatHkd(plan.annualPriceHkd)}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-              <div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="min-w-0">
                 <label
                   htmlFor="waitlist-district"
                   className="block text-xs font-medium text-[#3F4859]"
@@ -194,9 +194,11 @@ export function WaitlistForm({
                   name="district_hk"
                   value={districtHk}
                   onChange={(e) => setDistrictHk(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3 py-2.5 text-sm text-[#161922]"
                 >
-                  <option value="">{dict.waitlist.districtPlaceholder}</option>
+                  <option value="">
+                    {locale === 'zh-HK' ? '選擇地區（選填）' : 'District (optional)'}
+                  </option>
                   {dict.waitlist.districtOptions.map((district) => (
                     <option key={district} value={district}>
                       {district}
@@ -204,10 +206,8 @@ export function WaitlistForm({
                   ))}
                 </select>
               </div>
-            </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="waitlist-age-band"
                   className="block text-xs font-medium text-[#3F4859]"
@@ -219,9 +219,11 @@ export function WaitlistForm({
                   name="age_band"
                   value={ageBand}
                   onChange={(e) => setAgeBand(e.target.value as AgeBand | '')}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922]"
+                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3 py-2.5 text-sm text-[#161922]"
                 >
-                  <option value="">{dict.waitlist.ageBandPlaceholder}</option>
+                  <option value="">
+                    {locale === 'zh-HK' ? '年齡組別（選填）' : 'Age band (optional)'}
+                  </option>
                   {AGE_BANDS.map((band) => (
                     <option key={band} value={band}>
                       {band}
@@ -229,24 +231,24 @@ export function WaitlistForm({
                   ))}
                 </select>
               </div>
+            </div>
 
-              <div>
-                <label
-                  htmlFor="waitlist-goal"
-                  className="block text-xs font-medium text-[#3F4859]"
-                >
-                  {dict.waitlist.wellnessGoalLabel}
-                </label>
-                <input
-                  id="waitlist-goal"
-                  name="wellness_goal"
-                  type="text"
-                  value={wellnessGoal}
-                  onChange={(e) => setWellnessGoal(e.target.value)}
-                  placeholder={locale === 'zh-HK' ? '例如：能量、體脂、睡眠' : 'e.g. energy, VO₂ max, sleep'}
-                  className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922] placeholder:text-[#8E99AD]"
-                />
-              </div>
+            <div>
+              <label
+                htmlFor="waitlist-goal"
+                className="block text-xs font-medium text-[#3F4859]"
+              >
+                {dict.waitlist.wellnessGoalLabel}
+              </label>
+              <input
+                id="waitlist-goal"
+                name="wellness_goal"
+                type="text"
+                value={wellnessGoal}
+                onChange={(e) => setWellnessGoal(e.target.value)}
+                placeholder={locale === 'zh-HK' ? '例如：能量、體脂、睡眠' : 'e.g. energy, VO₂ max, sleep'}
+                className="mt-1.5 w-full rounded-xl border border-[#D4DCE6] bg-[#FAFBFD] px-3.5 py-2.5 text-sm text-[#161922] placeholder:text-[#8E99AD]"
+              />
             </div>
 
             <PdpoPicsBox
