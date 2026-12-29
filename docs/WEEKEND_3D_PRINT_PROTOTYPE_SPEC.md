@@ -11,7 +11,7 @@
 | :--- | :---: | :--- |
 | **~~Waveshare `2.7"` e-Paper HAT~~ (REJECTED)** | `85.0 × 56.0 mm` | **DOES NOT FIT** (`1.8 mm` wider than interior + RPi 40-pin header blocks dial). **Swapped below!** |
 | **Waveshare `2.7"` B/W Raw Display (`GDEY027T91`) + `DESPI-C02` Driver** | Panel: `70.42 × 45.80 × 0.98 mm` · Driver: `41 × 22 mm` | **PERFECT FIT (`6.4 mm` clearance/side).** Drops straight into the `71.0 × 46.4 × 1.2 mm` self-aligning underside pocket; `DESPI-C02` folds behind glass. |
-| **`ESP32-S3-N16R8` DevKitC-1** | `62.7 × 25.4 mm` | **PERFECT FIT.** Sits flat at rear-center (`Z` height `24–33 mm`), aligning its native USB-C port directly with the rear-center cutout. |
+| **`ESP32-S3-N16R8` DevKitC-1 (w/ `90°` bent headers `弯排针`)** | `62.7 × 25.4 × 7.5 mm` | **PERFECT FIT.** Runs front-to-back (`Y = 2.4–65.1 mm`) in the `54.1 mm` center bay (`7.0 mm` spare Z clearance under sloped front), aligning its native USB-C port directly with the rear-center cutout. *(Note: use `90°` bent headers or direct solder—vertical Dupont headers hit `18 mm` height!)* |
 | **Sensirion `SCD41` Mini Breakout** | `13.4 × 21.6 mm` | **PERFECT FIT.** Sits in the **isolated left thermal chamber** (`18 mm` wide, behind a printed `1.6 mm` thermal baffle wall + `3×6` left vent). |
 | **`ALPS EC11` Bare Encoder (M7 nut, 6mm D-shaft)** | `12.0 × 12.5 × 6.5 mm` | **PERFECT FIT.** Lower-right (`X = 70.0, Y = 64.5 mm`): **`7.3 mm` clear of E-Ink glass**, `9.6 mm` clear of right wall, `8.1 mm` spare vertical Z room! *(Use bare `EC11`, NOT oversized `26×19 mm` module PCB!)* |
 | **`2030` 8Ω 2W Cavity Speaker** | `30.0 × 20.0 × 7.5 mm` | **PERFECT FIT.** Snaps into the printed right-wall retention cradle flush against the `4×8` Braun grille. |
@@ -49,11 +49,11 @@ Only **3 small swaps** from the earlier cart so every single millimeter fits wit
 
 ## 4. Exact `ESP32-S3-N16R8` GPIO Pinout (Includes `2200K` Amber PWM)
 
-| Module | Signal Pin | `ESP32-S3` GPIO | Bus / Notes |
+| Module | Signal Pin | `ESP32-S3` GPIO | Bus / Power & Notes |
 | :--- | :--- | :---: | :--- |
-| **`2.7"` Raw E-Ink + `DESPI-C02`** | `MOSI` / `SCK` / `CS` / `DC` / `RST` / `BUSY` | `11` / `12` / `10` / `9` / `8` / `13` | SPI2 (`3.3V`), `GxEPD2_270_GDEY027T91` (`0.3s` partial refresh) |
-| **`SCD41` CO₂ Mini Breakout** | `SDA` / `SCL` (`3.3V`, `GND`) | `4` / `5` | I²C (`0x62`), mounted in isolated left thermal chamber |
-| **`ALPS EC11` Bare Encoder** | `A` / `B` / `SW` (`GND` common) | `1` / `2` / `3` | `INPUT_PULLUP`: Turn = screen/cursor; Click = act; Hold `2s` = AI Voice |
-| **`INMP441` MEMS Mic** | `SCK` / `WS` / `SD` (`L/R → GND`) | `15` / `16` / `17` | I²S Port 0 (`16 kHz` PCM) |
-| **`MAX98357A` + `2030` Speaker** | `BCLK` / `LRC` / `DIN` (`5V`, `GND`) | `18` / `21` / `47` | I²S Port 1 (hard-muted during Quiet Time `21:00–07:00`) |
-| **`3mm` `2200K` Amber Bedside LED** | `Anode` (via `220 Ω` resistor) → `GND` | `6` | `LEDC` PWM soft fade-in/out (8s on touch in dark room) |
+| **`2.7"` Raw E-Ink (`GDEY027T91`) + `DESPI-C02`** | `MOSI` / `SCK` / `CS` / `DC` / `RST` / `BUSY` | `11` / `12` / `10` / `9` / `8` / `13` | SPI2 (`3.3V`). **Set `DESPI-C02` `RESE` switch to `0.47Ω`**; use `GxEPD2_270_GDEY027T91` (`0.3s` partial refresh). |
+| **`SCD41` CO₂ Mini Breakout** | `SDA` / `SCL` (**`VDD → 5V VBUS`**, `GND`) | `4` / `5` | I²C (`0x62`, `3.3V` logic). **Power `VDD` from `5V` (`SCD41` natively accepts `2.4–5.5V`)** so its `205 mA` photoacoustic pulse never browns out the `ESP32-S3` `3.3V` LDO during Wi-Fi TX! |
+| **`ALPS EC11` Bare Encoder** | `A` / `B` / `SW` (`GND` common) | `1` / `2` / `7` | `INPUT_PULLUP` (zero strapping pins): Turn = screen/editor; Click = act; Double-Click = 2200K Amber Light; Hold `2s` = AI Voice. |
+| **`INMP441` MEMS Mic** | `SCK` / `WS` / `SD` (`3.3V`, `L/R → GND`) | `15` / `16` / `17` | I²S Port 0 (`16 kHz` PCM). |
+| **`MAX98357A` + `2030` Speaker** | `BCLK` / `LRC` / `DIN` (`5V VBUS`, `GND`) | `18` / `21` / `47` | I²S Port 1 (hard-muted during Quiet Time `21:00–07:00`). Add `470 µF` cap across `5V/GND` for crisp peaks. |
+| **`3mm` `2200K` Amber Bedside LED** | `Anode` (via `220 Ω` resistor) → `GND` | `6` | `LEDC` PWM soft fade-in/out (8s on touch in dark room; `~10 mA`). |

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline Quiet v2.0 — Pixel-Locked 264×176 B/W Simulator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .eink-bw {
+      background: linear-gradient(168deg, #f3f4ee 0%, #e9eae3 100%);
+      color: #141517;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+      display: grid;
+      grid-template-rows: 24px 1fr 24px;
+    }
+    .eink-partial {
+      animation: partialRefresh 160ms steps(2, end);
+    }
+    @keyframes partialRefresh {
+      0% { opacity: 0.78; }
+      100% { opacity: 1; }
+    }
+    .alu-wedge {
+      background: linear-gradient(172deg, #e7e9e6 0%, #d3d6d2 62%, #c2c6c1 100%);
+      box-shadow:
+        0 26px 46px -14px rgba(0, 0, 0, 0.34),
+        0 8px 0 -2px #9fa49e,
+        0 10px 0 -2px #26282b,
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+    .dial-well {
+      background: radial-gradient(circle at 50% 60%, #9b9f99 0%, #c8ccc7 75%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .knurled-ring {
+      background: repeating-conic-gradient(from 0deg, #982c0e 0deg 5deg, #eb5c31 5deg 10deg);
+      box-shadow: 0 7px 14px rgba(130, 35, 10, 0.4), 0 2px 4px rgba(0, 0, 0, 0.28);
+    }
+    .knurled-cap {
+      background: radial-gradient(circle at 35% 28%, #f36a41 0%, #e04f26 68%, #c03c16 100%);
+      box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.42);
+      transition: transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dial-wrap:active .knurled-cap,
+    .dial-wrap.pressed .knurled-cap {
+      transform: scale(0.93) translateY(1.5px);
+    }
+    .eink-bw.amber-lit {
+      background: linear-gradient(168deg, #ffcb8a 0%, #f5a65b 100%) !important;
+      box-shadow: 0 0 28px rgba(240, 118, 34, 0.55), inset 0 0 12px rgba(255, 160, 60, 0.5) !important;
+    }
+    .dial-well.amber-lit {
+      box-shadow: 0 0 18px rgba(240, 118, 34, 0.65), inset 0 0 8px rgba(240, 118, 34, 0.6) !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E04F26]"></span>
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Baseline Quiet v2.0 — Pixel-Locked 2.7&quot; B/W Simulator</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Strict 1-knob grammar: <strong>Turn</strong> = switch screens (or edit) · <strong>Click</strong> = act / confirm · <strong>Double-Click</strong> = 2200K Light · <strong>Hold 2s</strong> = AI Voice.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button id="toggle-amber" type="button" class="px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">
+          🕯 2200K Amber: <strong id="amber-state">OFF</strong>
+        </button>
+        <button id="toggle-quiet-hours" type="button" class="px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">
+          🌙 Quiet Time (21:00–07:00): <strong id="quiet-state">ON</strong>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT 7 COLS: 15-Degree Aluminum Wedge + Pixel-Locked 3:2 B/W E-Ink -->
+      <div id="bedside-stage" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 flex flex-col items-center space-y-5 transition-colors duration-300">
+
+        <!-- Screen Indicator Pills -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-[var(--muted-foreground)] font-mono">STATE: <strong id="mode-badge" class="text-[var(--foreground)]">01 HOME</strong></span>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-screen="home" class="screen-pill px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">01 Home</button>
+            <button data-screen="clock" class="screen-pill px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">02 Clock</button>
+            <button data-screen="air" class="screen-pill px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">03 CO₂</button>
+            <button data-screen="goals" class="screen-pill px-2.5 py-1 rounded-md border border-[var(--border)] cursor-pointer">04 Goals</button>
+          </div>
+        </div>
+
+        <!-- 84 x 72 mm 15-Degree Sloped Aluminum Wedge -->
+        <div class="relative alu-wedge rounded-[22px] px-5 pt-4 pb-5 w-full max-w-[396px] select-none">
+          <!-- Top Dual MEMS Mic Pinholes -->
+          <div class="flex items-center justify-center gap-14 mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#242628]" title="MEMS Mic L"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#242628]" title="MEMS Mic R"></span>
+          </div>
+
+          <!-- PIXEL-LOCKED 3-ROW 2.7" B/W E-INK (264x176 · 3:2 Aspect · Fixed 24px Header & Footer) -->
+          <div id="eink-screen" class="eink-bw rounded-[6px] w-full aspect-[3/2] px-3.5 py-2.5">
+            <div id="eink-header" class="flex items-center justify-between text-[10px] font-mono border-b border-[#141517] pb-1"></div>
+            <div id="eink-body" class="flex flex-col justify-center overflow-hidden py-1"></div>
+            <div id="eink-footer" class="flex items-center justify-between text-[9.5px] font-mono border-t border-[#141517] pt-1"></div>
+          </div>
+
+          <!-- Lower Aluminum Deck: Bare Left + Recessed Chamfered Well Right -->
+          <div class="mt-4 flex items-center justify-between">
+            <div id="knob-hint" class="text-[9.5px] font-mono text-[#4f5358]">TURN: SCREEN · CLICK: STAMP</div>
+            <div class="dial-well w-14 h-14 rounded-full p-1.5 flex items-center justify-center">
+              <div id="dial-wrap" class="dial-wrap w-full h-full rounded-full p-0.5 knurled-ring flex items-center justify-center cursor-pointer" title="Turn: switch screens · Click: act/confirm · Double-Click: 2200K Light · Hold 2s: AI Voice">
+                <button
+                  id="rotary-dial"
+                  type="button"
+                  aria-label="Knurled Signal-Orange Rotary Encoder Dial"
+                  class="knurled-cap w-full h-full rounded-full relative cursor-pointer focus:outline-none"
+                ></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tactile Test Controls -->
+        <div class="w-full flex flex-wrap items-center justify-center gap-2">
+          <button id="btn-ccw" type="button" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">↺ Turn Left</button>
+          <button id="btn-click" type="button" class="px-4 py-1.5 text-xs font-mono font-semibold rounded-lg bg-[#E04F26] text-white hover:opacity-90 cursor-pointer">● Click</button>
+          <button id="btn-cw" type="button" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">↻ Turn Right</button>
+          <button id="btn-dblclick" type="button" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">●● Light</button>
+          <button id="btn-hold" type="button" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-[#141517] text-white hover:opacity-90 cursor-pointer">🎙 Hold 2s</button>
+          <button id="btn-reset" type="button" class="px-3 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">Reset</button>
+        </div>
+
+        <!-- Optional 2-Sec Hold Voice Input -->
+        <div class="w-full pt-4 border-t border-[var(--border)] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+            <span class="font-mono font-semibold text-[#E04F26]">🎙 2-SEC HOLD → AI VOICE &amp; REPLY</span>
+            <span id="audio-mode-note" class="text-[11px] font-mono text-[var(--muted-foreground)]">Quiet Time (21:00–07:00): Silent E-Ink</span>
+          </div>
+          <form id="voice-form" class="flex gap-2">
+            <input
+              id="voice-input"
+              type="text"
+              placeholder="Simulate a 2-sec hold voice note (e.g. 'Two whiskies at Yardbird, skipped rice')..."
+              class="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#E04F26]"
+            />
+            <button type="submit" class="px-4 py-2 text-xs font-mono font-semibold rounded-lg bg-[#141517] text-white hover:opacity-90 cursor-pointer shrink-0">
+              Speak →
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLS: Clear Control Grammar Reference + Anchor Log -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="border-b border-[var(--border)] pb-3">
+          <div class="text-[11px] font-mono text-[var(--muted-foreground)]">ONE-KNOB GRAMMAR · ZERO AMBIGUITY</div>
+          <div class="text-sm font-semibold mt-0.5">Four Universal Gestures Across Every Screen</div>
+        </div>
+
+        <div class="space-y-2 text-xs font-mono">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[#E04F26] font-semibold">↺ / ↻ TURN DIAL</div>
+            <div class="text-[var(--muted-foreground)] font-sans mt-0.5">Switches screens (`Home ↔ Clock ↔ CO₂ ↔ Goals`). Inside an editor, adjusts Stamp, Alarm Time (±5m / OFF), or Goal.</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[#12805C] font-semibold">● SINGLE CLICK</div>
+            <div class="text-[var(--muted-foreground)] font-sans mt-0.5">Acts on the current screen: <strong>Home</strong> = Stamp Day (`CLEAN/PARTIAL/OFF`); <strong>Clock</strong> = Set Alarm Time/OFF; <strong>Goals</strong> = Pin Goal.</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[#D97706] font-semibold">●● DOUBLE-CLICK (ANY SCREEN)</div>
+            <div class="text-[var(--muted-foreground)] font-sans mt-0.5">Toggles the <strong>2200K Warm Amber Bedside Light</strong> anywhere (auto-glows 8s on dark touch in hardware).</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="font-semibold">🎙 HOLD 2 SECONDS (ANY SCREEN)</div>
+            <div class="text-[var(--muted-foreground)] font-sans mt-0.5">Opens AI Voice anywhere. Quiet Time (`21:00–07:00`) mutes speaker &amp; renders reply silently on E-Ink.</div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono text-[var(--muted-foreground)]">ANCHOR 90D MEMORY LOG</span>
+            <span id="streak-badge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E04F26]/15 text-[#E04F26]">DAY 18 / 90</span>
+          </div>
+          <div id="memory-log" class="space-y-2 text-xs max-h-[210px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const GOALS = [
+      { id: 'tg', code: 'TG', spec: 'TG 1.8 → <1.0 mmol/L', draw: 'T1 JAN 10', day: 18, total: 90, lockedToday: false, lockedStamp: null },
+      { id: 'apob', code: 'ApoB', spec: 'ApoB 1.22 → <0.70 g/L', draw: 'T1 FEB 14', day: 42, total: 90, lockedToday: false, lockedStamp: null },
+      { id: 'vat', code: 'VAT', spec: 'DEXA VAT 680 → <400 g', draw: 'DXA MAR 20', day: 64, total: 180, lockedToday: false, lockedStamp: null },
+      { id: 'vt1', code: 'VT1', spec: 'Zone 2 182 → 210 W', draw: 'HKU FEB 02', day: 35, total: 90, lockedToday: false, lockedStamp: null }
+    ];
+
+    const TOP_SCREENS = ['home', 'clock', 'air', 'goals'];
+    const STAMPS = ['CLEAN ✓', 'PARTIAL ~', 'OFF ×'];
+
+    const state = {
+      screen: 'home',       // 'home' | 'clock' | 'air' | 'goals' | 'voice'
+      submode: null,        // null | 'stamp' | 'alarm_menu' | 'alarm_time' | 'pick_goal'
+      goalIdx: 0,
+      goalCursor: 0,
+      stampCursor: 0,
+      alarmMenuCursor: 0,   // 0 = Edit Time, 1 = Turn OFF (1 detent away!)
+      quietHours: true,
+      amberLight: false,
+      alarmOn: true,
+      alarmMins: 7 * 60 + 15, // Full 24h (0..1435 in ±5m steps)
+      co2: 680,
+      weather: '19°C CLEAR',
+      dialAngle: 0,
+      voice: {
+        heard: '“Two whiskies at Yardbird, skipped rice, took omega-3s.”',
+        reply: 'Logged. Hepatic VLDL blunted—hydrate 500 mL and stamp Day 19 as PARTIAL ~.'
+      },
+      logs: [
+        { ts: '22:15', tag: 'READY', text: 'Turn: switch screens · Click: act/edit · Double-Click: 2200K light · Hold 2s: AI.' },
+        { ts: '03:40', tag: 'SCD41', text: 'Bedroom CO₂ peaked at 1,420 ppm. Crack door 2cm tonight.' }
+      ]
+    };
+
+    function fmtAlarm(mins) {
+      if (!state.alarmOn) return 'OFF';
+      const m = ((mins % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(m / 60)).padStart(2, '0');
+      const mm = String(m % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function nowTime() { return new Date().toTimeString().slice(0, 5); }
+
+    function partialFlash() {
+      const el = document.getElementById('eink-screen');
+      el.classList.remove('eink-partial');
+      void el.offsetWidth;
+      el.classList.add('eink-partial');
+    }
+
+    function speakIfDaytime(text) {
+      if (state.quietHours || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 1.02;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function toggleAmberGlobal() {
+      state.amberLight = !state.amberLight;
+      render();
+    }
+
+    function render() {
+      const g = GOALS[state.goalIdx];
+      const screen = document.getElementById('eink-screen');
+      const header = document.getElementById('eink-header');
+      const body = document.getElementById('eink-body');
+      const footer = document.getElementById('eink-footer');
+      const well = document.querySelector('.dial-well');
+      const stage = document.getElementById('bedside-stage');
+      const hint = document.getElementById('knob-hint');
+      const pct = Math.min(98, Math.max(4, Math.round((g.day / g.total) * 100)));
+
+      screen.classList.toggle('amber-lit', state.amberLight);
+      well.classList.toggle('amber-lit', state.amberLight);
+      stage.style.background = state.amberLight ? '#151412' : '';
+      document.getElementById('amber-state').textContent = state.amberLight ? 'ON' : 'OFF';
+      document.getElementById('quiet-state').textContent = state.quietHours ? 'ON' : 'OFF';
+      document.getElementById('audio-mode-note').textContent = state.quietHours
+        ? 'Quiet Time (21:00–07:00): Silent E-Ink reply'
+        : 'Daytime (07:00–21:00): Spoken voice reply';
+      document.getElementById('streak-badge').textContent = `DAY ${g.day} / ${g.total}`;
+
+      document.querySelectorAll('.screen-pill').forEach(btn => {
+        const active = btn.dataset.screen === state.screen;
+        btn.style.background = active ? '#141517' : 'transparent';
+        btn.style.color = active ? '#ffffff' : 'inherit';
+        btn.style.borderColor = active ? '#141517' : '';
+      });
+
+      const timeStr = state.quietHours ? '22:18' : '07:14';
+      const pageIdx = TOP_SCREENS.indexOf(state.screen);
+      const pageTag = pageIdx >= 0 ? `${pageIdx + 1}/4` : 'AI';
+      const almStr = fmtAlarm(state.alarmMins);
+
+      if (state.screen === 'home') {
+        document.getElementById('mode-badge').textContent = state.submode === 'stamp' ? '01 HOME · PICK STAMP' : '01 HOME';
+        header.innerHTML = `<span>${timeStr} · ${state.weather}</span><span>CO₂ ${state.co2} · ${pageTag}</span>`;
+
+        if (state.submode === 'stamp') {
+          hint.textContent = 'TURN: PICK · CLICK: CONFIRM';
+          const stampDay = g.lockedToday ? g.day : g.day + 1;
+          const opts = STAMPS.map((s, i) => `
+            <div class="flex-1 text-center py-2 text-[11px] font-mono font-bold rounded ${i === state.stampCursor ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">${s}</div>
+          `).join('');
+          body.innerHTML = `
+            <div class="text-[10px] font-mono mb-2 text-center">${g.lockedToday ? 'UPDATE' : 'STAMP'} DAY ${stampDay} / ${g.total}</div>
+            <div class="flex gap-2">${opts}</div>
+          `;
+          footer.innerHTML = `<strong>TURN TO CHANGE</strong><span>CLICK TO LOCK</span>`;
+        } else {
+          hint.textContent = 'CLICK: STAMP · ●●: LIGHT';
+          const ticks = Array.from({ length: 25 }, (_, i) => {
+            const h = i % 6 === 0 ? 'h-2.5' : (i % 3 === 0 ? 'h-1.5' : 'h-1');
+            return `<span class="w-[1px] ${h} bg-[#141517]"></span>`;
+          }).join('');
+          body.innerHTML = `
+            <div class="flex items-center justify-between">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-4xl font-bold tracking-tight leading-none">DAY ${g.day}</span>
+                <span class="text-xs font-mono opacity-70">/ ${g.total}</span>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${g.lockedToday ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">
+                ${g.lockedToday ? g.lockedStamp : 'CLICK TO STAMP'}
+              </span>
+            </div>
+            <div class="relative mt-3.5 pt-2">
+              <div class="absolute top-0 -translate-x-1/2" style="left:${pct}%">
+                <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-[#141517]"></div>
+              </div>
+              <div class="flex items-end justify-between h-2.5 border-b border-[#141517] px-0.5">${ticks}</div>
+            </div>
+          `;
+          footer.innerHTML = `<strong>${g.spec}</strong><span>ALM ${almStr}</span>`;
+        }
+      } else if (state.screen === 'clock') {
+        const inMenu = state.submode === 'alarm_menu';
+        const inTime = state.submode === 'alarm_time';
+        document.getElementById('mode-badge').textContent = inTime ? '02 CLOCK · SET TIME' : (inMenu ? '02 CLOCK · ALARM' : '02 CLOCK / ALARM');
+        header.innerHTML = `<span>BEDSIDE CLOCK · ${state.weather}</span><span>${(inMenu || inTime) ? 'SET' : pageTag}</span>`;
+
+        if (inMenu) {
+          hint.textContent = 'TURN: CHOICE · CLICK: OK';
+          body.innerHTML = `
+            <div class="text-[10px] font-mono mb-2 text-center">ALARM (${almStr})</div>
+            <div class="flex gap-2">
+              <div class="flex-1 text-center py-2 text-[11px] font-mono font-bold rounded ${state.alarmMenuCursor === 0 ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">SET TIME</div>
+              <div class="flex-1 text-center py-2 text-[11px] font-mono font-bold rounded ${state.alarmMenuCursor === 1 ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">${state.alarmOn ? 'TURN OFF' : 'TURN ON'}</div>
+            </div>
+          `;
+          footer.innerHTML = `<strong>1 TURN TO DISABLE</strong><span>CLICK: CONFIRM</span>`;
+        } else if (inTime) {
+          hint.textContent = 'TURN: ±5M (24H) · CLICK: SAVE';
+          body.innerHTML = `
+            <div class="flex flex-col items-center justify-center">
+              <div class="text-[10px] font-mono mb-1">SET WAKE-UP TIME (±5 MIN · 24H)</div>
+              <div class="px-4 py-1.5 rounded bg-[#141517] text-[#f3f4ee] text-3xl font-bold font-mono tracking-tight">
+                ${almStr}
+              </div>
+              <div class="text-[9px] font-mono mt-1.5 opacity-75">↺ -5 MIN · ↻ +5 MIN</div>
+            </div>
+          `;
+          footer.innerHTML = `<strong>FULL 24H WRAP</strong><span>CLICK: SAVE</span>`;
+        } else {
+          hint.textContent = 'CLICK: ALARM · ●●: LIGHT';
+          body.innerHTML = `
+            <div class="flex flex-col items-center justify-center">
+              <div class="text-5xl font-bold tracking-tight leading-none font-mono">${timeStr}</div>
+              <div class="mt-2.5 flex items-center gap-2 text-[10px] font-mono">
+                <span class="px-2 py-0.5 rounded-full ${state.alarmOn ? 'bg-[#141517] text-[#f3f4ee] font-bold' : 'border border-[#141517]'}">
+                  ALARM ${almStr}
+                </span>
+                <span>DAY ${g.day}/${g.total}</span>
+              </div>
+            </div>
+          `;
+          footer.innerHTML = `<strong>CLICK: EDIT / OFF</strong><span>BRAUN CHIME</span>`;
+        }
+      } else if (state.screen === 'air') {
+        document.getElementById('mode-badge').textContent = '03 HK CO₂';
+        hint.textContent = 'TURN: SCREEN · ●●: LIGHT';
+        header.innerHTML = `<span>SCD41 PHOTOACOUSTIC</span><span>HK ROOM · ${pageTag}</span>`;
+        body.innerHTML = `
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-bold leading-none">${state.co2} <span class="text-xs font-mono font-normal">ppm</span></span>
+            <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 border border-[#141517]">PEAK 1,420 @ 03:40</span>
+          </div>
+          <div class="mt-3 flex items-end gap-1.5 h-10 border-b border-[#141517] pb-0.5">
+            <div class="flex-1 border border-[#141517] h-3"></div>
+            <div class="flex-1 border border-[#141517] h-5"></div>
+            <div class="flex-1 bg-[#141517] h-7"></div>
+            <div class="flex-1 bg-[#141517] h-10"></div>
+            <div class="flex-1 bg-[#141517] h-9"></div>
+            <div class="flex-1 border border-[#141517] h-5"></div>
+            <div class="flex-1 border border-[#141517] h-3"></div>
+          </div>
+        `;
+        footer.innerHTML = `<strong>CRACK DOOR 2CM TONIGHT</strong><span>&lt;900 OPTIMAL</span>`;
+      } else if (state.screen === 'goals') {
+        const editing = state.submode === 'pick_goal';
+        document.getElementById('mode-badge').textContent = editing ? '04 GOALS · SELECTING' : '04 GOALS';
+        hint.textContent = editing ? 'TURN: MOVE · CLICK: PIN' : 'CLICK: EDIT · ●●: LIGHT';
+        header.innerHTML = `<span>90D CLINICAL GOALS</span><span>${editing ? 'SELECT' : pageTag}</span>`;
+        body.innerHTML = `<div class="space-y-0.5">${GOALS.map((item, idx) => {
+          const sel = editing ? idx === state.goalCursor : idx === state.goalIdx;
+          const prefix = editing ? (sel ? '▸ ' : '  ') : (idx === state.goalIdx ? '● ' : '  ');
+          return `<div class="flex justify-between px-1.5 py-0.5 text-[10px] font-mono ${sel ? 'bg-[#141517] text-[#f3f4ee] font-bold' : ''}">
+            <span>${prefix}${item.spec}</span><span>D${item.day}/${item.total}</span>
+          </div>`;
+        }).join('')}</div>`;
+        footer.innerHTML = editing
+          ? `<strong>TURN: MOVE CURSOR</strong><span>CLICK: PIN GOAL</span>`
+          : `<strong>CLICK: CHANGE GOAL</strong><span>DR. HU SYNCED</span>`;
+      } else if (state.screen === 'voice') {
+        document.getElementById('mode-badge').textContent = '05 AI VOICE (2s HOLD)';
+        hint.textContent = 'CLICK: BACK TO HOME';
+        header.innerHTML = `<span>ANCHOR AI · 2s HOLD</span><span>${state.quietHours ? 'SILENT' : 'VOICE'}</span>`;
+        body.innerHTML = `
+          <div class="text-[10px] italic opacity-75 truncate mb-1">${state.voice.heard}</div>
+          <div class="text-[11px] font-medium leading-snug">${state.voice.reply}</div>
+        `;
+        footer.innerHTML = `<strong>MEMORY UPDATED ✓</strong><span>CLICK: HOME</span>`;
+      }
+
+      document.getElementById('memory-log').innerHTML = state.logs.slice(0, 7).map(l => `
+        <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start gap-2">
+          <span class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#141517] text-white">${l.tag}</span>
+          <div class="flex-1">
+            <div class="leading-snug">${l.text}</div>
+            <div class="text-[10px] font-mono text-[var(--muted-foreground)] mt-0.5">${l.ts}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function turnDial(dir) {
+      state.dialAngle += dir * 30;
+      document.getElementById('rotary-dial').style.transform = `rotate(${state.dialAngle}deg)`;
+
+      if (state.submode === 'stamp') {
+        state.stampCursor = (state.stampCursor + dir + STAMPS.length) % STAMPS.length;
+      } else if (state.submode === 'alarm_menu') {
+        state.alarmMenuCursor = (state.alarmMenuCursor + dir + 2) % 2;
+      } else if (state.submode === 'alarm_time') {
+        // Full 24h wrap-around (00:00..23:55) in ±5 minute increments
+        state.alarmMins = ((state.alarmMins + dir * 5) % 1440 + 1440) % 1440;
+      } else if (state.submode === 'pick_goal') {
+        state.goalCursor = (state.goalCursor + dir + GOALS.length) % GOALS.length;
+      } else {
+        const idx = TOP_SCREENS.indexOf(state.screen);
+        state.screen = TOP_SCREENS[((idx === -1 ? 0 : idx) + dir + TOP_SCREENS.length) % TOP_SCREENS.length];
+      }
+      partialFlash();
+      render();
+    }
+
+    function clickDial() {
+      const g = GOALS[state.goalIdx];
+      const wrap = document.getElementById('dial-wrap');
+      wrap.classList.add('pressed');
+      setTimeout(() => wrap.classList.remove('pressed'), 130);
+
+      if (state.screen === 'voice') {
+        state.screen = 'home';
+        state.submode = null;
+      } else if (state.screen === 'home') {
+        if (state.submode !== 'stamp') {
+          state.submode = 'stamp';
+          state.stampCursor = g.lockedStamp ? STAMPS.indexOf(g.lockedStamp) : 0;
+        } else {
+          if (!g.lockedToday) g.day += 1;
+          g.lockedToday = true;
+          g.lockedStamp = STAMPS[state.stampCursor];
+          state.submode = null;
+          state.logs.unshift({
+            ts: nowTime(),
+            tag: g.lockedStamp,
+            text: `Stamped Day ${g.day}/${g.total} (${g.code}) silently.`
+          });
+        }
+      } else if (state.screen === 'clock') {
+        if (!state.submode) {
+          state.submode = 'alarm_menu';
+          state.alarmMenuCursor = 0;
+        } else if (state.submode === 'alarm_menu') {
+          if (state.alarmMenuCursor === 0) {
+            state.alarmOn = true;
+            state.submode = 'alarm_time';
+          } else {
+            state.alarmOn = !state.alarmOn;
+            state.submode = null;
+            state.logs.unshift({ ts: nowTime(), tag: 'ALARM', text: state.alarmOn ? `Alarm enabled: ${fmtAlarm(state.alarmMins)}.` : 'Alarm turned OFF.' });
+          }
+        } else if (state.submode === 'alarm_time') {
+          state.submode = null;
+          state.logs.unshift({ ts: nowTime(), tag: 'ALARM', text: `Alarm saved: ${fmtAlarm(state.alarmMins)} (gentle Braun chime).` });
+        }
+      } else if (state.screen === 'air') {
+        state.screen = 'home';
+      } else if (state.screen === 'goals') {
+        if (state.submode !== 'pick_goal') {
+          state.submode = 'pick_goal';
+          state.goalCursor = state.goalIdx;
+        } else {
+          state.goalIdx = state.goalCursor;
+          state.submode = null;
+          state.screen = 'home';
+          state.logs.unshift({ ts: nowTime(), tag: 'GOAL', text: `Pinned ${GOALS[state.goalIdx].spec} to Home.` });
+        }
+      }
+      partialFlash();
+      render();
+    }
+
+    function triggerVoice(text) {
+      const lower = text.toLowerCase();
+      const alarmLine = state.alarmOn ? `Alarm set for ${fmtAlarm(state.alarmMins)}; rest easy.` : 'Alarm is OFF; rest easy.';
+      let reply = `Saved to your 90-day Anchor timeline. ${alarmLine}`;
+      if (lower.includes('co2') || lower.includes('air')) {
+        reply = 'SCD41 peaked at 1,420 ppm at 03:40am. Crack the bedroom door 2cm tonight.';
+      } else if (lower.includes('yardbird') || lower.includes('whisk') || lower.includes('rice')) {
+        reply = 'Logged: 2 whiskies, zero rice, 4g EPA/DHA. Hydrate 500 mL and stamp Day 19 PARTIAL ~.';
+      }
+      state.voice = { heard: `“${text}”`, reply };
+      state.submode = null;
+      state.screen = 'voice';
+      state.logs.unshift({ ts: nowTime(), tag: state.quietHours ? '2s · SILENT' : '2s · VOICE', text: `“${text}” → ${reply}` });
+      partialFlash();
+      render();
+      speakIfDaytime(reply);
+    }
+
+    // Real Single-Click / Double-Click (2200K Light) / 2-Second Hold (AI Voice) on Orange Dial
+    let holdTimer = null, clickTimer = null, didHold = false, clickCount = 0;
+    const dialBtn = document.getElementById('rotary-dial');
+    dialBtn.addEventListener('mousedown', () => {
+      didHold = false;
+      document.getElementById('dial-wrap').classList.add('pressed');
+      holdTimer = setTimeout(() => {
+        didHold = true;
+        clickCount = 0;
+        clearTimeout(clickTimer);
+        triggerVoice('Two whiskies at Yardbird, skipped rice, took omega-3s.');
+      }, 2000);
+    });
+    dialBtn.addEventListener('mouseup', () => {
+      clearTimeout(holdTimer);
+      document.getElementById('dial-wrap').classList.remove('pressed');
+      if (didHold) return;
+      clickCount += 1;
+      if (clickCount === 1) {
+        clickTimer = setTimeout(() => {
+          clickCount = 0;
+          clickDial();
+        }, 260);
+      } else if (clickCount >= 2) {
+        clearTimeout(clickTimer);
+        clickCount = 0;
+        toggleAmberGlobal();
+      }
+    });
+    dialBtn.addEventListener('mouseleave', () => {
+      clearTimeout(holdTimer);
+      document.getElementById('dial-wrap').classList.remove('pressed');
+    });
+
+    document.getElementById('btn-ccw').addEventListener('click', () => turnDial(-1));
+    document.getElementById('btn-cw').addEventListener('click', () => turnDial(1));
+    document.getElementById('btn-click').addEventListener('click', clickDial);
+    document.getElementById('btn-dblclick').addEventListener('click', toggleAmberGlobal);
+    document.getElementById('btn-hold').addEventListener('click', () => triggerVoice('Two whiskies at Yardbird, skipped rice, took omega-3s.'));
+    document.getElementById('dial-wrap').addEventListener('wheel', (e) => { e.preventDefault(); turnDial(e.deltaY > 0 ? 1 : -1); }, { passive: false });
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      const g = GOALS[state.goalIdx];
+      if (g.lockedToday) { g.day -= 1; g.lockedToday = false; g.lockedStamp = null; }
+      state.submode = null; state.screen = 'home'; state.stampCursor = 0;
+      partialFlash(); render();
+    });
+    document.getElementById('toggle-amber').addEventListener('click', toggleAmberGlobal);
+    document.getElementById('toggle-quiet-hours').addEventListener('click', () => { state.quietHours = !state.quietHours; render(); });
+    document.querySelectorAll('.screen-pill').forEach(btn => {
+      btn.addEventListener('click', () => { state.submode = null; state.screen = btn.dataset.screen; partialFlash(); render(); });
+    });
+    document.getElementById('voice-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('voice-input');
+      if (!inp.value.trim()) return;
+      triggerVoice(inp.value.trim());
+      inp.value = '';
+    });
+
+    render();
+  </script>
+</body>
+</html>
