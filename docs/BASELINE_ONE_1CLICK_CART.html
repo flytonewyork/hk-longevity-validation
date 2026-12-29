@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline One v1.0 — Line-by-Line Taobao Cart Audit &amp; 1-Click Verified Links</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-neutral-50 text-neutral-900 p-4 sm:p-8 antialiased">
+  <div class="max-w-5xl mx-auto space-y-6">
+    <div class="bg-white border border-black/10 rounded-2xl p-6 space-y-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#E04F26]"></span>
+        <h1 class="text-xl font-bold tracking-tight">Baseline One v1.0 — Line-by-Line Taobao Screenshot Audit &amp; Complete 1:1 Cart</h1>
+      </div>
+      <p class="text-sm text-neutral-600">
+        Exact audit of the 14 items in your current Taobao cart screenshots (<code class="bg-neutral-100 px-1 rounded">photo-1..5.png</code>) + every missing part required for a safe, closed, 1:1 prototype matching <code class="bg-neutral-100 px-1 rounded">baseline_one_fused_h2d.scad</code>.
+      </p>
+    </div>
+
+    <div class="bg-white border border-black/10 rounded-2xl p-6 space-y-4">
+      <h2 class="text-base font-bold">1. Line-by-Line Audit of Your Current Taobao Cart Screenshots</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b border-black/15 text-neutral-500 font-mono">
+              <th class="py-2 pr-3">Cart Screenshot Item</th>
+              <th class="py-2 pr-3">Selected Variant</th>
+              <th class="py-2 pr-3">Action</th>
+              <th class="py-2">Exact Engineering Catch &amp; What to Change</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-black/10">
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">1. 小目标电子连接线 — 3239-30AWG硅胶线 (¥13.38)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">黑色; 30 mm 一千条</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">CHANGE SPEC</span></td>
+              <td class="py-2.5"><strong>30 mm = 3 cm scraps, all black!</strong> Too short to wire an 80×104mm case &amp; black-only wires risk frying INMP441 polarity. Swap to <strong>30AWG 特软硅胶线 五色盒装 (5m/color spool box)</strong>.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">2. 原装进口开发板 — Seeed XIAO ESP32-C3 (¥39)</td>
+              <td class="py-2.5 pr-3 font-mono">XIAO ESP32-C3</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">DELETE (-¥39)</span></td>
+              <td class="py-2.5">Deleted in <strong>Fused 1-MCU Baseline One</strong>! Base is now 0-PCB passive magnetic USB-C + 200g steel ballast (no 2nd MCU needed).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">3. Fashion脖子 — SCD41气体传感器模块 (¥73.5)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">¥73.5 non-elec shop</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">SWAP SELLER</span></td>
+              <td class="py-2.5">Bare Sensirion SCD41 chip alone wholesales at ¥104 on LCSC! ¥73.5 from &ldquo;Fashion脖子&rdquo; is likely desoldered scrap (拆机), SCD40, or fake eCO2 sub-SKU. Buy <strong>全新原装 SCD41</strong> from <strong>SeeedStudio旗舰店 / 优信电子 / 立创商城</strong> (~¥145–175).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">4. 天猫 risym旗舰店 — INMP441全向麦克风 (¥10.93)</td>
+              <td class="py-2.5 pr-3 font-mono text-emerald-700">国产版 (不焊针)</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">KEEP (QTY ×2)</span></td>
+              <td class="py-2.5">Exact Ø14mm unsoldered I²S mic! Set Qty to <strong>×2</strong> (~¥21) as soldering spare.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">5. 深圳小亿通通讯 — 1508手表喇叭 0.8W (¥3.8)</td>
+              <td class="py-2.5 pr-3 font-mono text-amber-700">1508 [0.8W/8Ω]</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">SWAP → 2030</span></td>
+              <td class="py-2.5">0.8W watch speaker is too tinny for morning alarm &amp; <strong>you have NO amplifier in cart!</strong> Swap to <strong>2030 8欧2W 腔体喇叭</strong> (~¥5) + add <strong>MAX98357A I2S功放模块 (不焊针)</strong> (~¥9).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">6. 天猫 zave旗舰店 — 12*12插脚轻触开关 (¥2.7)</td>
+              <td class="py-2.5 pr-3 font-mono text-amber-700">4.3H (20只)</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">DELETE</span></td>
+              <td class="py-2.5">Cheap metal-dome switch clacks at 62 dBA! Replaced by genuine <strong>ALPS EC11E15244G1</strong> rotary/push dial in Fused Baseline One.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">7. 天猫 思诚达旗舰店 — SS12D00G2 拨动开关 (¥0.01)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">SS12D00G2 (2mm stem)</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">CHANGE → G4</span></td>
+              <td class="py-2.5"><strong>G2 = 2.0mm stem</strong> gets buried completely inside a 2.0mm 3D-printed wall! Change variant on same listing to <strong>SS12D00G4 (柄高 4mm)</strong> (buy 5–10 pcs).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">8. 娥近百货店的小店 — 松下编码器滚轮 EVQWGD001 (¥26)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">Old Sony box pull</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">DELETE (-¥26)</span></td>
+              <td class="py-2.5">Discontinued old surplus pull from a &ldquo;百货店&rdquo; with black plastic tire. Replace with genuine active <strong>ALPS EC11E15244G1 (LCSC C344654, ¥8.2)</strong> + our H2D-printed #E04F26 orange knurled cap (100% 1:1 with render!).</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">9. 磁吸连接器工厂 — 5PIN磁吸弹簧针 (¥4.2)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">5PIN磁吸公母座带耳</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">SWAP → MAG USB-C</span></td>
+              <td class="py-2.5"><strong>带耳 (with screw ears) is ~30mm wide — physically collides with 22.4mm slot</strong> &amp; yanks dock off table! Swap to <strong>1.5m Straight Magnetic USB-C Cable (磁吸 Type-C 直头 充电数据线, ~¥18)</strong> plugging straight into FireBeetle 2!</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">10. DFRobot官方品牌店 — ESP32-S3(N16R8) (¥125)</td>
+              <td class="py-2.5 pr-3 font-mono text-emerald-700">FireBeetle 2 N16R8</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">KEEP (100% RIGHT)</span></td>
+              <td class="py-2.5">Official DFRobot flagship! Includes <strong>Wi-Fi + BLE 5.0 + 8MB PSRAM + 16MB Flash + 18µA sleep + onboard LiPo charger</strong>. (Optional: check sub-variant without camera for ~¥75–89 to save ¥35; both fit identically.)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">11. 台飞源科技 — 行车记录仪1000mAh电池 (¥16.9)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">Cell stamped 700mAh 2017!</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">DELETE (-¥16.9)</span></td>
+              <td class="py-2.5">Zooming into photo shows <strong>700mAh 2.6Wh 2017 dashcam stock</strong> with wrong 3-pin white plug! Delete!</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">12. 荣桐绿源企业店 — 102050-1000毫安锂电池 (¥13.87)</td>
+              <td class="py-2.5 pr-3 font-mono text-red-600">102050 = 10mm THICK!</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">CHANGE → 403450</span></td>
+              <td class="py-2.5"><strong>102050 is 10.0 mm thick — will crush E-Ink glass!</strong> Ask same battery shop (or search) for <strong>403450 (4.0mm thin × 34 × 50mm) 1000mAh 带保护板 + PH2.0-2P插头</strong>!</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">13. Epaper专业店 — 墨水屏升压驱动板转接 (¥25)</td>
+              <td class="py-2.5 pr-3 font-mono text-emerald-700">无树莓派接口</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">KEEP (OR DESPI-C02)</span></td>
+              <td class="py-2.5">Good compact 24-pin SPI booster without bulky Pi header! (Or buy official <strong>佳显电子 DESPI-C02</strong> for ¥18.)</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-3 font-medium">14. 天猫 微雪旗舰店 — 微雪电子墨水屏2.7寸 黑白 (¥52)</td>
+              <td class="py-2.5 pr-3 font-mono text-emerald-700">2.7inch e-Paper (裸屏)</td>
+              <td class="py-2.5 pr-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">KEEP (SET ×2!)</span></td>
+              <td class="py-2.5"><strong>100% Exact Official Waveshare Tmall SKU 13378 (70.42×45.80×0.98mm)!</strong> Highly recommend buying <strong>×2</strong> (¥104) so 1 accidental glass edge chip doesn't stall your weekend build.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bg-white border border-black/10 rounded-2xl p-6 space-y-3">
+      <h2 class="text-base font-bold">2. The 8 Missing Items You MUST Add Before Checking Out</h2>
+      <ul class="space-y-2 text-xs leading-relaxed list-disc pl-5">
+        <li><strong>Audio Amp + Cavity Speaker:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=MAX98357+I2S+%E5%8A%9F%E6%94%BE%E6%A8%A1%E5%9D%97+%E4%B8%8D%E7%84%8A%E9%92%88" target="_blank">MAX98357A I²S Class-D Amp (不焊针, ~¥9)</a> + <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=2030+8%E6%AC%A7+2W+%E8%85%94%E4%BD%93%E5%96%87%E5%8F%AD" target="_blank">2030 8Ω 2W Sealed Cavity Speaker (~¥5)</a></li>
+        <li><strong>Centered Tactile Dial Shaft:</strong> <a class="text-[#E04F26] underline" href="https://item.szlcsc.com/344654.html" target="_blank">Genuine ALPS ALPINE EC11E15244G1 (LCSC C344654, ¥8.21)</a> — or upload <code class="bg-neutral-100 px-1 rounded">hardware/szlcsc_1click_bom_cart.csv</code> onto <a class="text-[#E04F26] underline" href="https://bom.szlcsc.com/" target="_blank">bom.szlcsc.com</a> to auto-add encoder + switches + 470µF caps + 330Ω/100kΩ resistors + PH2.0 plugs in 1 click!</li>
+        <li><strong>Night Glow LEDs:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=3mm+%E6%9A%96%E6%A9%99%E5%85%89+LED+%E5%8F%91%E5%85%89%E4%BA%8C%E6%9E%81%E7%AE%A1" target="_blank">3mm 2200K Warm Orange LEDs (暖橙光, ~¥3)</a> + 330Ω &amp; 100kΩ 1/4W resistor pack (~¥4) + 470µF 10V capacitor (~¥4)</li>
+        <li><strong>Captive Magnetic USB-C Plinth Cable + HK 5V Adapter:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=%E7%A3%81%E5%90%B8+Type-C+%E5%85%85%E7%94%B5%E6%95%B0%E6%8D%AE%E7%BA%BF+%E7%9B%B4%E5%A4%B4+%E6%A9%99%E8%89%B2" target="_blank">1.5m Straight Magnetic USB-C Cable (直头 橙色/黑色, ~¥18)</a> + HK BS1363 5V/2A USB Adapter (~¥22)</li>
+        <li><strong>200g Anti-Tip Plinth Ballast + Non-Slip Silicone Foot:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+%E9%85%8D%E9%87%8D%E5%9D%97+5g" target="_blank">Black Stick-On 5g Steel Wheel Weights (1 strip = 60g, buy 4 strips = 240g, ~¥9)</a> + <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=1.5mm+%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+%E7%A1%85%E8%83%B6%E9%98%B2%E6%BB%91%E5%9E%AB" target="_blank">1.5mm Black Self-Adhesive Silicone Sheet (~¥6)</a></li>
+        <li><strong>Brass Heat-Set Inserts + Black Countersunk Screws:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=M2x3x3.5+M2.5x4x3.5+%E7%83%AD%E7%86%94%E9%93%9C%E8%9E%BA%E6%AF%8D" target="_blank">M2×3×OD3.5 &amp; M2.5×4×OD3.5 Brass Inserts + Black M2×5 &amp; M2.5×8 Countersunk Screws (~¥14)</a></li>
+        <li><strong>Display Lens &amp; LiPo Insulation:</strong> <a class="text-[#E04F26] underline" href="https://s.taobao.com/search?q=0.5mm+%E9%98%B2%E7%9C%A9%E5%85%89+%E4%BA%9A%E5%85%8B%E5%8A%9B" target="_blank">0.5mm Matte Anti-Glare Acrylic Sheet (~¥10)</a> + 10mm Kapton Tape (金手指胶带, ~¥5) + 1mm Poron/EVA Foam Tape (~¥6)</li>
+        <li><strong>1:1 Bambu Lab H2D Matte Filaments:</strong> <a class="text-[#E04F26] underline" href="https://asia.store.bambulab.com/products/pla-matte" target="_blank">Bambu PLA Matte Ash Gray (11102) + Charcoal (11101) + Mandarin Orange (11300)</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

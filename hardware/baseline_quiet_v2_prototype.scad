@@ -22,17 +22,19 @@ WALL = 2.4;          // Perimeter wall thickness
 BASE_T = 2.6;        // Bottom plate thickness
 R_OUTER = 6.0;       // Outer corner radius
 
-// Exact 2.7" Raw E-Ink Panel (GDEY027T91: 70.42 x 45.80 x 0.98 mm) + H2D Clearance
+// Exact 2.7" Raw E-Ink Panel (Waveshare SKU 13378 / GDEY027T91: 70.42 x 45.80 x 0.98 mm; active 57.29 x 38.19 mm)
+// In 264x176 landscape orientation: Y borders are symmetric (3.805mm top/bottom); X borders are asymmetric (3.80mm non-FPC, 9.33mm FPC short edge)
 GLASS_W = 71.0;
 GLASS_H = 46.4;
-WIN_W = 57.6;        // 57.29mm active + 0.31mm
+WIN_W = 57.6;        // 57.29mm active + 0.31mm (optically centered at X = (W - WIN_W)/2 = 15.20..72.80mm)
 WIN_H = 38.5;        // 38.19mm active + 0.31mm
-FPC_CHIN = 7.5;      // Top FPC tail concealed behind upper bezel
-TOP_BORDER = 4.0;    // Margin from rear edge to top of E-Ink glass
+GLASS_Y_MARGIN = (GLASS_H - WIN_H) / 2; // 3.95mm symmetric top & bottom margin in landscape!
+GLASS_X0 = (W - WIN_W)/2 - 3.80 - 0.30; // 11.10mm..82.10mm (puts 9.33mm FPC ribbon on right toward center/rear driver bay, 3.5mm inside right wall!)
+TOP_BORDER = 5.5;    // Margin from rear edge to top of E-Ink glass (leaves room for dual top mic pinholes)
 
 // ALPS EC11 Dial (Lower-Right Deck in Sloped Coordinates: Y_local = -14.0mm behind front edge)
-// Glass ends at Y_local = -(L_SLOPE - TOP_BORDER) + GLASS_H = -76.75 + 46.4 = -30.35mm
-// Clearance from glass bottom (-30.35) to dial cap edge (-14.0 - 8.0 = -22.0) = 8.35 mm!
+// Glass ends at Y_local = -(L_SLOPE - TOP_BORDER) + GLASS_H = -75.25 + 46.4 = -28.85mm
+// Clearance from glass bottom (-28.85) to dial cap edge (-14.0 - 8.0 = -22.0) = 6.85 mm!
 DIAL_X = 70.0;
 DIAL_Y_LOCAL = -14.0;
 DIAL_WELL_D = 18.4;
@@ -108,17 +110,24 @@ module top_shell() {
         // Sloped Top-Face Cutouts (exact -ANGLE frame: Y_local = 0 at front -> -80.75 at rear)
         translate([0, D, H_FRONT])
             rotate([-ANGLE, 0, 0]) {
-                // 1. Active 2.7" E-Ink Window (through-cut: Y_local = -69.25 to -30.75)
-                translate([(W - WIN_W)/2, -(L_SLOPE - TOP_BORDER - FPC_CHIN), -8])
+                // 1. Active 2.7" E-Ink Window (symmetrically centered in X & Y) + 45-deg pillow-sightline bevel!
+                win_y0 = -(L_SLOPE - TOP_BORDER) + GLASS_Y_MARGIN;
+                translate([(W - WIN_W)/2, win_y0, -8])
                     cube([WIN_W, WIN_H, 14]);
+                hull() {
+                    translate([(W - WIN_W)/2 - 0.9, win_y0 - 0.9, 0.05])
+                        cube([WIN_W + 1.8, WIN_H + 1.8, 0.1]);
+                    translate([(W - WIN_W)/2, win_y0, -0.9])
+                        cube([WIN_W, WIN_H, 0.1]);
+                }
 
-                // 2. Open Underside Self-Aligning Glass Pocket (cuts -6.0..-1.2mm, leaving crisp 1.2mm front lip)
-                translate([(W - GLASS_W)/2, -(L_SLOPE - TOP_BORDER), -6.0])
-                    cube([GLASS_W, GLASS_H, 4.8]);
+                // 2. Open Underside Self-Aligning Glass Pocket (asymmetric X for landscape FPC; cuts -6.0..-1.1mm)
+                translate([GLASS_X0, -(L_SLOPE - TOP_BORDER), -6.0])
+                    cube([GLASS_W, GLASS_H, 4.9]);
 
-                // 3. Dual Top MEMS Mic Pinholes (Y_local = -75.25mm, centered over 11.5mm top bezel)
-                translate([W/2 - 14, -(L_SLOPE - 5.5), -8]) cylinder(d=1.2, h=14);
-                translate([W/2 + 14, -(L_SLOPE - 5.5), -8]) cylinder(d=1.2, h=14);
+                // 3. Dual Top MEMS Mic Pinholes (Y_local = -78.0mm on upper bezel strip)
+                translate([W/2 - 14, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
+                translate([W/2 + 14, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
 
                 // 4. Shallow 1.0mm Chamfered Dial Well + M7 EC11 Bushing Through-Hole
                 translate([DIAL_X, DIAL_Y_LOCAL, -DIAL_WELL_DEPTH]) cylinder(d=DIAL_WELL_D, h=6);

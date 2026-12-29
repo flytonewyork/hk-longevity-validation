@@ -1,0 +1,7 @@
+Designator,Comment / Part Name,Manufacturer Part Number,LCSC Part Number,Package,Quantity,Notes
+ENC1,ALPS 20-Detent Rotary Encoder w/ Push Switch (15mm 6mm D-Shaft),EC11E15244G1,C344654,Plugin-EC11,2,1 active + 1 spare (exact lower-right orange knob shaft)
+AMP_IC,I2S 3.2W Class-D Audio Amplifier IC (or buy pre-soldered breakout on Taobao),MAX98357AETE+T,C978950,TQFN-16,1,Reference IC for custom PCBA; buy MAX98357A breakout for weekend hand-wire
+C_BULK1,470uF 10V Low-ESR Solid/Electrolytic Bulk Capacitor (5V VBUS across SCD41 & Amp),EEFCX1A471R,,Plugin/SMD,4,Prevents SCD41 205mA + Wi-Fi TX brownout
+C_DEC,100nF 50V X7R Decoupling Ceramic Capacitor,CL21A104KBCNNNC,,Through-Hole / 0805,10,Local supply decoupling
+R_LED,220 Ohm 1% Current-Limiting Resistor for 3mm 2200K Amber Dial-Well LED,0805W8F2200T5E,,1/4W Axial,10,Soft 2200K amber night-light fade-in (~6mA)
+D_ESD,5V Bidirectional ESD Protection TVS Diode (USB-C VBUS),PESD5V0S1BA,,SOD-323,5,Bedside static discharge protection

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline One v1.0 — Fused 22° Bedside Deck &amp; Lift-Off Monolith Simulator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #f6f6f3; color: #141517; font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; }
+    .monolith-alu {
+      background: linear-gradient(158deg, #e7e9e5 0%, #cfd3ce 58%, #bec2bd 100%);
+      box-shadow: 0 20px 38px -12px rgba(0,0,0,0.36), inset 0 1px 1.5px rgba(255,255,255,0.92), inset 0 -2px 4px rgba(0,0,0,0.14);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+    }
+    .monolith-alu.lifted {
+      transform: translateY(-30px) scale(1.02);
+      box-shadow: 0 38px 62px -14px rgba(0,0,0,0.52), inset 0 1px 1.5px rgba(255,255,255,0.95);
+    }
+    .eink-flush {
+      background: linear-gradient(168deg, #f3f4ee 0%, #e9eae3 100%);
+      color: #141517;
+      box-shadow: inset 0 0 0 1px rgba(20, 21, 23, 0.14);
+      display: grid;
+      grid-template-rows: 24px 1fr 24px;
+      transition: background 240ms ease, box-shadow 240ms ease;
+    }
+    .eink-flush.amber-2nit {
+      background: linear-gradient(168deg, #f7dfb9 0%, #ecc58c 100%) !important;
+      box-shadow: 0 0 24px rgba(235, 148, 52, 0.38), inset 0 0 10px rgba(240, 150, 50, 0.28) !important;
+    }
+    .eink-partial { animation: partialBlink 150ms steps(2, end); }
+    @keyframes partialBlink { 0% { opacity: 0.78; } 100% { opacity: 1; } }
+    .dial-dish {
+      background: radial-gradient(circle at 50% 35%, #b8bcb6 0%, #cfd3ce 72%, #dcdfd9 100%);
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.22), 0 1px 0 rgba(255,255,255,0.75);
+    }
+    .orange-knurled-dial {
+      background: radial-gradient(circle at 38% 30%, #f36338 0%, #e04f26 68%, #bc3b16 100%);
+      box-shadow: 0 4px 9px rgba(135, 36, 10, 0.42), inset 0 1px 1.5px rgba(255,255,255,0.45);
+      border: 2px dashed rgba(120, 28, 6, 0.35);
+      transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orange-knurled-dial:active { transform: scale(0.95); }
+    .plinth-charcoal {
+      background: linear-gradient(180deg, #27292c 0%, #1a1b1d 70%, #121315 100%);
+      box-shadow: 0 22px 38px -12px rgba(0,0,0,0.48), inset 0 1px 1px rgba(255,255,255,0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 antialiased">
+  <div class="max-w-6xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/10">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E04F26]"></span>
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Baseline One v1.0 — Fused Single-SKU Flagship Simulator</h1>
+        </div>
+        <p class="text-xs text-neutral-600 mt-1">
+          1-MCU 80×104×15.8 mm Monolith (FireBeetle 2 ESP32-S3 + 2.7&quot; Raw E-Ink + Centered ALPS EC11 Dial + SCD41) on a 0-PCB 290g Passive Magnetic USB-C Plinth.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button id="btn-dock-toggle" type="button" class="px-3.5 py-1.5 rounded-full bg-[#E04F26] text-white font-semibold hover:opacity-90 cursor-pointer">
+          ↑ Lift Off Magnetic USB-C Plinth (2cm Whisper)
+        </button>
+        <button id="btn-travel" type="button" class="px-3 py-1.5 rounded-full bg-white border border-black/15 hover:border-[#E04F26] cursor-pointer">
+          ✈️ HKG→SIN Travel (46D)
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div id="nightstand-stage" class="lg:col-span-7 bg-white border border-black/10 rounded-2xl p-5 sm:p-6 flex flex-col items-center space-y-4 transition-colors duration-300">
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span>STATE: <strong id="state-badge">DOCKED (22° CONSOLE) · 01 BIOMARKER METER</strong></span>
+          <span id="usb-badge" class="px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 font-semibold">MAG USB-C: 5V LIVE · SCD41 ACTIVE</span>
+        </div>
+
+        <!-- FUSED HARDWARE: 80x104mm Monolith + Zero-Electronics Passive Plinth -->
+        <div class="pt-7 pb-2 flex flex-col items-center w-full max-w-[350px] select-none">
+          <div id="monolith-body" class="monolith-alu relative rounded-[20px] px-4 pt-3.5 pb-4 w-[274px] z-10">
+            <!-- Left Wall: 3x6 SCD41 CO2 Cross-Vent -->
+            <div class="absolute -left-[3px] bottom-10 flex flex-col gap-1 opacity-55" title="Isolated Left SCD41 CO2 Vent">
+              <span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span>
+            </div>
+
+            <!-- Right Wall: Upper Sub-Flush Braun ALARM Slide + Lower 4x8 Speaker Grille -->
+            <div class="absolute -right-[9px] top-8 flex flex-col items-center justify-between h-[180px]">
+              <button id="braun-alarm-slide" type="button" title="Upper-Right Sub-Flush Braun ALARM Slide Switch (SS-12D00G4)" class="w-2.5 h-8 rounded-r bg-[#8c908b] border border-black/30 flex flex-col items-center justify-between p-0.5 cursor-pointer">
+                <span id="alarm-orange-dot" class="w-1.5 h-1.5 rounded-full bg-[#E04F26]"></span>
+                <span id="alarm-knob-nub" class="w-2 h-3 rounded-sm bg-[#2c2e31] transition-transform"></span>
+              </button>
+              <div class="flex flex-col gap-1 opacity-50 pr-1.5" title="Right 4x8 Braun Speaker Grille">
+                <span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span>
+              </div>
+            </div>
+
+            <!-- Flush Bezel-Free 2.7" Monochrome B/W E-Ink (264x176 · 3:2) -->
+            <div id="eink-screen" class="eink-flush rounded-[5px] w-full aspect-[3/2] px-3 py-2">
+              <div id="eink-header" class="flex items-center justify-between text-[9.5px] font-mono border-b border-[#141517] pb-1"></div>
+              <div id="eink-body" class="flex flex-col justify-center overflow-hidden py-1"></div>
+              <div id="eink-footer" class="flex items-center justify-between text-[9px] font-mono border-t border-[#141517] pt-1"></div>
+            </div>
+
+            <!-- Pinky-Safe Centered Chin Mic Dimple + Ambidextrous Centered Recessed #E04F26 ALPS EC11 Knurled Dial -->
+            <div class="mt-3 flex flex-col items-center">
+              <div class="w-2 h-2 rounded-full bg-black/15 flex items-center justify-center mb-2" title="Pinky-Safe Chin Whisper Mic (Y = 41.5mm)">
+                <span class="w-1 h-1 rounded-full bg-[#18191b]"></span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button id="dial-ccw" type="button" title="Turn Dial Counter-Clockwise" class="w-7 h-7 rounded-full bg-black/5 hover:bg-[#E04F26] hover:text-white text-xs font-mono flex items-center justify-center cursor-pointer">↺</button>
+                <div class="dial-dish w-16 h-16 rounded-full flex items-center justify-center">
+                  <button id="orange-dial" type="button" title="Click: Stamp CLEAN ✓ | Turn: Cycle Bell Curves | Double-Click: 2200K Glow" class="orange-knurled-dial w-12 h-12 rounded-full cursor-pointer focus:outline-none"></button>
+                </div>
+                <button id="dial-cw" type="button" title="Turn Dial Clockwise" class="w-7 h-7 rounded-full bg-black/5 hover:bg-[#E04F26] hover:text-white text-xs font-mono flex items-center justify-center cursor-pointer">↻</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ZERO-ELECTRONICS 290g PASSIVE MAGNETIC USB-C PLINTH -->
+          <div id="pedestal-base" class="plinth-charcoal relative -mt-3.5 w-[304px] h-[58px] rounded-[16px] px-5 flex flex-col items-center justify-center z-0">
+            <!-- Captive Magnetic USB-C Plug (revealed on lift) -->
+            <div id="mag-usbc-plug" class="opacity-0 transition-opacity duration-200 -mt-5 mb-1 px-2.5 py-0.5 rounded-full bg-neutral-300 border border-neutral-500 text-[8px] font-mono text-neutral-900 font-bold shadow">
+              ⚡ CAPTIVE MAG USB-C
+            </div>
+            <!-- Front Thumb Push-Off Saddle Notch -->
+            <div class="w-10 h-1.5 rounded-b-full bg-white/10 mb-1" title="Thumb Push-Off Saddle (0 N Silent Lift)"></div>
+            <span class="text-[9px] font-mono text-white/40 tracking-wider">0-PCB PASSIVE PLINTH · 290G ANTI-TIP BALLAST</span>
+          </div>
+        </div>
+
+        <!-- Quick Controls -->
+        <div class="w-full flex flex-wrap items-center justify-center gap-1.5 pt-1">
+          <button id="q-stamp" type="button" class="px-3 py-1.5 text-xs font-mono font-semibold rounded-lg bg-[#E04F26] text-white cursor-pointer">● Click Orange Dial (Stamp Day)</button>
+          <button id="q-ccw" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-neutral-100 border border-black/10 cursor-pointer">↺ Turn Left</button>
+          <button id="q-cw" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-neutral-100 border border-black/10 cursor-pointer">↻ Turn Right</button>
+          <button id="q-light" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-neutral-100 border border-black/10 cursor-pointer">🕯 2200K Night Glow</button>
+          <button id="q-alarm" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-neutral-100 border border-black/10 cursor-pointer">⏰ Slide Alarm</button>
+        </div>
+
+        <!-- Spouse-Safe 2cm Whisper -->
+        <div class="w-full pt-3 border-t border-black/10 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono font-semibold text-[#E04F26]">🤫 LIFT &amp; HOLD DIAL (25 dBA WHISPER · 180s SCD41 BREATH HOLDOFF)</span>
+            <span class="text-[10px] font-mono text-neutral-500">Silent E-Ink Reply</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-whisper="Skipped rice & sake at Yardbird, took 4g EPA." class="whisper-chip text-[11px] px-2.5 py-1 rounded-lg bg-neutral-100 border border-black/10 hover:border-[#E04F26] cursor-pointer">
+              “Skipped rice &amp; sake at Yardbird, took 4g EPA.”
+            </button>
+            <button type="button" data-whisper="Two whiskies with client, skipped dessert." class="whisper-chip text-[11px] px-2.5 py-1 rounded-lg bg-neutral-100 border border-black/10 hover:border-[#E04F26] cursor-pointer">
+              “Two whiskies with client, skipped dessert.”
+            </button>
+          </div>
+          <form id="whisper-form" class="flex gap-2">
+            <input id="whisper-input" type="text" placeholder="Lift monolith &amp; whisper at 2 cm..." class="flex-1 min-w-0 px-3 py-1.5 text-xs rounded-lg bg-neutral-50 border border-black/15 focus:outline-none focus:border-[#E04F26]" />
+            <button type="submit" class="px-3.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-[#141517] text-white cursor-pointer">Whisper →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLS: Fused Architecture & Rams Economics -->
+      <div class="lg:col-span-5 bg-white border border-black/10 rounded-2xl p-5 space-y-4">
+        <div class="border-b border-black/10 pb-3">
+          <div class="text-[11px] font-mono text-neutral-500">SINGLE-SKU ANTI-LEDGER FLAGSHIP</div>
+          <div class="text-sm font-semibold mt-0.5">Fused 22° Bedside Deck + Lift-Off Monolith</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="p-2.5 rounded-xl bg-neutral-50 border border-black/10">
+            <div class="text-[10px] text-neutral-500">5TH-%ILE GRIP SHELL</div>
+            <div class="font-semibold mt-0.5">80×104×15.8 mm</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-neutral-50 border border-black/10">
+            <div class="text-[10px] text-neutral-500">1-BRAIN / 0-PCB BASE</div>
+            <div class="font-semibold mt-0.5">FireBeetle 2 S3</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-neutral-50 border border-black/10">
+            <div class="text-[10px] text-neutral-500">H2D PROTO / 30u CNC</div>
+            <div class="font-semibold mt-0.5">HK$615 / HK$1,139</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-neutral-50 border border-black/10">
+            <div class="text-[10px] text-neutral-500">10K MASS PROD COGS</div>
+            <div class="font-semibold mt-0.5">US$53.80 (HK$420)</div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-neutral-50 border border-black/10 space-y-2 text-xs">
+          <div class="flex items-center justify-between font-mono text-[10px]">
+            <span class="text-[#E04F26] font-semibold">ANCHOR AI · CLINICAL TELEMETRY</span>
+            <span id="co2-guard-badge" class="text-emerald-700">SCD41: 60s POLL</span>
+          </div>
+          <div id="ai-summary" class="leading-snug">Click centered orange ALPS dial (0.8s) to stamp CLEAN ✓, turn to inspect Bell Curves, or lift off Magnetic USB-C plinth to whisper.</div>
+          <div id="ai-controls" class="hidden pt-1.5 border-t border-black/10 flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <button id="ai-undo" type="button" class="px-2 py-0.5 rounded border border-black/15 bg-white cursor-pointer">↺ Undo</button>
+            <button data-override="CLEAN ✓" type="button" class="ai-override px-2 py-0.5 rounded border border-black/15 bg-white cursor-pointer">CLEAN ✓</button>
+            <button data-override="PARTIAL ~" type="button" class="ai-override px-2 py-0.5 rounded border border-black/15 bg-white cursor-pointer">PARTIAL ~</button>
+            <button data-override="OFF ×" type="button" class="ai-override px-2 py-0.5 rounded border border-black/15 bg-white cursor-pointer">OFF ×</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-black/10 space-y-1.5">
+          <div class="text-[10px] font-mono text-neutral-500">ANCHOR 90D LOG</div>
+          <div id="timeline-log" class="space-y-1.5 text-xs max-h-[190px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GOALS = [
+      { code: 'TG', name: 'TRIGLYCERIDES', unit: 'mmol/L', t0: 1.80, cur: 1.34, step: 0.02, goalLbl: '<1.0 GOAL', t0X: 196, curX: 132, draw: 'T1 DRAW JAN 10', day: 18, total: 90, stamped: false, stamp: null },
+      { code: 'ApoB', name: 'APOLIPOPROTEIN B', unit: 'g/L', t0: 1.22, cur: 0.84, step: 0.01, goalLbl: '<0.70 GOAL', t0X: 206, curX: 120, draw: 'T1 DRAW FEB 14', day: 42, total: 90, stamped: false, stamp: null },
+      { code: 'VAT', name: 'VISCERAL FAT (DEXA)', unit: 'g', t0: 680, cur: 515, step: 3, goalLbl: '<400g GOAL', t0X: 200, curX: 138, draw: 'DXA MAR 20', day: 64, total: 180, stamped: false, stamp: null }
+    ];
+    const STAMPS = ['CLEAN ✓', 'PARTIAL ~', 'OFF ×'];
+    const PAGES = ['home', 'clock', 'co2', 'goals'];
+    const PAGE_TITLES = { home: '01 BIOMARKER METER', clock: '02 BRAUN CLOCK', co2: '03 HK BEDROOM CO₂', goals: '04 SWITCH BIOMARKER', voice: 'ANCHOR WHISPER' };
+
+    const state = {
+      docked: true, travelMode: false, amberOn: false, page: 'home', goalIdx: 0,
+      alarmOn: true, alarmMins: 7 * 60 + 15, alarmTuneWindow: false, stampAdjustWindow: false,
+      co2: 680, dialAngle: 0, lastVoice: null,
+      logs: [
+        { tag: 'FUSED', text: 'Seated at 22° on 0-PCB 290g Magnetic USB-C plinth (196 N·mm anti-tip).' },
+        { tag: 'DR. HU', text: 'Baseline TG 1.80 mmol/L signed. 90-day target <1.0 mmol/L.' }
+      ]
+    };
+    let winTimer = null;
+
+    function fmtAlarm() {
+      if (!state.alarmOn) return 'OFF';
+      const m = ((state.alarmMins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+    function armWindow(kind) {
+      clearTimeout(winTimer);
+      state.stampAdjustWindow = (kind === 'stamp');
+      state.alarmTuneWindow = (kind === 'alarm');
+      winTimer = setTimeout(() => { state.stampAdjustWindow = false; state.alarmTuneWindow = false; render(); }, 4500);
+    }
+    function flashEink() {
+      const el = document.getElementById('eink-screen');
+      el.classList.remove('eink-partial'); void el.offsetWidth; el.classList.add('eink-partial');
+    }
+    function gaussY(x) { const z = (x - 138) / 42; return 43 - 33 * Math.exp(-0.5 * z * z); }
+    function renderBellSVG(g) {
+      let curve = 'M 6 43', opt = 'M 6 43';
+      for (let x = 6; x <= 254; x += 4) curve += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      for (let x = 6; x <= 90; x += 4) opt += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      opt += ' L 90 43 Z';
+      const yT0 = gaussY(g.t0X).toFixed(1), yCur = gaussY(g.curX).toFixed(1);
+      const fmt = (v) => g.unit === 'g' ? Math.round(v) : v.toFixed(2);
+      return `
+        <svg viewBox="0 0 260 56" class="w-full h-auto block mt-0.5">
+          <defs><pattern id="bh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="#141517" stroke-width="1" stroke-opacity="0.35"/></pattern></defs>
+          <path d="${opt}" fill="url(#bh)"/>
+          <line x1="90" y1="${gaussY(90).toFixed(1)}" x2="90" y2="43" stroke="#141517" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55"/>
+          <path d="${curve}" fill="none" stroke="#141517" stroke-width="1.5"/>
+          <line x1="4" y1="43" x2="256" y2="43" stroke="#141517" stroke-width="1.1"/>
+          <line x1="${g.t0X}" y1="${yT0}" x2="${g.t0X}" y2="43" stroke="#141517" stroke-width="1" stroke-dasharray="2 2" opacity="0.65"/>
+          <line x1="${g.curX}" y1="${yCur}" x2="${g.curX}" y2="43" stroke="#141517" stroke-width="2.1"/>
+          <circle cx="${g.curX}" cy="${yCur}" r="3.2" fill="#141517"/>
+          <text x="50" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.85">${g.goalLbl}</text>
+          <text x="${g.curX}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="8" font-weight="bold">${fmt(g.cur)}</text>
+          <text x="${g.t0X}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.72">T0 ${fmt(g.t0)}</text>
+        </svg>`;
+    }
+
+    function render() {
+      const g = GOALS[state.goalIdx];
+      const lifted = !state.docked || state.travelMode;
+      document.getElementById('monolith-body').classList.toggle('lifted', lifted);
+      document.getElementById('mag-usbc-plug').style.opacity = lifted ? '1' : '0';
+      document.getElementById('pedestal-base').style.opacity = state.travelMode ? '0.2' : '1';
+      document.getElementById('orange-dial').style.transform = `rotate(${state.dialAngle}deg)`;
+
+      const glow = state.amberOn || lifted;
+      document.getElementById('eink-screen').classList.toggle('amber-2nit', glow);
+      document.getElementById('nightstand-stage').style.background = glow ? '#1c1a17' : '';
+      document.getElementById('alarm-orange-dot').style.opacity = state.alarmOn ? '1' : '0.15';
+      document.getElementById('alarm-knob-nub').style.transform = state.alarmOn ? 'translateY(0)' : 'translateY(-10px)';
+      document.getElementById('btn-dock-toggle').textContent = lifted ? '↓ Snap Back Onto Magnetic USB-C Plinth' : '↑ Lift Off Magnetic USB-C Plinth (2cm Whisper)';
+
+      const prefix = state.travelMode ? 'TRAVEL (46D)' : (lifted ? 'LIFTED (VBUS=0V)' : 'DOCKED (22° CONSOLE)');
+      document.getElementById('state-badge').textContent = `${prefix} · ${PAGE_TITLES[state.page]}`;
+      const usbEl = document.getElementById('usb-badge');
+      const co2Guard = document.getElementById('co2-guard-badge');
+      if (lifted) {
+        usbEl.textContent = state.travelMode ? '403450 LIPO · 46D BATT' : 'VBUS 0V · WHISPER READY';
+        usbEl.className = 'px-2 py-0.5 rounded bg-[#E04F26]/15 text-[#E04F26] font-semibold';
+        co2Guard.textContent = 'SCD41: 180s BREATH HOLDOFF';
+      } else {
+        usbEl.textContent = 'MAG USB-C: 5V LIVE · SCD41 ACTIVE';
+        usbEl.className = 'px-2 py-0.5 rounded bg-emerald-600/15 text-emerald-700 font-semibold';
+        co2Guard.textContent = 'SCD41: 60s POLL';
+      }
+
+      const hdr = document.getElementById('eink-header'), body = document.getElementById('eink-body'), ftr = document.getElementById('eink-footer');
+      const co2Lbl = state.travelMode ? '46D BATT' : `CO2 ${state.co2} ppm`;
+      const fmtVal = g.unit === 'g' ? Math.round(g.cur) : g.cur.toFixed(2);
+
+      if (state.page === 'voice' && state.lastVoice) {
+        hdr.innerHTML = `<span>22:34 · SILENT REPLY</span><span>${g.stamp || 'LOGGED'}</span>`;
+        body.innerHTML = `<div class="text-[9.5px] opacity-70 truncate mb-1">“${state.lastVoice.heard}”</div><div class="text-[10.5px] font-medium leading-snug">${state.lastVoice.reply}</div>`;
+        ftr.innerHTML = `<strong>${g.name} · ${fmtVal}</strong><span>DAY ${g.day} / ${g.total}</span>`;
+      } else if (state.page === 'home') {
+        hdr.innerHTML = `<span>07:14 · HK 19°C</span><span>${co2Lbl}</span>`;
+        body.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-[8px] font-mono tracking-wider opacity-75 leading-none">${g.name}</div>
+              <div class="flex items-baseline gap-1 mt-0.5"><span class="text-2xl font-bold tracking-tight leading-none">${fmtVal}</span><span class="text-[9.5px] font-mono opacity-75">${g.unit}</span></div>
+            </div>
+            <span class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#141517] text-[#f3f4ee]">DAY ${g.day} / ${g.total}${g.stamped ? ' ' + g.stamp.split(' ')[1] : ''}</span>
+          </div>${renderBellSVG(g)}`;
+        ftr.innerHTML = `<strong>${g.draw}</strong><span>ALM ${fmtAlarm()}</span>`;
+      } else if (state.page === 'clock') {
+        hdr.innerHTML = `<span>BRAUN ALARM: ${state.alarmOn ? 'ON •' : 'OFF'}</span><span>${co2Lbl}</span>`;
+        body.innerHTML = `<div class="flex flex-col items-center justify-center"><div class="text-4xl font-bold font-mono leading-none">${lifted ? '22:34' : '07:14'}</div><div class="mt-2 text-[10px] font-mono px-2 py-0.5 rounded ${state.alarmOn ? 'bg-[#141517] text-[#f3f4ee] font-bold' : 'border border-[#141517]'}">WAKE ${fmtAlarm()}</div></div>`;
+        ftr.innerHTML = `<strong>${g.code} ${g.goalLbl}</strong><span>DAY ${g.day} / ${g.total}</span>`;
+      } else if (state.page === 'co2') {
+        hdr.innerHTML = `<span>SCD41 ISOLATED BAY</span><span>&lt;900 OPTIMAL</span>`;
+        body.innerHTML = `<div class="flex items-baseline justify-between"><span class="text-3xl font-bold leading-none">${state.co2} <span class="text-xs font-mono font-normal">ppm</span></span><span class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 border border-[#141517]">PEAK 1,420</span></div>
+          <div class="mt-2.5 flex items-end gap-1.5 h-8 border-b border-[#141517] pb-0.5"><div class="flex-1 border border-[#141517] h-2.5"></div><div class="flex-1 border border-[#141517] h-4"></div><div class="flex-1 bg-[#141517] h-6"></div><div class="flex-1 bg-[#141517] h-8"></div><div class="flex-1 bg-[#141517] h-7"></div><div class="flex-1 border border-[#141517] h-4"></div></div>`;
+        ftr.innerHTML = `<strong>CRACK DOOR 2CM</strong><span>180s BREATH GUARD</span>`;
+      } else if (state.page === 'goals') {
+        hdr.innerHTML = `<span>90D CLINICAL GOAL</span><span>CLICK = PIN</span>`;
+        body.innerHTML = `<div class="space-y-0.5">${GOALS.map((it, i) => `<div class="flex justify-between px-1.5 py-0.5 text-[10px] font-mono ${i === state.goalIdx ? 'bg-[#141517] text-[#f3f4ee] font-bold' : ''}"><span>${i === state.goalIdx ? '▸ ' : '  '}${it.code} · ${it.goalLbl}</span><span>D${it.day}/${it.total}</span></div>`).join('')}</div>`;
+        ftr.innerHTML = `<strong>CLICK DIAL TO PIN</strong><span>DR. HU SYNC</span>`;
+      }
+
+      document.getElementById('timeline-log').innerHTML = state.logs.slice(0, 6).map(l => `<div class="p-2 rounded-lg bg-neutral-50 border border-black/10 flex items-start gap-2"><span class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#141517] text-white">${l.tag}</span><div class="flex-1 leading-snug">${l.text}</div></div>`).join('');
+    }
+
+    function applyStamp(label) {
+      const g = GOALS[state.goalIdx];
+      if (!g.stamped) { g.day += 1; g.cur = Math.max(g.unit === 'g' ? 390 : 0.65, g.cur - g.step); g.curX = Math.max(78, g.curX - 4); }
+      g.stamped = true; g.stamp = label;
+      state.logs.unshift({ tag: label, text: `Day ${g.day}/${g.total} (${g.code}) → ${label}. Gaussian needle stepped toward ${g.goalLbl}.` });
+      document.getElementById('ai-controls').classList.remove('hidden');
+    }
+
+    function clickDial() {
+      if (state.page === 'voice' || state.page === 'goals') { state.page = 'home'; flashEink(); render(); return; }
+      if (!state.docked || state.travelMode) { runWhisper('Skipped rice & sake at Yardbird, took 4g EPA.'); return; }
+      state.page = 'home'; applyStamp('CLEAN ✓'); armWindow('stamp'); flashEink(); render();
+    }
+
+    function turnDial(dir) {
+      state.dialAngle += dir * 18;
+      const g = GOALS[state.goalIdx];
+      if (state.stampAdjustWindow && g.stamped) { g.stamp = STAMPS[(STAMPS.indexOf(g.stamp) + dir + STAMPS.length) % STAMPS.length]; armWindow('stamp'); }
+      else if (state.alarmTuneWindow || (state.page === 'clock' && state.alarmOn)) { state.alarmMins = ((state.alarmMins + dir * 5) % 1440 + 1440) % 1440; armWindow('alarm'); }
+      else if (state.page === 'goals') { state.goalIdx = (state.goalIdx + dir + GOALS.length) % GOALS.length; }
+      else { state.page = PAGES[((PAGES.indexOf(state.page) === -1 ? 0 : PAGES.indexOf(state.page)) + dir + PAGES.length) % PAGES.length]; }
+      flashEink(); render();
+    }
+
+    function runWhisper(text) {
+      if (state.docked && !state.travelMode) state.docked = false;
+      const autoStamp = (text.toLowerCase().includes('whisk') || text.toLowerCase().includes('drink')) ? 'PARTIAL ~' : 'CLEAN ✓';
+      const reply = autoStamp === 'PARTIAL ~' ? 'Logged 2 whiskies + zero dessert as PARTIAL ~. Hydrate 400 mL water.' : 'Clean execution. Hepatic VLDL blunted—snap back onto plinth to sleep.';
+      applyStamp(autoStamp); state.lastVoice = { heard: text, reply }; state.page = 'voice';
+      document.getElementById('ai-summary').textContent = `“${text}” → ${reply}`;
+      flashEink(); render();
+    }
+
+    document.getElementById('btn-dock-toggle').addEventListener('click', () => { state.travelMode = false; state.docked = !state.docked; if (state.docked && state.page === 'voice') state.page = 'home'; flashEink(); render(); });
+    document.getElementById('btn-travel').addEventListener('click', () => { state.travelMode = !state.travelMode; state.docked = !state.travelMode; flashEink(); render(); });
+    document.getElementById('orange-dial').addEventListener('click', clickDial);
+    document.getElementById('q-stamp').addEventListener('click', clickDial);
+    document.getElementById('dial-ccw').addEventListener('click', () => turnDial(-1));
+    document.getElementById('q-ccw').addEventListener('click', () => turnDial(-1));
+    document.getElementById('dial-cw').addEventListener('click', () => turnDial(1));
+    document.getElementById('q-cw').addEventListener('click', () => turnDial(1));
+    document.getElementById('q-light').addEventListener('click', () => { state.amberOn = !state.amberOn; render(); });
+    document.getElementById('braun-alarm-slide').addEventListener('click', () => { state.alarmOn = !state.alarmOn; if (state.alarmOn) armWindow('alarm'); flashEink(); render(); });
+    document.getElementById('q-alarm').addEventListener('click', () => { state.alarmOn = !state.alarmOn; if (state.alarmOn) armWindow('alarm'); flashEink(); render(); });
+    document.querySelectorAll('.whisper-chip').forEach(b => b.addEventListener('click', () => runWhisper(b.dataset.whisper)));
+    document.getElementById('whisper-form').addEventListener('submit', (e) => { e.preventDefault(); const i = document.getElementById('whisper-input'); if (i.value.trim()) { runWhisper(i.value.trim()); i.value = ''; } });
+    document.getElementById('ai-undo').addEventListener('click', () => { const g = GOALS[state.goalIdx]; if (g.stamped) { g.day -= 1; g.cur += g.step; g.curX += 4; g.stamped = false; g.stamp = null; state.page = 'home'; document.getElementById('ai-controls').classList.add('hidden'); flashEink(); render(); } });
+    document.querySelectorAll('.ai-override').forEach(b => b.addEventListener('click', () => { applyStamp(b.dataset.override); state.page = 'home'; flashEink(); render(); }));
+    render();
+  </script>
+</body>
+</html>

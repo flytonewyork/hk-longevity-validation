@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Baseline Slate v1.0 — Clean Braun/Apple Handset &amp; Pedestal Simulator</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slate-alu {
+      background: linear-gradient(160deg, #e7e9e5 0%, #cfd3ce 58%, #bec2bd 100%);
+      box-shadow:
+        0 20px 38px -12px rgba(0, 0, 0, 0.38),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.14);
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
+    }
+    .slate-alu.lifted {
+      transform: translateY(-24px) scale(1.02);
+      box-shadow:
+        0 36px 60px -14px rgba(0, 0, 0, 0.52),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.95);
+    }
+    .eink-flush {
+      background: linear-gradient(168deg, #f3f4ee 0%, #e9eae3 100%);
+      color: #141517;
+      box-shadow: inset 0 0 0 1px rgba(20, 21, 23, 0.14);
+      display: grid;
+      grid-template-rows: 24px 1fr 24px;
+      transition: background 240ms ease, box-shadow 240ms ease;
+    }
+    .eink-flush.amber-2nit {
+      background: linear-gradient(168deg, #f7dfb9 0%, #ecc58c 100%) !important;
+      box-shadow: 0 0 24px rgba(235, 148, 52, 0.38), inset 0 0 10px rgba(240, 150, 50, 0.28) !important;
+    }
+    .eink-partial {
+      animation: partialBlink 150ms steps(2, end);
+    }
+    @keyframes partialBlink {
+      0% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+    .pedestal-charcoal {
+      background: linear-gradient(180deg, #26282b 0%, #1a1b1d 70%, #131416 100%);
+      box-shadow:
+        0 22px 38px -12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+    .orange-bar-key {
+      background: linear-gradient(180deg, #ee5c32 0%, #e04f26 65%, #c23d17 100%);
+      box-shadow: 0 3px 7px rgba(156, 45, 14, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+      transition: transform 100ms ease;
+    }
+    .orange-bar-key:active {
+      transform: translateY(1.5px) scale(0.97);
+    }
+    .edge-wheel {
+      background: repeating-linear-gradient(180deg, #8e928d 0px, #8e928d 2px, #cfd3ce 2px, #cfd3ce 4px);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-4 sm:p-6">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#E04F26]"></span>
+          <h1 class="text-lg sm:text-xl font-semibold tracking-tight">Baseline Slate v1.0 — Clean Braun/Apple Handset &amp; Pedestal</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          Pure 1-bit 2.7&quot; (264×176 GDEY027T91) E-Ink · Single Braun grotesque/mono typography · Lift-to-whisper handset (46-day battery) on 5-pin magnetic pogo SCD41 pedestal.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+        <button id="btn-dock-toggle" type="button" class="px-3 py-1.5 rounded-full bg-[#E04F26] text-white font-semibold hover:opacity-90 cursor-pointer">
+          ↑ Lift Slate Off Pedestal (11pm Whisper)
+        </button>
+        <button id="btn-ear-toggle" type="button" class="px-2.5 py-1.5 rounded-full bg-[var(--card)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">
+          👂 At Ear: <strong id="ear-state">NO (SILENT)</strong>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT 7 COLS: Hardware Stage -->
+      <div id="nightstand-stage" class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-6 flex flex-col items-center space-y-4 transition-colors duration-300">
+
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+          <span>STATE: <strong id="state-badge">DOCKED · 01 BIOMARKER METER</strong></span>
+          <div class="flex items-center gap-2">
+            <span id="pogo-badge" class="px-2 py-0.5 rounded bg-[#12805C]/15 text-[#12805C]">5-PIN POGO: 5V + SCD41 LIVE</span>
+            <button id="btn-travel" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">✈️ HKG→SIN (46D)</button>
+          </div>
+        </div>
+
+        <!-- HARDWARE: Slate + Pedestal -->
+        <div class="pt-6 pb-2 flex flex-col items-center w-full max-w-[360px] select-none">
+
+          <div id="slate-body" class="slate-alu relative rounded-[20px] px-4 pt-3 pb-3.5 w-[284px] z-10">
+            <!-- Right Edge Controls: Braun ALARM Slide (upper) + Knurled Wheel (lower chin band, below glass!) -->
+            <div class="absolute -right-[13px] top-12 flex flex-col items-center justify-between h-[156px]">
+              <button
+                id="braun-alarm-slide"
+                type="button"
+                title="Physical Braun 2-Position ALARM Slide Switch"
+                class="w-3.5 h-8 rounded-r-md bg-[#b6bab4] border border-black/25 flex flex-col items-center justify-between p-0.5 cursor-pointer"
+              >
+                <span id="alarm-orange-dot" class="w-2 h-2 rounded-full bg-[#E04F26]"></span>
+                <span id="alarm-knob-nub" class="w-2.5 h-3.5 rounded-sm bg-[#55595e] transition-transform"></span>
+              </button>
+
+              <div class="flex flex-col items-center">
+                <button id="wheel-up" type="button" title="Roll Up" class="w-3.5 h-4 rounded-tr-md bg-[#b6bab4] border border-b-0 border-black/25 text-[8px] flex items-center justify-center cursor-pointer hover:bg-[#E04F26] hover:text-white">▲</button>
+                <button id="wheel-click" type="button" title="Click Edge Wheel (2200K Amber Glow)" class="edge-wheel w-3.5 h-8 border-x border-black/25 cursor-pointer"></button>
+                <button id="wheel-down" type="button" title="Roll Down" class="w-3.5 h-4 rounded-br-md bg-[#b6bab4] border border-t-0 border-black/25 text-[8px] flex items-center justify-center cursor-pointer hover:bg-[#E04F26] hover:text-white">▼</button>
+              </div>
+            </div>
+
+            <!-- Top Bezel: Earpiece + Proximity -->
+            <div class="flex items-center justify-center gap-2.5 mb-2.5">
+              <div class="w-12 h-1 rounded-full bg-[#35383c]/75"></div>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#18191b]"></span>
+            </div>
+
+            <!-- Flush Zero-Bezel 2.7" Monochrome B/W E-Ink (264x176 · 3:2 · Pixel-Locked 3-Row Grid) -->
+            <div id="eink-screen" class="eink-flush rounded-[5px] w-full aspect-[3/2] px-3 py-2">
+              <div id="eink-header" class="flex items-center justify-between text-[9.5px] font-mono border-b border-[#141517] pb-1"></div>
+              <div id="eink-body" class="flex flex-col justify-center overflow-hidden py-1"></div>
+              <div id="eink-footer" class="flex items-center justify-between text-[9px] font-mono border-t border-[#141517] pt-1"></div>
+            </div>
+
+            <!-- Chin: Whisper Mic + Single Orange Bar Key -->
+            <div class="mt-3.5 flex items-center justify-between px-0.5">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#1d1f22]"></span>
+                <span id="chin-hint" class="text-[8.5px] font-mono text-[#52565b]">Baseline</span>
+              </div>
+              <button
+                id="orange-key"
+                type="button"
+                aria-label="Sculpted Vermilion Tactile Bar Key"
+                class="orange-bar-key w-14 h-5 rounded-full cursor-pointer focus:outline-none"
+              ></button>
+            </div>
+
+            <!-- 5 Flush Gold Contact Pads -->
+            <div id="slate-pogo-pads" class="opacity-0 transition-opacity duration-200 flex items-center justify-center gap-1.5 mt-2">
+              <span class="w-1.5 h-1 rounded-full bg-[#d4af37]"></span>
+              <span class="w-1.5 h-1 rounded-full bg-[#d4af37]"></span>
+              <span class="w-1.5 h-1 rounded-full bg-[#d4af37]"></span>
+              <span class="w-1.5 h-1 rounded-full bg-[#d4af37]"></span>
+              <span class="w-1.5 h-1 rounded-full bg-[#d4af37]"></span>
+            </div>
+          </div>
+
+          <!-- MATTE #1A1B1D PEDESTAL -->
+          <div id="pedestal-base" class="pedestal-charcoal relative -mt-3 w-[316px] h-[64px] rounded-[16px] px-5 flex items-center justify-between z-0">
+            <div class="mx-auto flex flex-col items-center">
+              <div id="base-pogo-pins" class="opacity-0 transition-opacity duration-200 flex items-center gap-1.5 mb-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e5c158]"></span>
+                <span class="w-1 h-1 rounded-full bg-[#e5c158]"></span>
+                <span class="w-1 h-1 rounded-full bg-[#e5c158]"></span>
+                <span class="w-1 h-1 rounded-full bg-[#e5c158]"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e5c158]"></span>
+              </div>
+              <span class="text-[9px] font-mono text-white/35 tracking-wider">SCD41 COOL BASE · 150G BALLAST</span>
+            </div>
+            <div class="grid grid-cols-4 gap-0.5 opacity-45">
+              <span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span>
+              <span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span><span class="w-1 h-1 rounded-full bg-black"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="w-full flex flex-wrap items-center justify-center gap-1.5 pt-1">
+          <button id="q-stamp" type="button" class="px-3 py-1.5 text-xs font-mono font-semibold rounded-lg bg-[#E04F26] text-white cursor-pointer">● Press Orange Key</button>
+          <button id="q-wheel-up" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">▲ Roll Up</button>
+          <button id="q-wheel-dn" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">▼ Roll Down</button>
+          <button id="q-light" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">🕯 Wheel Click (2200K)</button>
+          <button id="q-alarm" type="button" class="px-2.5 py-1.5 text-xs font-mono rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">⏰ Slide Alarm</button>
+        </div>
+
+        <!-- Whisper Input -->
+        <div class="w-full pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-mono font-semibold text-[#E04F26]">🤫 25–35 dBA LIP-CLOSE WHISPER → AUTO-STAMP &amp; ANCHOR MEMORY</span>
+            <span class="text-[10px] font-mono text-[var(--muted-foreground)]">+28 dB SNR @ 2 cm</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" data-whisper="Skipped rice & sake at Yardbird, took 4g EPA." class="whisper-chip text-[11px] px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">
+              “Skipped rice &amp; sake at Yardbird, took 4g EPA.”
+            </button>
+            <button type="button" data-whisper="Two whiskies with client, skipped dessert." class="whisper-chip text-[11px] px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] hover:border-[#E04F26] cursor-pointer">
+              “Two whiskies with client, skipped dessert.”
+            </button>
+          </div>
+          <form id="whisper-form" class="flex gap-2">
+            <input id="whisper-input" type="text" placeholder="Lift slate &amp; whisper anything at 25 dBA..." class="flex-1 min-w-0 px-3 py-1.5 text-xs rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[#E04F26]" />
+            <button type="submit" class="px-3.5 py-1.5 text-xs font-mono font-semibold rounded-lg bg-[#141517] text-white cursor-pointer">Whisper →</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- RIGHT 5 COLS: H2D Printable Store-Bought Spec Summary -->
+      <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+        <div class="border-b border-[var(--border)] pb-3">
+          <div class="text-[11px] font-mono text-[var(--muted-foreground)]">BAMBU LAB H2D · STORE-BOUGHT TAOBAO FIT</div>
+          <div class="text-sm font-semibold mt-0.5">Clean Braun Bell-Curve Biomarker Meter</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-mono">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)]">SLATE H2D SHELL</div>
+            <div class="font-semibold mt-0.5">88×104×10.8 mm</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)]">REAL E-INK</div>
+            <div class="font-semibold mt-0.5">2.7&quot; GDEY027T91</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)]">LOW-Iq MCU</div>
+            <div class="font-semibold mt-0.5">FireBeetle 2 S3</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-[10px] text-[var(--muted-foreground)]">BATTERY (403450)</div>
+            <div class="font-semibold mt-0.5">1000mAh · 46 Days</div>
+          </div>
+        </div>
+
+        <div id="ai-action-card" class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2 text-xs">
+          <div class="flex items-center justify-between font-mono text-[10px]">
+            <span class="text-[#E04F26] font-semibold">ANCHOR AI · AGENCY</span>
+            <span id="ai-phase" class="text-[var(--muted-foreground)]">READY</span>
+          </div>
+          <div id="ai-summary" class="leading-snug">Press Orange bar key to stamp CLEAN ✓, or lift to whisper at 2 cm.</div>
+          <div id="ai-controls" class="hidden pt-1.5 border-t border-[var(--border)] flex flex-wrap gap-1.5 font-mono text-[10px]">
+            <button id="ai-undo" type="button" class="px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer">↺ Undo</button>
+            <button data-override="CLEAN ✓" type="button" class="ai-override px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer">CLEAN ✓</button>
+            <button data-override="PARTIAL ~" type="button" class="ai-override px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer">PARTIAL ~</button>
+            <button data-override="OFF ×" type="button" class="ai-override px-2 py-0.5 rounded border border-[var(--border)] cursor-pointer">OFF ×</button>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-[var(--border)] space-y-1.5">
+          <div class="text-[10px] font-mono text-[var(--muted-foreground)]">ANCHOR 90D TIMELINE</div>
+          <div id="timeline-log" class="space-y-1.5 text-xs max-h-[180px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const GOALS = [
+      { code: 'TG', name: 'TRIGLYCERIDES', unit: 'mmol/L', t0: 1.80, cur: 1.34, step: 0.02, goalLbl: '<1.0 GOAL', t0X: 196, curX: 132, draw: 'T1 DRAW JAN 10', day: 18, total: 90, stamped: false, stamp: null },
+      { code: 'ApoB', name: 'APOLIPOPROTEIN B', unit: 'g/L', t0: 1.22, cur: 0.84, step: 0.01, goalLbl: '<0.70 GOAL', t0X: 206, curX: 120, draw: 'T1 DRAW FEB 14', day: 42, total: 90, stamped: false, stamp: null },
+      { code: 'VAT', name: 'VISCERAL FAT (DEXA)', unit: 'g', t0: 680, cur: 515, step: 3, goalLbl: '<400g GOAL', t0X: 200, curX: 138, draw: 'DXA MAR 20', day: 64, total: 180, stamped: false, stamp: null }
+    ];
+    const STAMPS = ['CLEAN ✓', 'PARTIAL ~', 'OFF ×'];
+    const PAGES = ['home', 'clock', 'co2', 'goals'];
+
+    const state = {
+      docked: true,
+      travelMode: false,
+      atEar: false,
+      amberOn: false,
+      page: 'home',
+      goalIdx: 0,
+      alarmOn: true,
+      alarmMins: 7 * 60 + 15,
+      alarmTuneWindow: false,
+      stampAdjustWindow: false,
+      co2: 680,
+      offlineQueue: 0,
+      lastVoice: null,
+      logs: [
+        { ts: '22:30', tag: 'DOCKED', text: 'Seated in 22° backrest. 5-pin magnetic pogo live (5V + SCD41 680 ppm).' },
+        { ts: 'T0', tag: 'DR. HU', text: 'KingMed HK baseline TG 1.80 mmol/L signed. Target <1.0 mmol/L.' }
+      ]
+    };
+    let windowTimer = null;
+
+    function fmtAlarm() {
+      if (!state.alarmOn) return 'OFF';
+      const m = ((state.alarmMins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    }
+    function nowTs() { return new Date().toTimeString().slice(0, 5); }
+    function armWindow(kind) {
+      clearTimeout(windowTimer);
+      state.stampAdjustWindow = (kind === 'stamp');
+      state.alarmTuneWindow = (kind === 'alarm');
+      windowTimer = setTimeout(() => { state.stampAdjustWindow = false; state.alarmTuneWindow = false; render(); }, 4500);
+    }
+    function flashEink() {
+      const el = document.getElementById('eink-screen');
+      el.classList.remove('eink-partial'); void el.offsetWidth; el.classList.add('eink-partial');
+    }
+
+    function gaussY(x) {
+      const z = (x - 138) / 42;
+      return 43 - 33 * Math.exp(-0.5 * z * z);
+    }
+
+    function renderBellMeterSVG(g) {
+      let curve = 'M 6 43';
+      for (let x = 6; x <= 254; x += 4) curve += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      let optArea = 'M 6 43';
+      for (let x = 6; x <= 90; x += 4) optArea += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      optArea += ' L 90 43 Z';
+
+      const yT0 = gaussY(g.t0X).toFixed(1);
+      const yCur = gaussY(g.curX).toFixed(1);
+      const fmt = (v) => g.unit === 'g' ? Math.round(v) : v.toFixed(2);
+
+      return `
+        <svg viewBox="0 0 260 56" class="w-full h-auto block mt-0.5">
+          <defs>
+            <pattern id="braunHatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="4" stroke="#141517" stroke-width="1" stroke-opacity="0.35" />
+            </pattern>
+          </defs>
+          <path d="${optArea}" fill="url(#braunHatch)" />
+          <line x1="90" y1="${gaussY(90).toFixed(1)}" x2="90" y2="43" stroke="#141517" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55" />
+
+          <path d="${curve}" fill="none" stroke="#141517" stroke-width="1.5" />
+          <line x1="4" y1="43" x2="256" y2="43" stroke="#141517" stroke-width="1.1" />
+
+          <line x1="${g.t0X}" y1="${yT0}" x2="${g.t0X}" y2="43" stroke="#141517" stroke-width="1" stroke-dasharray="2 2" opacity="0.65" />
+          <line x1="${g.curX}" y1="${yCur}" x2="${g.curX}" y2="43" stroke="#141517" stroke-width="2.1" />
+          <circle cx="${g.curX}" cy="${yCur}" r="3.2" fill="#141517" />
+
+          <text x="50" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.85">${g.goalLbl}</text>
+          <text x="${g.curX}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="8" font-weight="bold">${fmt(g.cur)}</text>
+          <text x="${g.t0X}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.72">T0 ${fmt(g.t0)}</text>
+        </svg>
+      `;
+    }
+
+    const PAGE_TITLES = {
+      home: '01 BIOMARKER METER',
+      clock: '02 BRAUN CLOCK',
+      co2: '03 HK BEDROOM CO₂',
+      goals: '04 90D CLINICAL GOALS',
+      voice: 'ANCHOR WHISPER'
+    };
+
+    function render() {
+      const g = GOALS[state.goalIdx];
+      const lifted = !state.docked || state.travelMode;
+      document.getElementById('slate-body').classList.toggle('lifted', lifted);
+      document.getElementById('slate-pogo-pads').style.opacity = lifted ? '1' : '0';
+      document.getElementById('base-pogo-pins').style.opacity = lifted ? '1' : '0';
+      document.getElementById('pedestal-base').style.opacity = state.travelMode ? '0.22' : '1';
+
+      const stateEl = document.getElementById('state-badge');
+      const pogoEl = document.getElementById('pogo-badge');
+      const modePrefix = state.travelMode ? 'TRAVEL (46D)' : (lifted ? 'LIFTED (2CM WHISPER)' : 'DOCKED');
+      stateEl.textContent = `${modePrefix} · ${PAGE_TITLES[state.page] || '01 BIOMARKER METER'}`;
+      if (lifted) {
+        pogoEl.textContent = state.travelMode ? 'UNPLUGGED · 46D BATT' : '5-PIN POGO: 0.0V DEAD-FRONT';
+        pogoEl.className = 'px-2 py-0.5 rounded bg-[#E04F26]/15 text-[#E04F26]';
+      } else {
+        pogoEl.textContent = '5-PIN POGO: 5V + SCD41 LIVE';
+        pogoEl.className = 'px-2 py-0.5 rounded bg-[#12805C]/15 text-[#12805C]';
+      }
+
+      const glow = state.amberOn || lifted;
+      document.getElementById('eink-screen').classList.toggle('amber-2nit', glow);
+      document.getElementById('nightstand-stage').style.background = glow ? '#181715' : '';
+      document.getElementById('alarm-orange-dot').style.opacity = state.alarmOn ? '1' : '0.12';
+      document.getElementById('alarm-knob-nub').style.transform = state.alarmOn ? 'translateY(0)' : 'translateY(-10px)';
+      document.getElementById('btn-dock-toggle').textContent = lifted ? '↓ Drop Onto Magnetic Pedestal' : '↑ Lift Slate Off Pedestal (11pm Whisper)';
+      document.getElementById('ear-state').textContent = state.atEar ? 'YES (<25dBA EAR)' : 'NO (SILENT)';
+
+      const hdr = document.getElementById('eink-header');
+      const body = document.getElementById('eink-body');
+      const ftr = document.getElementById('eink-footer');
+      const co2Label = state.travelMode ? '46D BATT' : `CO₂ ${state.co2} ppm`;
+      const fmtVal = g.unit === 'g' ? Math.round(g.cur) : g.cur.toFixed(2);
+
+      if (state.page === 'voice' && state.lastVoice) {
+        hdr.innerHTML = `<span>22:34 · ${state.atEar ? 'EARPIECE' : 'SILENT'}</span><span>${g.stamp || 'LOGGED'}</span>`;
+        body.innerHTML = `
+          <div class="text-[9.5px] opacity-70 truncate mb-1">“${state.lastVoice.heard}”</div>
+          <div class="text-[10.5px] font-medium leading-snug">${state.lastVoice.reply}</div>
+        `;
+        ftr.innerHTML = `<strong>${g.name} · ${fmtVal}</strong><span>DAY ${g.day}/${g.total}</span>`;
+      } else if (state.page === 'home') {
+        hdr.innerHTML = `<span>07:14 · HK 19°C</span><span>${co2Label}</span>`;
+        body.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="text-[8px] font-mono tracking-wider opacity-70 leading-none">${g.name}</div>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span class="text-2xl font-bold tracking-tight leading-none">${fmtVal}</span>
+                <span class="text-[9.5px] font-mono opacity-75">${g.unit}</span>
+              </div>
+            </div>
+            <span class="text-[9.5px] font-mono font-bold ${g.stamped ? 'px-1.5 py-0.5 rounded bg-[#141517] text-[#f3f4ee]' : 'opacity-80'}">
+              DAY ${g.day} / ${g.total}${g.stamped ? ' · ' + g.stamp.split(' ')[1] : ''}
+            </span>
+          </div>
+          ${renderBellMeterSVG(g)}
+        `;
+        ftr.innerHTML = `<strong>${g.draw}</strong><span>ALM ${fmtAlarm()}</span>`;
+      } else if (state.page === 'clock') {
+        hdr.innerHTML = `<span>BRAUN ALARM: ${state.alarmOn ? 'ON •' : 'OFF'}</span><span>${co2Label}</span>`;
+        body.innerHTML = `
+          <div class="flex flex-col items-center justify-center">
+            <div class="text-4xl font-bold font-mono leading-none">${lifted ? '22:34' : '07:14'}</div>
+            <div class="mt-2 text-[10px] font-mono px-2 py-0.5 rounded ${state.alarmOn ? 'bg-[#141517] text-[#f3f4ee] font-bold' : 'border border-[#141517]'}">WAKE ${fmtAlarm()}</div>
+          </div>
+        `;
+        ftr.innerHTML = `<strong>${g.code} ${g.goalLbl}</strong><span>DAY ${g.day} / ${g.total}</span>`;
+      } else if (state.page === 'co2') {
+        hdr.innerHTML = `<span>SCD41 COOL BASE</span><span>0.0°C DRIFT</span>`;
+        body.innerHTML = `
+          <div class="flex items-baseline justify-between">
+            <span class="text-3xl font-bold leading-none">${state.co2} <span class="text-xs font-mono font-normal">ppm</span></span>
+            <span class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 border border-[#141517]">PEAK 1,420</span>
+          </div>
+          <div class="mt-2.5 flex items-end gap-1.5 h-8 border-b border-[#141517] pb-0.5">
+            <div class="flex-1 border border-[#141517] h-2.5"></div>
+            <div class="flex-1 border border-[#141517] h-4"></div>
+            <div class="flex-1 bg-[#141517] h-6"></div>
+            <div class="flex-1 bg-[#141517] h-8"></div>
+            <div class="flex-1 bg-[#141517] h-7"></div>
+            <div class="flex-1 border border-[#141517] h-4"></div>
+          </div>
+        `;
+        ftr.innerHTML = `<strong>CRACK DOOR 2CM</strong><span>&lt;900 OPTIMAL</span>`;
+      } else if (state.page === 'goals') {
+        hdr.innerHTML = `<span>90D CLINICAL GOAL</span><span>PIN ACTIVE</span>`;
+        body.innerHTML = `<div class="space-y-0.5">${GOALS.map((it, i) => `
+          <div class="flex justify-between px-1.5 py-0.5 text-[10px] font-mono ${i === state.goalIdx ? 'bg-[#141517] text-[#f3f4ee] font-bold' : ''}">
+            <span>${i === state.goalIdx ? '▸ ' : '  '}${it.code} · ${it.goalLbl}</span><span>D${it.day}/${it.total}</span>
+          </div>
+        `).join('')}</div>`;
+        ftr.innerHTML = `<strong>ORANGE KEY = PIN</strong><span>DR. HU SYNC</span>`;
+      }
+
+      document.getElementById('timeline-log').innerHTML = state.logs.slice(0, 6).map(l => `
+        <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--border)] flex items-start gap-2">
+          <span class="shrink-0 text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#141517] text-white">${l.tag}</span>
+          <div class="flex-1"><div class="leading-snug">${l.text}</div></div>
+        </div>
+      `).join('');
+    }
+
+    function applyStamp(label) {
+      const g = GOALS[state.goalIdx];
+      if (!g.stamped) {
+        g.day += 1;
+        g.cur = Math.max(g.unit === 'g' ? 390 : 0.65, g.cur - g.step);
+        g.curX = Math.max(78, g.curX - 4);
+      }
+      g.stamped = true; g.stamp = label;
+      state.logs.unshift({ ts: nowTs(), tag: label, text: `Day ${g.day}/${g.total} (${g.code}) → ${label}. Bell-curve needle moved left.` });
+      document.getElementById('ai-controls').classList.remove('hidden');
+    }
+
+    function pressOrange() {
+      if (state.page === 'voice' || state.page === 'goals') { state.page = 'home'; flashEink(); render(); return; }
+      if (!state.docked || state.travelMode) { runWhisper('Skipped rice & sake at Yardbird, took 4g EPA.'); return; }
+      state.page = 'home';
+      applyStamp('CLEAN ✓');
+      armWindow('stamp');
+      flashEink(); render();
+    }
+
+    function rollWheel(dir) {
+      const g = GOALS[state.goalIdx];
+      if (state.stampAdjustWindow && g.stamped) {
+        g.stamp = STAMPS[(STAMPS.indexOf(g.stamp) + dir + STAMPS.length) % STAMPS.length];
+        armWindow('stamp');
+      } else if (state.alarmTuneWindow || (state.page === 'clock' && state.alarmOn)) {
+        state.alarmMins = ((state.alarmMins + dir * 5) % 1440 + 1440) % 1440;
+        armWindow('alarm');
+      } else if (state.page === 'goals') {
+        state.goalIdx = (state.goalIdx + dir + GOALS.length) % GOALS.length;
+      } else {
+        state.page = PAGES[((PAGES.indexOf(state.page) === -1 ? 0 : PAGES.indexOf(state.page)) + dir + PAGES.length) % PAGES.length];
+      }
+      flashEink(); render();
+    }
+
+    function runWhisper(text) {
+      if (state.docked && !state.travelMode) state.docked = false;
+      const lower = text.toLowerCase();
+      const autoStamp = (lower.includes('whisk') || lower.includes('drink')) ? 'PARTIAL ~' : 'CLEAN ✓';
+      const reply = autoStamp === 'PARTIAL ~'
+        ? 'Logged 2 whiskies + zero dessert as PARTIAL ~. Hydrate 400 mL water.'
+        : 'Clean execution. Hepatic VLDL blunted—drop back onto pedestal to sleep.';
+      applyStamp(autoStamp);
+      state.lastVoice = { heard: text, reply };
+      state.page = 'voice';
+      document.getElementById('ai-summary').textContent = `“${text}” → ${reply}`;
+      flashEink(); render();
+    }
+
+    document.getElementById('btn-dock-toggle').addEventListener('click', () => { state.travelMode = false; state.docked = !state.docked; if (state.docked && state.page === 'voice') state.page = 'home'; flashEink(); render(); });
+    document.getElementById('btn-travel').addEventListener('click', () => { state.travelMode = !state.travelMode; state.docked = !state.travelMode; flashEink(); render(); });
+    document.getElementById('btn-ear-toggle').addEventListener('click', () => { state.atEar = !state.atEar; render(); });
+    document.getElementById('orange-key').addEventListener('click', pressOrange);
+    document.getElementById('q-stamp').addEventListener('click', pressOrange);
+    document.getElementById('wheel-up').addEventListener('click', () => rollWheel(-1));
+    document.getElementById('q-wheel-up').addEventListener('click', () => rollWheel(-1));
+    document.getElementById('wheel-down').addEventListener('click', () => rollWheel(1));
+    document.getElementById('q-wheel-dn').addEventListener('click', () => rollWheel(1));
+    document.getElementById('wheel-click').addEventListener('click', () => { state.amberOn = !state.amberOn; render(); });
+    document.getElementById('q-light').addEventListener('click', () => { state.amberOn = !state.amberOn; render(); });
+    document.getElementById('braun-alarm-slide').addEventListener('click', () => { state.alarmOn = !state.alarmOn; if (state.alarmOn) armWindow('alarm'); flashEink(); render(); });
+    document.getElementById('q-alarm').addEventListener('click', () => { state.alarmOn = !state.alarmOn; if (state.alarmOn) armWindow('alarm'); flashEink(); render(); });
+    document.querySelectorAll('.whisper-chip').forEach(b => b.addEventListener('click', () => runWhisper(b.dataset.whisper)));
+    document.getElementById('whisper-form').addEventListener('submit', (e) => { e.preventDefault(); const i = document.getElementById('whisper-input'); if (i.value.trim()) { runWhisper(i.value.trim()); i.value = ''; } });
+    document.getElementById('ai-undo').addEventListener('click', () => {
+      const g = GOALS[state.goalIdx];
+      if (g.stamped) {
+        g.day -= 1; g.cur += g.step; g.curX += 4;
+        g.stamped = false; g.stamp = null; state.page = 'home';
+        document.getElementById('ai-controls').classList.add('hidden');
+        flashEink(); render();
+      }
+    });
+    document.querySelectorAll('.ai-override').forEach(b => b.addEventListener('click', () => { applyStamp(b.dataset.override); state.page = 'home'; flashEink(); render(); }));
+
+    render();
+  </script>
+</body>
+</html>

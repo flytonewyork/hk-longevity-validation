@@ -195,10 +195,10 @@
 
   <script>
     const GOALS = [
-      { id: 'tg', code: 'TG', spec: 'TG 1.8 → <1.0 mmol/L', draw: 'T1 JAN 10', day: 18, total: 90, lockedToday: false, lockedStamp: null },
-      { id: 'apob', code: 'ApoB', spec: 'ApoB 1.22 → <0.70 g/L', draw: 'T1 FEB 14', day: 42, total: 90, lockedToday: false, lockedStamp: null },
-      { id: 'vat', code: 'VAT', spec: 'DEXA VAT 680 → <400 g', draw: 'DXA MAR 20', day: 64, total: 180, lockedToday: false, lockedStamp: null },
-      { id: 'vt1', code: 'VT1', spec: 'Zone 2 182 → 210 W', draw: 'HKU FEB 02', day: 35, total: 90, lockedToday: false, lockedStamp: null }
+      { id: 'tg', code: 'TG', name: 'TRIGLYCERIDES', unit: 'mmol/L', t0: 1.80, cur: 1.34, step: -0.02, goalLbl: '<1.0 GOAL', t0X: 196, curX: 132, spec: 'TG 1.80 → <1.0 mmol/L', draw: 'T1 DRAW JAN 10', day: 18, total: 90, lockedToday: false, lockedStamp: null },
+      { id: 'apob', code: 'ApoB', name: 'APOLIPOPROTEIN B', unit: 'g/L', t0: 1.22, cur: 0.84, step: -0.01, goalLbl: '<0.70 GOAL', t0X: 206, curX: 120, spec: 'ApoB 1.22 → <0.70 g/L', draw: 'T1 DRAW FEB 14', day: 42, total: 90, lockedToday: false, lockedStamp: null },
+      { id: 'vat', code: 'VAT', name: 'VISCERAL FAT (DEXA)', unit: 'g', t0: 680, cur: 515, step: -3, goalLbl: '<400g GOAL', t0X: 200, curX: 138, spec: 'DEXA VAT 680 → <400 g', draw: 'DXA MAR 20', day: 64, total: 180, lockedToday: false, lockedStamp: null },
+      { id: 'vt1', code: 'VT1', name: 'ZONE 2 VT1 POWER', unit: 'W', t0: 182, cur: 196, step: 0.4, goalLbl: '>210W GOAL', t0X: 196, curX: 134, spec: 'Zone 2 182 → 210 W', draw: 'HKU FEB 02', day: 35, total: 90, lockedToday: false, lockedStamp: null }
     ];
 
     const TOP_SCREENS = ['home', 'clock', 'air', 'goals'];
@@ -216,14 +216,14 @@
       alarmOn: true,
       alarmMins: 7 * 60 + 15, // Full 24h (0..1435 in ±5m steps)
       co2: 680,
-      weather: '19°C CLEAR',
+      weather: 'HK 19°C',
       dialAngle: 0,
       voice: {
         heard: '“Two whiskies at Yardbird, skipped rice, took omega-3s.”',
         reply: 'Logged. Hepatic VLDL blunted—hydrate 500 mL and stamp Day 19 as PARTIAL ~.'
       },
       logs: [
-        { ts: '22:15', tag: 'READY', text: 'Turn: switch screens · Click: act/edit · Double-Click: 2200K light · Hold 2s: AI.' },
+        { ts: '22:15', tag: 'READY', text: 'Turn: switch screens · Click: stamp/edit · Double-Click: 2200K light · Hold 2s: AI.' },
         { ts: '03:40', tag: 'SCD41', text: 'Bedroom CO₂ peaked at 1,420 ppm. Crack door 2cm tonight.' }
       ]
     };
@@ -260,6 +260,40 @@
       render();
     }
 
+    function gaussY(x) {
+      const z = (x - 138) / 42;
+      return 43 - 33 * Math.exp(-0.5 * z * z);
+    }
+
+    function renderBellMeterSVG(g) {
+      let curve = 'M 6 43', optArea = 'M 6 43';
+      for (let x = 6; x <= 254; x += 4) curve += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      for (let x = 6; x <= 90; x += 4) optArea += ` L ${x} ${gaussY(x).toFixed(1)}`;
+      optArea += ' L 90 43 Z';
+      const yT0 = gaussY(g.t0X).toFixed(1);
+      const yCur = gaussY(g.curX).toFixed(1);
+      const fmt = (v) => (g.unit === 'g' || g.unit === 'W') ? Math.round(v) : v.toFixed(2);
+      return `
+        <svg viewBox="0 0 260 56" class="w-full h-auto block mt-0.5">
+          <defs>
+            <pattern id="braunHatchDeck" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="4" stroke="#141517" stroke-width="1" stroke-opacity="0.35" />
+            </pattern>
+          </defs>
+          <path d="${optArea}" fill="url(#braunHatchDeck)" />
+          <line x1="90" y1="${gaussY(90).toFixed(1)}" x2="90" y2="43" stroke="#141517" stroke-width="0.9" stroke-dasharray="2 2" opacity="0.55" />
+          <path d="${curve}" fill="none" stroke="#141517" stroke-width="1.5" />
+          <line x1="4" y1="43" x2="256" y2="43" stroke="#141517" stroke-width="1.1" />
+          <line x1="${g.t0X}" y1="${yT0}" x2="${g.t0X}" y2="43" stroke="#141517" stroke-width="1" stroke-dasharray="2 2" opacity="0.65" />
+          <line x1="${g.curX}" y1="${yCur}" x2="${g.curX}" y2="43" stroke="#141517" stroke-width="2.1" />
+          <circle cx="${g.curX}" cy="${yCur}" r="3.2" fill="#141517" />
+          <text x="50" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.85">${g.goalLbl}</text>
+          <text x="${g.curX}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="8" font-weight="bold">${fmt(g.cur)}</text>
+          <text x="${g.t0X}" y="54" text-anchor="middle" fill="#141517" font-family="monospace" font-size="7.5" opacity="0.72">T0 ${fmt(g.t0)}</text>
+        </svg>
+      `;
+    }
+
     function render() {
       const g = GOALS[state.goalIdx];
       const screen = document.getElementById('eink-screen');
@@ -269,7 +303,6 @@
       const well = document.querySelector('.dial-well');
       const stage = document.getElementById('bedside-stage');
       const hint = document.getElementById('knob-hint');
-      const pct = Math.min(98, Math.max(4, Math.round((g.day / g.total) * 100)));
 
       screen.classList.toggle('amber-lit', state.amberLight);
       well.classList.toggle('amber-lit', state.amberLight);
@@ -292,10 +325,11 @@
       const pageIdx = TOP_SCREENS.indexOf(state.screen);
       const pageTag = pageIdx >= 0 ? `${pageIdx + 1}/4` : 'AI';
       const almStr = fmtAlarm(state.alarmMins);
+      const fmtVal = (g.unit === 'g' || g.unit === 'W') ? Math.round(g.cur) : g.cur.toFixed(2);
 
       if (state.screen === 'home') {
-        document.getElementById('mode-badge').textContent = state.submode === 'stamp' ? '01 HOME · PICK STAMP' : '01 HOME';
-        header.innerHTML = `<span>${timeStr} · ${state.weather}</span><span>CO₂ ${state.co2} · ${pageTag}</span>`;
+        document.getElementById('mode-badge').textContent = state.submode === 'stamp' ? '01 METER · PICK STAMP' : '01 BIOMARKER METER';
+        header.innerHTML = `<span>${timeStr} · ${state.weather}</span><span>CO₂ ${state.co2} ppm</span>`;
 
         if (state.submode === 'stamp') {
           hint.textContent = 'TURN: PICK · CLICK: CONFIRM';
@@ -304,34 +338,28 @@
             <div class="flex-1 text-center py-2 text-[11px] font-mono font-bold rounded ${i === state.stampCursor ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">${s}</div>
           `).join('');
           body.innerHTML = `
-            <div class="text-[10px] font-mono mb-2 text-center">${g.lockedToday ? 'UPDATE' : 'STAMP'} DAY ${stampDay} / ${g.total}</div>
+            <div class="text-[10px] font-mono mb-2 text-center">${g.lockedToday ? 'UPDATE' : 'STAMP'} DAY ${stampDay} / ${g.total} (${g.code})</div>
             <div class="flex gap-2">${opts}</div>
           `;
           footer.innerHTML = `<strong>TURN TO CHANGE</strong><span>CLICK TO LOCK</span>`;
         } else {
           hint.textContent = 'CLICK: STAMP · ●●: LIGHT';
-          const ticks = Array.from({ length: 25 }, (_, i) => {
-            const h = i % 6 === 0 ? 'h-2.5' : (i % 3 === 0 ? 'h-1.5' : 'h-1');
-            return `<span class="w-[1px] ${h} bg-[#141517]"></span>`;
-          }).join('');
           body.innerHTML = `
-            <div class="flex items-center justify-between">
-              <div class="flex items-baseline gap-1.5">
-                <span class="text-4xl font-bold tracking-tight leading-none">DAY ${g.day}</span>
-                <span class="text-xs font-mono opacity-70">/ ${g.total}</span>
+            <div class="flex items-start justify-between">
+              <div>
+                <div class="text-[8px] font-mono tracking-wider opacity-75 leading-none">${g.name}</div>
+                <div class="flex items-baseline gap-1 mt-0.5">
+                  <span class="text-2xl font-bold tracking-tight leading-none">${fmtVal}</span>
+                  <span class="text-[9.5px] font-mono opacity-75">${g.unit}</span>
+                </div>
               </div>
-              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${g.lockedToday ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">
-                ${g.lockedToday ? g.lockedStamp : 'CLICK TO STAMP'}
+              <span class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded ${g.lockedToday ? 'bg-[#141517] text-[#f3f4ee]' : 'border border-[#141517]'}">
+                DAY ${g.day} / ${g.total}${g.lockedToday ? ' · ' + g.lockedStamp.split(' ')[1] : ''}
               </span>
             </div>
-            <div class="relative mt-3.5 pt-2">
-              <div class="absolute top-0 -translate-x-1/2" style="left:${pct}%">
-                <div class="w-0 h-0 border-l-[4px] border-l-transparent border-r-[4px] border-r-transparent border-t-[6px] border-t-[#141517]"></div>
-              </div>
-              <div class="flex items-end justify-between h-2.5 border-b border-[#141517] px-0.5">${ticks}</div>
-            </div>
+            ${renderBellMeterSVG(g)}
           `;
-          footer.innerHTML = `<strong>${g.spec}</strong><span>ALM ${almStr}</span>`;
+          footer.innerHTML = `<strong>${g.draw}</strong><span>ALM ${almStr}</span>`;
         }
       } else if (state.screen === 'clock') {
         const inMenu = state.submode === 'alarm_menu';
@@ -468,14 +496,18 @@
           state.submode = 'stamp';
           state.stampCursor = g.lockedStamp ? STAMPS.indexOf(g.lockedStamp) : 0;
         } else {
-          if (!g.lockedToday) g.day += 1;
+          if (!g.lockedToday) {
+            g.day += 1;
+            g.cur = g.step > 0 ? Math.min(220, g.cur + g.step) : Math.max(g.unit === 'g' ? 390 : 0.65, g.cur + g.step);
+            g.curX = Math.max(78, g.curX - 4);
+          }
           g.lockedToday = true;
           g.lockedStamp = STAMPS[state.stampCursor];
           state.submode = null;
           state.logs.unshift({
             ts: nowTime(),
             tag: g.lockedStamp,
-            text: `Stamped Day ${g.day}/${g.total} (${g.code}) silently.`
+            text: `Stamped Day ${g.day}/${g.total} (${g.code}) silently — Gaussian needle stepped toward ${g.goalLbl}.`
           });
         }
       } else if (state.screen === 'clock') {
