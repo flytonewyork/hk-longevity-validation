@@ -476,8 +476,8 @@ public:
         draw_text(308, 10, "0.0 DBA", 2, 1);
         hline(16, 400, 34, 2);
 
-        // Top-Left: CO2 (SCD41)
-        draw_text(16, 48, "CO2  SCD41", 2, 1);
+        // Top-Left: CO2 (honest sensor tag: SEN66 vs SCD41)
+        draw_text(16, 48, st.has_sen66 ? "CO2  SEN66" : "CO2  SCD41", 2, 1);
         std::snprintf(buf, sizeof(buf), "%d", st.co2_ppm);
         draw_text(16, 72, buf, 4, 1);
         draw_text(142, 86, "PPM", 2, 1);

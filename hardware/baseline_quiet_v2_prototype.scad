@@ -10,10 +10,10 @@
 
 $fn = 64;
 
-W = 98.0;            // Outer width (internal 94.4mm -> fits 92.99mm GDEY037T03 glass cleanly!)
+W = 102.0;           // Outer width (+4mm for exact GDEY037T03 8.47mm asymmetric FPC ledge + 100% symmetric 10.2mm L/R bezels!)
 D = 84.0;            // Tight 1:1 photo-1.jpg depth! (-10mm chin cut -> sleek 30.8mm lower deck hugging the orange crown!)
 PLINTH_H = 1.8;      // Iconic recessed matte-black floating shadow plinth height
-H_FRONT = 11.0;      // Razor-slim 11.0mm front lip (11.2% of width -> EXACT 1:1 photo-1.jpg!)
+H_FRONT = 11.0;      // Razor-slim 11.0mm front lip (10.8% of width -> EXACT 1:1 photo-1.jpg!)
 ANGLE = 17.0;        // Exact sleek 17.0-deg Braun bedside wedge (rises to H_REAR = 36.68mm at Y = 0 -> clears 2030 speaker!)
 L_SLOPE = D / cos(ANGLE); // 87.84 mm sloped top face length
 WALL = 1.8;          // Crisp structural wall
@@ -21,21 +21,22 @@ BASE_T = 2.4;        // Bottom plate floor thickness
 R_OUTER = 6.5;       // Signature Braun corner radius
 CHAMF = 0.75;        // Crisp subtle precision edge chamfer
 
-// Exact 3.7" Raw B/W E-Ink Panel (Good Display GDEY037T03: 92.99 x 53.00 x 1.00 mm; active 81.54 x 47.04 mm, 416x240, 24-pin SPI!)
-GLASS_W = 93.4;      // 92.99 + 0.41mm H2D slip tolerance (fits inside 94.4mm internal cavity!)
-GLASS_H = 53.5;      // 53.00 + 0.50mm
-WIN_W = 81.6;        // Active window width (83.3% of 98mm body -> exact 8.2mm sleek left/right borders!)
-WIN_H = 47.1;        // Active window height (1.73:1 golden panoramic ratio!)
-GLASS_Y_MARGIN = (GLASS_H - WIN_H) / 2; // 3.20 mm
-GLASS_X0 = 2.3;
-WIN_X0 = (W - WIN_W) / 2; // 8.20 .. 89.80 mm (100% optically centered!)
-TOP_BORDER = 6.2;    // Glass top at -81.18mm -> active window top at -77.98mm = EXACT 9.4mm sleek top bezel!
+// Exact 3.7" Raw B/W E-Ink Panel (Good Display GDEY037T03 official blueprint p.6:
+//   Outline 92.99 x 53.00 x 1.00 mm | Active Area 81.54 x 47.04 mm | Borders: 8.47mm FPC side, 2.98mm opp, 2.98mm T/B!)
+GLASS_W = 93.50;     // 92.99 + 0.51mm H2D slip tolerance
+GLASS_H = 53.50;     // 53.00 + 0.50mm H2D slip tolerance
+WIN_W = 81.60;       // Active window width (81.54 + 0.06mm -> 0.00mm pixel clipping!)
+WIN_H = 47.10;       // Active window height (47.04 + 0.06mm -> 1.73:1 golden panoramic ratio!)
+GLASS_Y_MARGIN = (GLASS_H - WIN_H) / 2; // 3.20 mm (matches 2.98mm T/B border + 0.22mm slip tolerance!)
+WIN_X0 = (W - WIN_W) / 2; // 10.20 .. 91.80 mm (100.0% optically centered symmetric 10.20mm L/R borders!)
+GLASS_X0 = WIN_X0 - 8.47 - 0.25; // 1.48 .. 94.98 mm (exact asymmetric 8.47mm FPC ledge on viewer-LEFT, 1.48mm solid wall!)
+TOP_BORDER = 6.2;    // Glass top at -81.18mm -> active window top at -77.98mm = 9.4mm uniform top bezel!
 MIC_FROM_TOP = 4.7;  // Single centered Ø1.2mm pinhole centered cleanly in the 9.4mm top bezel!
 
-// Low-Profile Jewel Watch-Crown Orange Dial (ALPS EC11 L12.5 D-shaft: 5.0mm M7 bushing)
+// Low-Profile Jewel Watch-Crown Orange Dial (ALPS EC11 L=10.0mm half-shaft: 5.0mm M7 bushing + 5.0mm D-shaft)
 // Active window bottom is at Y_local = -30.88mm (glass bottom at -27.68mm)
 // Dial centered tightly at DIAL_Y_LOCAL = -14.8mm (dish Ø22.2mm -> spans -25.9..-3.7mm -> 1.8mm bridge to glass, 3.7mm to front!)
-DIAL_X = 76.5;       // Unmirrored -> mirrored sits cleanly front-right at X = 21.5mm!
+DIAL_X = W - 21.5;   // 80.5mm unmirrored -> mirrored sits cleanly front-right at 21.5mm from right edge!
 DIAL_Y_LOCAL = -14.8;
 DIAL_DISH_TOP = 22.2;// Wide smooth shallow Braun concave dish (exact photo-1.jpg!)
 DIAL_DISH_BOT = 17.8;// Cradles Ø16.8mm watch-crown knob with razor-clean shadow ring!
@@ -135,10 +136,10 @@ module top_shell() {
             }
         }
 
-        // 4x M2.5x4 Brass Heat-Set Insert Pilot Holes
+        // 4x M2.5x4xOD3.5 Brass Heat-Set Insert Pilot Holes (d=3.2mm = exact 0.3mm PLA melt engagement!)
         for (p = [[WALL + 3.2, WALL + 3.2], [W - WALL - 3.2, WALL + 3.2],
                   [WALL + 3.2, D - WALL - 3.2], [W - WALL - 3.2, D - WALL - 3.2]])
-            translate([p[0], p[1], BASE_T - 0.5]) cylinder(d=3.8, h=5.5);
+            translate([p[0], p[1], BASE_T - 0.5]) cylinder(d=3.2, h=5.5);
 
         // Sloped Top-Face Precision Cutouts (exact -ANGLE frame)
         translate([0, D, H_FRONT])
@@ -257,14 +258,14 @@ module knurled_orange_dial_cap() {
             translate([0, 0, 7.35]) cylinder(d=18.2, h=1.0);
             translate([0, 0, 7.30]) cylinder(d1=16.8, d2=15.9, h=0.60);
         }
-        // Concealed M7 Brass Nut Skirt Counterbore (Ø13.6 x 2.0mm -> hides hex nut completely inside dish!)
+        // Concealed M7 Brass Nut Skirt Counterbore (Ø13.6 x 2.2mm -> hides hex nut 100% inside dish w/ 1.3mm click clearance!)
         translate([0, 0, -0.2])
-            cylinder(d=13.6, h=2.2);
-        // 6mm / 4.5mm D-shaft socket (up to Z = 6.7mm -> drops onto ALPS EC11 L12.5 D-shaft!)
+            cylinder(d=13.6, h=2.4);
+        // 6mm / 4.5mm D-shaft socket (roof at Z = 7.0mm -> drops cleanly onto ALPS EC11 L=10mm half-shaft, bottom -0.6mm inside dish!)
         translate([0, 0, -0.2])
             difference() {
-                cylinder(d=6.15, h=6.9);
-                translate([1.45, -4, 0]) cube([3, 8, 7.2]);
+                cylinder(d=6.15, h=7.2);
+                translate([1.45, -4, 0]) cube([3, 8, 7.5]);
             }
     }
 }

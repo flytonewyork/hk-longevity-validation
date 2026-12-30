@@ -1,5 +1,6 @@
-// Baseline Quiet v2.3 — ESP32-S3-DevKitC-1 N16R8 Hardware Entrypoint
+// Baseline Deck v3.3 FINAL — Waveshare ESP32-S3-Zero-N8R8 Hardware Entrypoint
 // Matches locked 17-GPIO PinMap in include/baseline_core.hpp (ZERO strapping pins!)
+// Real Swiss Sensirion SEN66 (0x6B: PM1/2.5/4/10 + CO2 + Temp + RH + VOC + NOx) w/ Overnight Pulsed Silence (0.0 dBA)
 // Flash via PlatformIO: `cd firmware/baseline_quiet_v2 && pio run -t upload`
 
 #include <Arduino.h>
@@ -9,6 +10,7 @@
 #include <time.h>
 #include <driver/i2s.h>
 #include <GxEPD2_BW.h>
+#include <SensirionI2cSen66.h>
 #include <SensirionI2CScd4x.h>
 #include <ESP32Encoder.h>
 #include <ArduinoJson.h>
@@ -20,11 +22,12 @@ using namespace baseline;
 static const char* WIFI_SSID = "YOUR_2_4GHZ_WIFI";
 static const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
 
-// Good Display 3.7" raw B/W panel (GDEY037T03, 416x240, 0.3s partial, SAME 24-pin SPI DESPI-C02!)
+// Good Display 3.7" raw B/W panel (GDEY037T03, 416x240, 0.3s partial, 24-pin SPI DESPI-C02, RESE=0.47 Ohm)
 GxEPD2_BW<GxEPD2_370_GDEY037T03, GxEPD2_370_GDEY037T03::HEIGHT> display(
     GxEPD2_370_GDEY037T03(PinMap::EPD_CS, PinMap::EPD_DC, PinMap::EPD_RST, PinMap::EPD_BUSY)
 );
 
+SensirionI2cSen66 sen66;
 SensirionI2CScd4x scd4x;
 ESP32Encoder encoder;
 BaselineController ctrl;
@@ -35,11 +38,13 @@ static bool btn_down = false;
 static uint32_t btn_down_ms = 0;
 static bool hold800_fired = false;
 static bool hold5000_fired = false;
-static uint32_t last_scd_ms = 0;
+static uint32_t last_sensor_ms = 0;
 static uint32_t last_render_ms = 0;
+static bool sen66_measuring = false;
+static uint32_t sen66_started_ms = 0;
 static bool dirty = true;
 
-// Flush deterministic 1-bit 416x240 framebuffer directly onto GDEY037T03 E-Ink (CLIMB or HOLD)
+// Flush deterministic 1-bit 416x240 framebuffer directly onto GDEY037T03 E-Ink
 static void flush_epd(bool full_refresh) {
     fb.render_home(ctrl.st);
     if (full_refresh) display.setFullWindow();
@@ -113,49 +118,56 @@ static bool sample_mic_vad_frame() {
         int32_t s = buf[i] >> 14;
         energy += (s < 0) ? -s : s;
     }
-    return (energy / samples) > 180; // Tuned for Ø1.3mm single centered INMP441 acoustic cup
+    return (energy / samples) > 180;
 }
 
 void setup() {
     Serial.begin(115200);
     delay(200);
-    Serial.println("\n[BASELINE QUIET v2.3] Clinical Precision Boot (Unified CLIMB / HOLD)");
+    Serial.println("\n[BASELINE DECK v3.3] Waveshare ESP32-S3-Zero-N8R8 Clinical Precision Boot");
 
-    // 1. Hardware Rotary Encoder + ALPS EC11 (6.0N firm or 2.5-3.5N soft-click drop-in!)
+    // 1. Hardware Rotary Encoder + ALPS EC11 (L=10mm half-shaft, 6.0N firm CLIMB or 2.5-3.5N soft HOLD)
     pinMode(PinMap::ENC_SW, INPUT_PULLUP);
     ESP32Encoder::useInternalWeakPullResistors = puType::up;
     encoder.attachHalfQuad(PinMap::ENC_A, PinMap::ENC_B);
     encoder.clearCount();
 
-    // 2. SPI Bus -> Waveshare 2.7" GDEY027T91 E-Ink (landscape 264x176, rotation 3 matches right-hand dial FPC pocket)
+    // 2. SPI Bus -> Good Display 3.7" GDEY037T03 E-Ink (landscape 416x240, rotation 3 = FPC left)
     SPI.begin(PinMap::EPD_SCK, -1, PinMap::EPD_MOSI, PinMap::EPD_CS);
     display.init(115200, true, 2, false);
     display.setRotation(3);
 
-    // 3. I2C Bus -> Auto-detect Swiss Sensirion SEN66 (0x6B: PM2.5 + CO2 + Temp + RH + VOC + NOx!)
-    //    Overnight Quiet Hours (22:00-07:00): SEN66 runs in PULSED SILENCE mode:
-    //      - Fan OFF (0 RPM / 0.0 dBA, 3.3 mA idle) for 29m 30s every 30 min
-    //      - Pulses ON for 30s to log clinical PM2.5 + CO2 + Temp + RH, then stops fan immediately!
-    //    Fallback: also auto-detects SCD41 (0x62) if built without PM2.5, or hides AIR screen on HOLD countertop units!
+    // 3. I2C Bus (with external 4.7k pull-ups on SDA/SCL -> 3.3V!)
+    //    Auto-detect Swiss Sensirion SEN66 @ 0x6B (3.3V ONLY! PM1/2.5/4/10 + CO2 + Temp + RH + VOC + NOx)
+    //    Fallback: SCD41 @ 0x62, or cleanly hides AIR screen on HOLD countertop builds.
     Wire.begin(PinMap::SCD41_SDA, PinMap::SCD41_SCL);
+    Wire.setClock(100000);
     Wire.beginTransmission(0x6B);
     ctrl.st.has_sen66 = (Wire.endTransmission() == 0);
     Wire.beginTransmission(0x62);
     ctrl.st.has_scd41 = ctrl.st.has_sen66 || (Wire.endTransmission() == 0);
+
     if (ctrl.st.has_sen66) {
-        Serial.println("[SEN66] Swiss All-in-One Air Lab detected @ 0x6B (PM2.5+CO2+T+RH+VOC+NOx, overnight pulsed 0 dBA)");
+        Serial.println("[SEN66] Swiss All-in-One Air Lab detected @ 0x6B (overnight pulsed 0.0 dBA)");
+        sen66.begin(Wire, 0x6B);
+        sen66.stopMeasurement();
+        delay(1050);
+        sen66.startContinuousMeasurement();
+        sen66_measuring = true;
+        sen66_started_ms = millis();
         ctrl.st.pm25_is_indoor = true;
     } else if (ctrl.st.has_scd41) {
+        Serial.println("[SCD41] Solid-state CO2/T/RH fallback detected @ 0x62");
         scd4x.begin(Wire);
         scd4x.stopPeriodicMeasurement();
         delay(500);
         scd4x.setTemperatureOffset(2.0f);
         scd4x.startLowPowerPeriodicMeasurement();
     } else {
-        Serial.println("[AIR] No air sensor populated (HOLD countertop build) -> AIR screen cleanly hidden.");
+        Serial.println("[AIR] No air sensor populated (HOLD countertop build) -> AIR screen hidden.");
     }
 
-    // 4. Dual I2S Buses -> Single INMP441 Mic (I2S0) & MAX98357A Speaker (I2S1)
+    // 4. Dual I2S Buses (hardware-ready for v1.1 OTA voice)
     init_i2s_mic();
     init_i2s_speaker();
 
@@ -180,7 +192,7 @@ void loop() {
         dirty = true;
     }
 
-    // B. Push Switch (Short Click / 0.8s Hold Voice / 5.0s Hold BLE Provision)
+    // B. Push Switch (Short Click / 0.8s Hold / 5.0s Hold BLE Provision)
     bool pressed = (digitalRead(PinMap::ENC_SW) == LOW);
     if (pressed && !btn_down) {
         btn_down = true;
@@ -208,20 +220,58 @@ void loop() {
         }
     }
 
-    // C. Hands-Free Voice Capture + 1.5s VAD Silence Auto-Stop
+    // C. Hands-Free Voice Capture + 1.5s VAD Silence Auto-Stop (v1.1 OTA ready)
     if (ctrl.st.voice_state == VoiceState::LISTENING) {
         bool speech = sample_mic_vad_frame();
         ctrl.on_audio_vad_tick(20, speech);
         if (ctrl.st.voice_state == VoiceState::WAITING_AI) {
-            Serial.println("[VOICE] VAD auto-stopped -> ready to stream PCM over WSS to Anchor AI");
             dirty = true;
         }
     }
 
-    // D. Poll optional Sensirion SCD41 (30s low-power CO2 + Temp + RH!) + HKT Clock sync
-    if (now - last_scd_ms >= 5000) {
-        last_scd_ms = now;
-        if (ctrl.st.has_scd41) {
+    // D. Poll Swiss Sensirion SEN66 (with Overnight Pulsed-Silence Scheduler!) + HKT Clock sync
+    if (now - last_sensor_ms >= 2000) {
+        last_sensor_ms = now;
+        ctrl.on_wifi_status(WiFi.status() == WL_CONNECTED);
+
+        uint8_t sec = 0;
+        struct tm timeinfo;
+        if (getLocalTime(&timeinfo, 10)) {
+            ctrl.st.hour = static_cast<uint8_t>(timeinfo.tm_hour);
+            ctrl.st.minute = static_cast<uint8_t>(timeinfo.tm_min);
+            sec = static_cast<uint8_t>(timeinfo.tm_sec);
+        }
+
+        if (ctrl.st.has_sen66) {
+            const bool want_fan = ctrl.st.sen66_fan_active(sec);
+            if (want_fan && !sen66_measuring) {
+                sen66.startContinuousMeasurement();
+                sen66_measuring = true;
+                sen66_started_ms = now;
+            } else if (!want_fan && sen66_measuring) {
+                sen66.stopMeasurement(); // 0 RPM / 0.0 dBA / 3.3 mA idle
+                sen66_measuring = false;
+            }
+
+            // Discard first 10s of airflow spin-up on each 30s night pulse for lab-grade PM2.5 + CO2 accuracy
+            if (sen66_measuring && (now - sen66_started_ms >= 10000)) {
+                uint8_t pad = 0;
+                bool ready = false;
+                if (sen66.getDataReady(pad, ready) == 0 && ready) {
+                    float pm1 = 0, pm25 = 0, pm4 = 0, pm10 = 0, hum = 0, temp = 0, voc = 0, nox = 0;
+                    uint16_t co2 = 0;
+                    if (sen66.readMeasuredValues(pm1, pm25, pm4, pm10, hum, temp, voc, nox, co2) == 0) {
+                        if (co2 > 0 && co2 < 10000) ctrl.on_co2_sample(static_cast<int>(co2));
+                        if (!std::isnan(pm25) && pm25 >= 0.0f) ctrl.st.pm25_ugm3 = static_cast<int>(std::round(pm25));
+                        if (!std::isnan(temp)) ctrl.st.temp_c = static_cast<int>(std::round(temp));
+                        if (!std::isnan(hum)) ctrl.st.rh_pct = static_cast<int>(std::round(hum));
+                        if (!std::isnan(voc)) ctrl.st.voc_index = static_cast<int>(std::round(voc));
+                        if (!std::isnan(nox)) ctrl.st.nox_index = static_cast<int>(std::round(nox));
+                        dirty = true;
+                    }
+                }
+            }
+        } else if (ctrl.st.has_scd41) {
             bool ready = false;
             if (scd4x.getDataReadyFlag(ready) == 0 && ready) {
                 uint16_t co2 = 0;
@@ -233,12 +283,6 @@ void loop() {
                     dirty = true;
                 }
             }
-        }
-        ctrl.on_wifi_status(WiFi.status() == WL_CONNECTED);
-        struct tm timeinfo;
-        if (getLocalTime(&timeinfo, 10)) {
-            ctrl.st.hour = static_cast<uint8_t>(timeinfo.tm_hour);
-            ctrl.st.minute = static_cast<uint8_t>(timeinfo.tm_min);
         }
     }
 
