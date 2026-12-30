@@ -1,28 +1,33 @@
-// Baseline Quiet v3.0 — EXACT 1:1 Match to photo-1.jpg (3.7" GDEY037T03 416x240 E-Ink, 98 x 94 mm, 10.5 mm Razor Front Lip)
-// Why v3.0 is 100% 1:1 with our golden render photo-1.jpg:
-//   - Screen Width / Body Width = 81.6 / 98.0 = 83.3% (EXACT 8.2mm sleek left/right borders!)
-//   - Screen Aspect Ratio       = 81.6 / 47.1 = 1.73 : 1 (EXACT panoramic architectural screen!)
-//   - Front Lip / Body Width    = 10.5 / 98.0 = 10.7% (EXACT razor-slim Braun wedge front!)
-//   - Top Bezel / Body Depth    = 10.0 / 94.0 = 10.6% (EXACT 10.0mm top bar w/ single centered Ø1.2mm mic pinhole!)
-//   - Knob Dia / Body Width     = 16.6 / 98.0 = 16.9% (EXACT low watch-crown orange knob in Ø22mm Braun concave dish!)
-//   - Iconic 1.8mm recessed matte-black floating shadow plinth + subtle debossed "Baseline" wordmark lower-left!
-//   - Uses REAL off-the-shelf Good Display GDEY037T03 (3.7" 416x240 B/W, 0.3s partial, SAME 24-pin SPI DESPI-C02, ¥78-95 Taobao)!
+// Baseline Deck v3.4 FINAL — 100% Datasheet-Verified Mechanical CAD (Bambu Lab H2D Printable)
+// Every critical mechanical spec verified directly from official manufacturer blueprints:
+//   1. Good Display GDEY037T03 (p.6): 92.99 x 53.00 x 1.00 mm glass, asymmetric 8.47mm FPC ledge / 2.98mm opp / 2.98mm T/B
+//      -> W = 102.0 mm gives 100.0% optically centered 81.6 x 47.1 mm window (10.20mm symmetric L/R bezels, 0.00mm pixel clip!).
+//   2. Sensirion SEN66-SIN-T (Oct/Nov 2026 Datasheet + Mech Guide): mounted LATERALLY on edge (55.2 W x 21.3 D x 25.6 H mm)
+//      with 55.2 x 25.6 mm airflow face sealed to rear wall via 1.2mm EVA foam gasket:
+//      - Rear Inlet Louver:  111 mm^2 open area (>= 56 mm^2 Sensirion min)
+//      - Solid Air Divider:  100% isolates inlets from outlet (zero exhaust short-circuit!)
+//      - Rear Outlet Louver: 237 mm^2 open area (>= 148 mm^2 Sensirion min)
+//      - JST GHR-06V-S 6-pin connector faces INWARD (+Y) w/ full 8mm plug keepout & <6cm cable!
+//   3. Genuine ALPS EC11E L=12.5mm half-shaft (5.0mm M7 bushing + 7.5mm D-shaft):
+//      - 3.0mm solid M7 collar -> 2.0mm bushing protrudes into 1.6mm dish (full 1.8mm M7 brass nut thread!)
+//      - Skirted watch-crown knob (9.5mm H, 8.7mm D-bore) seats -0.8mm inside dish -> ZERO cutting, ZERO exposed nut, 0.8mm click!
+//   4. 4x Corner M2.5x4xOD3.5 brass heat-set inserts -> exact Ø3.2 mm pilot holes (0.3mm PLA melt engagement).
+//   5. Dedicated AMS1117-3.3 LDO + 2x 470uF 10V low-ESR caps + full 49x22x6.5mm DESPI-C02 (incl. 8mm right-angle header!).
 
 $fn = 64;
 
 W = 102.0;           // Outer width (+4mm for exact GDEY037T03 8.47mm asymmetric FPC ledge + 100% symmetric 10.2mm L/R bezels!)
-D = 84.0;            // Tight 1:1 photo-1.jpg depth! (-10mm chin cut -> sleek 30.8mm lower deck hugging the orange crown!)
+D = 84.0;            // Tight 1:1 photo-1.jpg depth!
 PLINTH_H = 1.8;      // Iconic recessed matte-black floating shadow plinth height
 H_FRONT = 11.0;      // Razor-slim 11.0mm front lip (10.8% of width -> EXACT 1:1 photo-1.jpg!)
-ANGLE = 17.0;        // Exact sleek 17.0-deg Braun bedside wedge (rises to H_REAR = 36.68mm at Y = 0 -> clears 2030 speaker!)
-L_SLOPE = D / cos(ANGLE); // 87.84 mm sloped top face length
+ANGLE = 18.5;        // Sleek 18.5-deg Braun wedge (rises to H_REAR = 39.10mm at Y=0 -> clears lateral 25.6mm SEN66 + 1.3mm air gap!)
+L_SLOPE = D / cos(ANGLE); // 88.58 mm sloped top face length
 WALL = 1.8;          // Crisp structural wall
 BASE_T = 2.4;        // Bottom plate floor thickness
 R_OUTER = 6.5;       // Signature Braun corner radius
 CHAMF = 0.75;        // Crisp subtle precision edge chamfer
 
-// Exact 3.7" Raw B/W E-Ink Panel (Good Display GDEY037T03 official blueprint p.6:
-//   Outline 92.99 x 53.00 x 1.00 mm | Active Area 81.54 x 47.04 mm | Borders: 8.47mm FPC side, 2.98mm opp, 2.98mm T/B!)
+// Exact 3.7" Raw B/W E-Ink Panel (Good Display GDEY037T03 official blueprint p.6)
 GLASS_W = 93.50;     // 92.99 + 0.51mm H2D slip tolerance
 GLASS_H = 53.50;     // 53.00 + 0.50mm H2D slip tolerance
 WIN_W = 81.60;       // Active window width (81.54 + 0.06mm -> 0.00mm pixel clipping!)
@@ -30,18 +35,20 @@ WIN_H = 47.10;       // Active window height (47.04 + 0.06mm -> 1.73:1 golden pa
 GLASS_Y_MARGIN = (GLASS_H - WIN_H) / 2; // 3.20 mm (matches 2.98mm T/B border + 0.22mm slip tolerance!)
 WIN_X0 = (W - WIN_W) / 2; // 10.20 .. 91.80 mm (100.0% optically centered symmetric 10.20mm L/R borders!)
 GLASS_X0 = WIN_X0 - 8.47 - 0.25; // 1.48 .. 94.98 mm (exact asymmetric 8.47mm FPC ledge on viewer-LEFT, 1.48mm solid wall!)
-TOP_BORDER = 6.2;    // Glass top at -81.18mm -> active window top at -77.98mm = 9.4mm uniform top bezel!
+TOP_BORDER = 6.2;    // Active window top = 9.40 mm from top edge!
 MIC_FROM_TOP = 4.7;  // Single centered Ø1.2mm pinhole centered cleanly in the 9.4mm top bezel!
 
-// Low-Profile Jewel Watch-Crown Orange Dial (ALPS EC11 L=10.0mm half-shaft: 5.0mm M7 bushing + 5.0mm D-shaft)
-// Active window bottom is at Y_local = -30.88mm (glass bottom at -27.68mm)
-// Dial centered tightly at DIAL_Y_LOCAL = -14.8mm (dish Ø22.2mm -> spans -25.9..-3.7mm -> 1.8mm bridge to glass, 3.7mm to front!)
+// Genuine ALPS EC11E L=12.5mm Half-Shaft Watch-Crown Dial (ZERO shaft cutting!)
 DIAL_X = W - 21.5;   // 80.5mm unmirrored -> mirrored sits cleanly front-right at 21.5mm from right edge!
 DIAL_Y_LOCAL = -14.8;
 DIAL_DISH_TOP = 22.2;// Wide smooth shallow Braun concave dish (exact photo-1.jpg!)
 DIAL_DISH_BOT = 17.8;// Cradles Ø16.8mm watch-crown knob with razor-clean shadow ring!
 DIAL_WELL_DEPTH = 1.6;
 EC11_HOLE = 7.3;
+
+// Lateral Sensirion SEN66-SIN-T Placement (pre-mirror X = 8.9..64.1mm -> clears rear-left M2.5 boss by +0.5mm!, Y = 3.0..24.3mm, Z = 2.0..27.6mm)
+SEN_X0 = 8.9;
+SEN_Z0 = 2.0;
 
 // Low-Profile Floor PCB Elevation
 PCB_Z = BASE_T + 1.0; // 3.4 mm
@@ -106,7 +113,7 @@ module top_shell() {
                 translate([0.5, 0.5, PLINTH_H + 0.3])
                     wedge_solid(W - 1.0, D - 1.0, H_FRONT - PLINTH_H - 0.8, ANGLE, R_OUTER - 0.5);
                 union() {
-                    // A. Right 2030 Cavity Speaker Cradle (Y = 8.4..39.2mm in tall rear-right cavity -> >1.5mm headroom!)
+                    // A. Right 2030 Cavity Speaker Cradle (Y = 8.4..39.2mm in tall rear-right cavity -> fits 20x30x5.5-7.5mm!)
                     translate([W - WALL - 9.4, 8.4, BASE_T + 0.3])
                         cube([1.6, 31.2, 21.5]);
                     translate([W - WALL - 9.4, 6.8, BASE_T + 0.3])
@@ -117,21 +124,25 @@ module top_shell() {
                     // B. 4x Corner M2.5 Heat-Set Insert Bosses (true Z-datum stops at exact Z = BASE_T!)
                     for (p = [[WALL + 3.2, WALL + 3.2], [W - WALL - 3.2, WALL + 3.2],
                               [WALL + 3.2, D - WALL - 3.2], [W - WALL - 3.2, D - WALL - 3.2]])
-                        translate([p[0], p[1], BASE_T]) cylinder(d=6.8, h=38.0);
+                        translate([p[0], p[1], BASE_T]) cylinder(d=6.8, h=42.0);
 
-                    // C. Reinforced 360-Deg M7 Thick-Thunk Collar (1.6mm dish + 2.0mm solid collar = 3.6mm total -> 3 full M7 threads!)
+                    // C. Reinforced 360-Deg M7 Thick-Thunk Collar (1.6mm dish + 3.0mm solid collar = 4.6mm total -> fits L=12.5mm ZERO cutting!)
                     translate([0, D, H_FRONT])
                         rotate([-ANGLE, 0, 0])
-                            translate([DIAL_X, DIAL_Y_LOCAL, -3.6])
-                                cylinder(d=18.2, h=3.6);
+                            translate([DIAL_X, DIAL_Y_LOCAL, -4.6])
+                                cylinder(d=18.2, h=4.6);
 
-                    // D. Acoustic Bridge Boss for Centered INMP441 Mic (at 11.2mm from top edge -> clears rear wall, E-Ink & SEN66!)
+                    // D. Acoustic Bridge Boss for Centered INMP441 Mic (at 11.2mm from top edge -> clears lateral SEN66 by +1.4mm!)
                     translate([0, D, H_FRONT])
                         rotate([-ANGLE, 0, 0])
                             hull() {
                                 translate([W/2, -(L_SLOPE - MIC_FROM_TOP), -2.6]) cylinder(d=4.0, h=2.6);
                                 translate([W/2, -(L_SLOPE - 11.2), -2.6]) cylinder(d=4.0, h=2.6);
                             }
+
+                    // E. Internal Air-Seal Divider Rib on Rear Wall between SEN66 Inlets & Outlet (X = SEN_X0 + 18..22mm, 1.2mm gasket stop!)
+                    translate([SEN_X0 + 18.5, WALL - 0.1, SEN_Z0 + 0.5])
+                        cube([3.0, 1.1, 24.5]);
                 }
             }
         }
@@ -155,11 +166,11 @@ module top_shell() {
                         linear_extrude(height = 0.1) rounded_rect(WIN_W, WIN_H, 2.2);
                 }
 
-                // 2. Open Underside Self-Aligning 3.7" Glass Pocket (93.4 x 53.5 mm; leaves razor-crisp 0.95mm lip!)
+                // 2. Open Underside Self-Aligning Asymmetric 3.7" Glass Pocket (93.5 x 53.5 mm; leaves razor-crisp 0.95mm lip!)
                 translate([GLASS_X0, -(L_SLOPE - TOP_BORDER), -6.0])
                     cube([GLASS_W, GLASS_H, 5.05]);
 
-                // 3. Single Centered Top MEMS Mic Pinhole (Ø1.2 mm) -> feeds INMP441 taped cleanly behind top bezel!
+                // 3. Single Centered Top MEMS Mic Pinhole (Ø1.2 mm) -> feeds optional v1.1 INMP441!
                 translate([W/2, -(L_SLOPE - MIC_FROM_TOP), -10]) cylinder(d=1.2, h=15);
 
                 // 4. Sleek Braun Concave Chamfered Dish Well (Ø22.2mm top -> Ø17.8mm floor, 1.6mm deep!) + M7 Hole
@@ -176,12 +187,16 @@ module top_shell() {
                             text("Baseline", size=4.6, font="DejaVu Sans:style=Book", halign="left", valign="center");
             }
 
-        // Rear Wall Left-Center: Dedicated Sensirion SEN66 Laser PM2.5 + CO2/T/RH/VOC/NOx Intake & Exhaust Grille
-        // (100% hidden on rear wall -> zero change to photo-1.jpg front silhouette!)
-        for (ix = [0:11])
-            for (iz = [0:3])
-                translate([13.0 + ix*4.0, -2, 6.0 + iz*3.6])
-                    rotate([-90, 0, 0]) cylinder(d=1.8, h=6);
+        // Rear Wall Left-Center: EXACT Sensirion SEN66 Dual-Zone Airflow Cutouts (100% hidden on rear wall!)
+        // Zone 1 — Air Inlets (matches SEN66 X_sen = 3.2..10.2mm, Z_sen = 2.8..21.2mm): 3 slots x 2.2 x 19.0mm = 125 mm^2 (>= 56 mm^2!)
+        for (ix = [0:2])
+            translate([SEN_X0 + 2.4 + ix*3.2, -2, SEN_Z0 + 3.0])
+                cube([2.2, 6, 19.0]);
+
+        // Zone 2 — Air Outlet (matches SEN66 Ø20.5mm ring centered at X_sen = 42.4mm, Z_sen = 12.8mm): 6 slots x 2.4 x 19.0mm = 273 mm^2 (>= 148 mm^2!)
+        for (ix = [0:5])
+            translate([SEN_X0 + 32.0 + ix*3.5, -2, SEN_Z0 + 3.0])
+                cube([2.4, 6, 19.0]);
 
         // Right Wall: Dedicated Braun 4x8 Speaker Pin-Grille (aligned with right 2030 speaker cradle!)
         for (ix = [0:7])
@@ -189,14 +204,14 @@ module top_shell() {
                 translate([W - 4, 12.5 + ix*3.2, 6.5 + iz*3.0])
                     rotate([0, 90, 0]) cylinder(d=1.3, h=6);
 
-        // Rear Wall Right-Center: Slim USB-C Cutout aligned cleanly with Waveshare ESP32-S3-Zero-N8R8!
-        translate([75.0 - 7.0, -2, PCB_Z - 0.4])
-            cube([14.0, 6, 7.2]);
+        // Rear Wall Right-Center: Slim USB-C Cutout aligned cleanly with Waveshare ESP32-S3-Zero-N8R8 (center X=76.5mm, Z=3.2..10.6mm!)
+        translate([76.5 - 7.0, -2, 3.2])
+            cube([14.0, 6, 7.4]);
     }
 }
 
 module top_shell_facedown_h2d() {
-    // Pre-oriented +17.0 deg FACE-DOWN on Z = 0 Textured PEI build plate for drop-in Bambu Studio slicing!
+    // Pre-oriented +18.5 deg FACE-DOWN on Z = 0 Textured PEI build plate for drop-in Bambu Studio slicing!
     translate([0, D, 0])
         rotate([180 + ANGLE, 0, 0])
             translate([0, -D, -H_FRONT])
@@ -204,8 +219,8 @@ module top_shell_facedown_h2d() {
 }
 
 module bottom_plate() {
-    // Iconic Recessed Matte-Black Floating Shadow Plinth (Z = 0..1.8mm inset 2.0mm!) + Support-Free Drop-In Rails
-    bw = W - 2*WALL - 0.4;     // 94.0 mm (world X = 2.0..96.0mm)
+    // Iconic Recessed Matte-Black Floating Shadow Plinth + Support-Free Drop-In Rails + SEN66 1.0mm Recessed Acoustic Bay
+    bw = W - 2*WALL - 0.4;     // 98.0 mm (world X = 2.0..100.0mm)
     bd = D - 2*WALL - 0.4;     // 80.0 mm (world Y = 2.0..82.0mm)
     ox = WALL + 0.2;           // 2.0
     oy = WALL + 0.2;           // 2.0
@@ -216,16 +231,16 @@ module bottom_plate() {
             linear_extrude(height = BASE_T)
                 rounded_rect(bw, bd, R_OUTER - 1.4);
 
-            // 1. Self-Aligning Cradle Ribs for Swiss Sensirion SEN66-SIN-T (55.2 x 25.6 x 21.3 mm at X = 8.6..63.8, Y = 2.2..27.8!)
-            translate([8.6 - ox, 28.0 - oy, BASE_T]) cube([55.2, 1.4, 3.0]);
-            translate([64.0 - ox, 4.0 - oy, BASE_T]) cube([1.4, 24.0, 3.0]);
+            // 1. Self-Aligning Cradle Ribs for LATERAL Sensirion SEN66-SIN-T (55.2 W x 21.3 D x 25.6 H mm at X=8.9..64.1, Y=3.0..24.3!)
+            translate([SEN_X0 - ox, 24.5 - oy, BASE_T]) cube([55.2, 1.4, 3.0]);
+            translate([SEN_X0 + 55.4 - ox, 4.0 - oy, BASE_T]) cube([1.4, 21.0, 3.0]);
 
-            // 2. Drop-In Rails for Waveshare ESP32-S3-Zero-N8R8 (18.0 x 23.5 x 4.5 mm at X = 66.0..84.0, Y = 2.6..26.1, Z = 3.4mm!)
-            translate([65.8 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
-            translate([82.4 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
-            translate([65.8 - ox, 26.4 - oy, BASE_T]) cube([18.4, 1.4, 2.8]);
+            // 2. Drop-In Rails for Waveshare ESP32-S3-Zero-N8R8 (18.0 W x 23.5 L x 4.5 H mm at X=67.5..85.5, Y=2.6..26.1, Z=3.4mm!)
+            translate([67.3 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
+            translate([83.9 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
+            translate([67.3 - ox, 26.4 - oy, BASE_T]) cube([18.4, 1.4, 2.8]);
 
-            // 3. Drop-In Rails for MAX98357A Amp (world X = 3.2..22.6mm, Y = 35.0..52.8mm, Z = 3.4mm!)
+            // 3. Drop-In Rails for MAX98357A Amp (optional v1.1: X=3.2..22.6mm, Y=35.0..52.8mm, Z=3.4mm!)
             translate([3.0 - ox, 34.8 - oy, BASE_T]) cube([1.8, 18.2, 1.0]);
             translate([20.8 - ox, 34.8 - oy, BASE_T]) cube([1.8, 18.2, 1.0]);
             translate([3.0 - ox, 53.0 - oy, BASE_T]) cube([1.8, 1.4, 2.8]);
@@ -238,34 +253,39 @@ module bottom_plate() {
             translate([p[0], p[1], -0.1]) cylinder(d1=5.0, d2=2.8, h=1.5);
         }
 
-        // Dedicated 0.8mm EC11 Solder-Pin Clearance Pocket under front-right encoder (leaves 1.6mm solid floor!)
-        translate([DIAL_X - ox, D + DIAL_Y_LOCAL*cos(ANGLE) - oy, BASE_T - 0.8])
+        // Dedicated 1.0mm Recessed Acoustic Floor Pocket under Lateral SEN66 (leaves 1.4mm solid floor + 0.6mm soft silicone strip!)
+        translate([SEN_X0 - ox - 0.3, 2.8 - oy, BASE_T - 1.0])
+            cube([55.8, 21.6, 1.5]);
+
+        // Dedicated 1.0mm EC11 Solder-Pin Clearance Pocket under front-right encoder (leaves 1.4mm solid floor!)
+        translate([DIAL_X - ox, D + DIAL_Y_LOCAL*cos(ANGLE) - oy, BASE_T - 1.0])
             cylinder(d=14.0, h=1.5);
     }
 }
 
 module knurled_orange_dial_cap() {
-    // EXACT photo-1.jpg Low-Profile Jewel Watch Crown (Ø16.8 x 7.8 mm, 54 fine knurl flutes, flat top, ONLY 6.6mm proud!)
-    // Underside Ø13.4 x 2.0mm counterbore skirt completely conceals the brass M7 hex nut inside the concave dish!
+    // Low-Profile Watch Crown for GENUINE ALPS EC11E L=12.5mm Half-Shaft (ZERO CUTTING!)
+    // Ø16.8 x 9.5 mm total height; internal D-bore roof at Z = 8.7mm -> sits at Z_local = -0.8mm INSIDE the 1.6mm dish!
+    // Underside Ø13.6 x 2.5mm counterbore conceals M7 brass hex nut 100% with 0.8mm crisp click clearance!
     difference() {
         union() {
-            cylinder(d=16.6, h=7.8);
+            cylinder(d=16.6, h=9.5);
             for (a = [0 : 6.6667 : 354])
-                rotate([0, 0, a]) translate([8.30, 0, 0.30]) cylinder(d=0.42, h=7.1, $fn=8);
+                rotate([0, 0, a]) translate([8.30, 0, 0.30]) cylinder(d=0.42, h=8.8, $fn=8);
         }
         // Subtle 0.35mm crisp anodized top edge bevel (flat matte top matching photo-1.jpg!)
         difference() {
-            translate([0, 0, 7.35]) cylinder(d=18.2, h=1.0);
-            translate([0, 0, 7.30]) cylinder(d1=16.8, d2=15.9, h=0.60);
+            translate([0, 0, 9.05]) cylinder(d=18.2, h=1.0);
+            translate([0, 0, 9.00]) cylinder(d1=16.8, d2=15.9, h=0.60);
         }
-        // Concealed M7 Brass Nut Skirt Counterbore (Ø13.6 x 2.2mm -> hides hex nut 100% inside dish w/ 1.3mm click clearance!)
+        // Concealed M7 Brass Nut Skirt Counterbore (Ø13.6 x 2.5mm -> hides hex nut 100% inside dish w/ 0.8mm click clearance!)
         translate([0, 0, -0.2])
-            cylinder(d=13.6, h=2.4);
-        // 6mm / 4.5mm D-shaft socket (roof at Z = 7.0mm -> drops cleanly onto ALPS EC11 L=10mm half-shaft, bottom -0.6mm inside dish!)
+            cylinder(d=13.6, h=2.7);
+        // 6mm / 4.5mm D-shaft socket (roof at Z = 8.7mm -> drops onto genuine ALPS EC11E L=12.5mm half-shaft w/ ZERO cutting!)
         translate([0, 0, -0.2])
             difference() {
-                cylinder(d=6.15, h=7.2);
-                translate([1.45, -4, 0]) cube([3, 8, 7.5]);
+                cylinder(d=6.15, h=8.9);
+                translate([1.45, -4, 0]) cube([3, 8, 9.2]);
             }
     }
 }

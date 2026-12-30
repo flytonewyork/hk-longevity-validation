@@ -161,13 +161,13 @@ int main() {
     assert(ctrl.st.speaker_active == false);
     passed++;
 
-    // 16. Swiss Sensirion SEN66 Overnight Pulsed-Silence Scheduler (98.3% 0.0 dBA overnight!)
+    // 16. Swiss Sensirion SEN66 Overnight Pulsed-Silence Scheduler (45s pulse w/ 30s PM2.5 settling = 97.5% 0.0 dBA overnight!)
     ctrl.st.has_sen66 = true;
     ctrl.st.hour = 2; ctrl.st.minute = 15;
     assert(ctrl.st.sen66_fan_active(10) == false); // 02:15 -> 0 RPM silent sleep!
     ctrl.st.hour = 2; ctrl.st.minute = 30;
-    assert(ctrl.st.sen66_fan_active(10) == true);  // 02:30:10 -> 30s clinical pulse!
-    assert(ctrl.st.sen66_fan_active(40) == false); // 02:30:40 -> back to 0 RPM!
+    assert(ctrl.st.sen66_fan_active(40) == true);  // 02:30:40 -> stabilized PM2.5+CO2 sample inside 45s pulse!
+    assert(ctrl.st.sen66_fan_active(50) == false); // 02:30:50 -> back to 0 RPM!
     ctrl.st.hour = 10; ctrl.st.minute = 15;
     assert(ctrl.st.sen66_fan_active(10) == true);  // Daytime -> continuous sampling
     passed++;

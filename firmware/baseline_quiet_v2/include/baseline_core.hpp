@@ -111,10 +111,10 @@ struct DeviceState {
     bool pm25_is_indoor = true;
 
     // Overnight Pulsed-Silence Scheduler: fan sleeps at 0 RPM (0.0 dBA) during 22:00-07:00,
-    // waking for a single 30s pulse at :00 and :30 (98.3% silent all night!)
+    // waking for a 45s pulse at :00 and :30 (30s Sensirion PM2.5 settling + 15s stabilized read = 97.5% silent all night!)
     bool sen66_fan_active(uint8_t sec) const {
         if (!has_sen66) return false;
-        if (hour >= 22 || hour < 7) return ((minute % 30) == 0) && (sec < 30);
+        if (hour >= 22 || hour < 7) return ((minute % 30) == 0) && (sec < 45);
         return true; // Continuous daytime sampling
     }
 

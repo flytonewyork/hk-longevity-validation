@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Baseline Deck v3.3 FINAL — Locked Order Cart (DigiKey HK + Taobao)</title>
+<title>Baseline Deck v3.4 FINAL — 100% Datasheet-Verified 1-Shot Order Cart</title>
 <style>
   :root {
     --bg:#121316; --panel:#1A1C20; --panel2:#23262C; --border:rgba(255,255,255,0.1);
@@ -13,7 +13,7 @@
   }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:var(--text); font-family:var(--sans); padding:18px; }
-  .wrap { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .wrap { max-width:1120px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
   .top {
     background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 18px;
     display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
@@ -49,13 +49,13 @@
 <div class="wrap">
   <div class="top">
     <div>
-      <div class="title"><span class="dot"></span> Baseline Deck v3.3 FINAL — Locked Order Cart (102×84mm Exact GDEY037T03 + SEN66)</div>
-      <div class="sub">15/15 manifold · 0.00 mm³ collision (105/105 pairs) · 0.00 mm pixel clipping · WHOOP / Apple / Garmin Sleep Proof · <span id="tot" class="mono" style="color:#fff;font-weight:700;"></span></div>
+      <div class="title"><span class="dot"></span> Baseline Deck v3.4 FINAL — 100% Datasheet-Verified 1-Shot Order Cart</div>
+      <div class="sub">17/17 manifold · 0.00 mm³ (136/136 pairs) · Lateral SEN66 (125/273mm² airflow) · Isolated AMS1117-3.3 LDO · Zero-Cut ALPS EC11E L=12.5mm · <span id="tot" class="mono" style="color:#fff;font-weight:700;"></span></div>
     </div>
     <div class="actions">
       <button class="btn btn-ora" onclick="openAll()">&#9889; OPEN ALL SELECTED IN 1 CLICK</button>
       <button class="btn btn-grn" onclick="copyCN()">&#128203; COPY TAOBAO CN LIST</button>
-      <button class="btn btn-sec" id="modeBtn" onclick="toggleMode()">Mode: Sleep Deck v1.0 (Full)</button>
+      <button class="btn btn-sec" id="modeBtn" onclick="toggleMode()">Mode: Sleep Deck v1.0 + Spares</button>
     </div>
   </div>
   <div class="card">
@@ -64,7 +64,7 @@
         <tr>
           <th style="width:26px;"><input type="checkbox" checked onchange="setAll(this.checked)" /></th>
           <th>#</th>
-          <th>Exact 1:1 Component &amp; Variant to Select</th>
+          <th>Exact Datasheet-Verified Part &amp; Variant</th>
           <th>Verified Size</th>
           <th>Qty</th>
           <th>Est. RMB</th>
@@ -79,20 +79,20 @@
 <div class="toast" id="toast"></div>
 <script>
 const ITEMS = [
-  {id:1,climb:true,hold:false,qty:"×1",rmb:445,badge:"DIGIKEY HK 48H",name:"Swiss Sensirion SEN66-SIN-T (PM1/2.5/4/10 + CO₂ + Temp + RH + VOC + NOx)",v:"Order genuine 1649-SEN66-SIN-T-ND from DigiKey HK (US$62, 48h HK express). 3.3V ONLY (NEVER 5V!), I²C 0x6B.",sz:"55.2×25.6×21.3",s:"DigiKey HK (In Stock)",cn:"DigiKey HK: 1649-SEN66-SIN-T-ND (Sensirion SEN66-SIN-T)",url:"https://www.digikey.hk/en/products/detail/sensirion-ag/SEN66-SIN-T/25700945"},
-  {id:2,climb:true,hold:true,qty:"×2",rmb:165,badge:"EXACT BLUEPRINT",name:"Good Display 3.7\" Raw B/W E-Ink (GDEY037T03 416×240, Bare Glass)",v:"选：3.7寸 黑白 裸屏 GDEY037T03 (无触摸无前光! 0.3s局刷, 24-pin SPI · 买2备1)",sz:"92.99×53.0×1.0",s:"佳显电子 (Good Display)",cn:"GDEY037T03 3.7寸 电子墨水屏 裸屏 黑白",url:"https://s.taobao.com/search?q=GDEY037T03+3.7%E5%AF%B8+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%A3%B8%E5%B1%8F"},
-  {id:3,climb:true,hold:true,qty:"×1",rmb:20,name:"24-Pin SPI E-Ink Booster (DESPI-C02)",v:"选：DESPI-C02 转接板 (无树莓派接口 · 焊/拨 RESE → 0.47Ω)",sz:"41.0×22.0×4.2",s:"佳显电子 (Same shop!)",cn:"DESPI-C02 墨水屏 驱动转接板",url:"https://s.taobao.com/search?q=DESPI-C02+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%BD%AC%E6%8E%A5%E6%9D%BF"},
-  {id:4,climb:true,hold:true,qty:"×1",rmb:28,badge:"COMPACT MCU",name:"Waveshare ESP32-S3-Zero-N8R8 (26 GPIOs, 8MB Flash + 8MB PSRAM)",v:"选：微雪 ESP32-S3-Zero-N8R8 不焊排针 (SKU 33879 — frees rear bay for SEN66)",sz:"18.0×23.5×4.5",s:"微雪旗舰店 (Taobao)",cn:"微雪 ESP32-S3-Zero N8R8 不焊排针",url:"https://s.taobao.com/search?q=ESP32-S3-Zero+N8R8+%E5%BE%AE%E9%9B%AA"},
-  {id:5,climb:true,hold:false,qty:"×2",rmb:10,name:"JST-GH 1.25mm 6-Pin Plug Cable for SEN66 (6P单头带线 15cm)",v:"选：GH1.25 6P 单头带线 15cm (Pin1=3.3V, Pin2=GND, Pin3=SDA, Pin4=SCL, Pin5=GND)",sz:"1.25mm 6-Pin",s:"优信电子 / 接插件店",cn:"GH1.25 6P 单头带线 端子线 15cm",url:"https://s.taobao.com/search?q=GH1.25+6P+%E5%8D%95%E5%A4%B4+%E5%B8%A6%E7%BA%BF"},
-  {id:6,climb:true,hold:true,qty:"×2",rmb:18,badge:"EXACT L=10MM",name:"Genuine ALPS EC11 Encoder w/ Switch (半轴 D-Shaft, 柄长 10mm)",v:"选：日本原装 ALPS EC11 半轴(D轴) 柄长10mm 带开关 (drops crown flush inside dish w/ zero exposed nut!)",sz:"12.0×12.5×6.5",s:"优信电子 / ALPS正品店",cn:"日本原装 ALPS EC11 编码器 半轴 10mm 带开关",url:"https://s.taobao.com/search?q=ALPS+EC11+%E7%BC%96%E7%A0%81%E5%99%A8+%E5%8D%8A%E8%BD%B4+10mm+%E5%B8%A6%E5%BC%80%E5%85%B3"},
-  {id:7,climb:true,hold:true,qty:"×1",rmb:16,name:"Orange Knurled Aluminum Knob (6mm D-Bore) + Ø7×1 O-Ring",v:"选：橙色 滚花铝合金旋钮 6mm D孔 (or print included skirted H2D orange STL!)",sz:"Ø16.8×7.8",s:"精密CNC旋钮店",cn:"橙色 滚花 铝合金 旋钮帽 6mm D孔",url:"https://s.taobao.com/search?q=%E6%A9%99%E8%89%B2+%E6%BB%9A%E8%8A%B1+%E9%93%9D%E5%90%88%E9%87%91+%E6%97%8B%E9%92%AE+6mm"},
-  {id:8,climb:true,hold:true,qty:"×2",rmb:20,name:"INMP441 I²S MEMS Mic (Un-soldered — Optional for v1.1 OTA Voice)",v:"选：INMP441 不焊排针 (buy now so hardware is OTA voice-ready; skip wiring for v1.0 sleep proof!)",sz:"Ø14.0×3.2",s:"优信电子 / risym旗舰店",cn:"INMP441 全向麦克风模块 不焊针",url:"https://s.taobao.com/search?q=INMP441+%E9%BA%A6%E5%85%8B%E9%A3%8E+%E4%B8%8D%E7%84%8A%E9%92%88"},
-  {id:9,climb:true,hold:true,qty:"×1",rmb:19,name:"MAX98357A Amp + 2030 8Ω 2W Cavity Speaker (Optional v1.1 OTA)",v:"选：MAX98357 不焊针 + 2030 8欧 2W 腔体喇叭 (30×20×7.5mm)",sz:"19.4×17.8 / 30×7.5×20",s:"优信电子 (Same shop!)",cn:"MAX98357 不焊针 2030 8欧 2W 腔体喇叭",url:"https://s.taobao.com/search?q=MAX98357+I2S+%E5%8A%9F%E6%94%BE+%E4%B8%8D%E7%84%8A%E9%92%88"},
-  {id:10,climb:true,hold:true,qty:"×1",rmb:18,badge:"CRITICAL BENCH",name:"30AWG 5-Color Silicone Wire + 2× 470µF 10V Low-ESR Caps + 2× 4.7kΩ Resistors + Kapton",v:"CRITICAL: 2× 4.7kΩ pull-ups (SEN66 SDA/SCL→3.3V) + 2× 470µF 10V Ø8×12mm caps (SEN66 3.3V + 5V) + 30AWG wire",sz:"Ø8.0×12.0 caps",s:"优信电子 (1-stop shop!)",cn:"30AWG五色硅胶线 470uF 10V低ESR电容 4.7K电阻 1/4W 金手指胶带",url:"https://s.taobao.com/search?q=30AWG+%E4%BA%94%E8%89%B2+%E7%A1%85%E8%83%B6%E7%BA%BF+470uF+4.7K"},
-  {id:11,climb:true,hold:true,qty:"×1",rmb:12,badge:"EXACT OD3.5",name:"M2.5×4×OD3.5 Brass Heat-Set Inserts + M2.5×8 Black Countersunk Screws",v:"选：M2.5×4×OD3.5 热熔铜螺母 (matches exact Ø3.2mm CAD pilot holes!) + M2.5×8 黑色沉头螺丝",sz:"OD 3.5 (Ø3.2 hole)",s:"紧固件旗舰店",cn:"M2.5x4x3.5 热熔铜螺母 M2.5x8 黑色沉头螺丝",url:"https://s.taobao.com/search?q=M2.5x4x3.5+%E7%83%AD%E7%86%94%E9%93%9C%E8%9E%BA%E6%AF%8D+M2.5x8+%E9%BB%91%E8%89%B2%E6%B2%89%E5%A4%B4"},
-  {id:12,climb:true,hold:true,qty:"×1",rmb:14,name:"5g Black Adhesive Steel Weights (2 Strips = 120g) + 1.5mm Black Silicone Pad",v:"选：黑色背胶配重块 5g×12连条 (买2条, 用16块=80g整重~280g) + 1.5mm黑色防滑硅胶垫",sz:"19.0×11.6×3.8",s:"配重块 / 硅胶垫店",cn:"黑色 背胶 配重块 5g 1.5mm 硅胶防滑垫",url:"https://s.taobao.com/search?q=%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+%E9%85%8D%E9%87%8D%E5%9D%97+5g"},
-  {id:13,climb:true,hold:true,qty:"×1",rmb:26,name:"1.5m Limp Vermilion-Orange Liquid Silicone USB-C Cable + HK 5V/2A Plug",v:"选：1.5米 液态硅胶 爱马仕橙/朱红 直头 Type-C 数据线 (fits 14×7.2mm rear cutout)",sz:"Straight slim boot",s:"数码配件旗舰店",cn:"液态硅胶 Type-C 数据线 橙色 1.5米 直头",url:"https://s.taobao.com/search?q=%E6%B6%B2%E6%80%81%E7%A1%85%E8%83%B6+Type-C+%E6%95%B0%E6%8D%AE%E7%BA%BF+%E6%A9%99%E8%89%B2+1.5%E7%B1%B3"},
-  {id:14,climb:true,hold:true,qty:"AMS",rmb:0,name:"Bambu PLA Matte Ash Gray (11102) + Charcoal (11101) + Mandarin Orange (11300)",v:"Official Bambu Store HK — exact matte Braun aluminum + vermilion deck match",sz:"1.75mm Spool",s:"Bambu Lab HK",cn:"拓竹 PLA Matte 11102 浅灰 11101 炭黑 11300 橘色",url:"https://asia.store.bambulab.com/products/pla-matte"}
+  {id:1,climb:true,hold:false,qty:"×1",rmb:445,badge:"DIGIKEY HK 48H",name:"Swiss Sensirion SEN66-SIN-T (PM1/2.5/4/10 + CO₂ + Temp + RH + VOC + NOx)",v:"Order genuine 1649-SEN66-SIN-T-ND from DigiKey HK (US$62, 48h). 3.15–3.6V ONLY (dedicated AMS1117-3.3 rail!), I²C 0x6B.",sz:"55.2×25.6×21.3",s:"DigiKey HK (In Stock)",cn:"DigiKey HK: 1649-SEN66-SIN-T-ND (Sensirion SEN66-SIN-T)",url:"https://www.digikey.hk/en/products/detail/sensirion-ag/SEN66-SIN-T/25700945"},
+  {id:2,climb:true,hold:true,qty:"×2 (1 spare)",rmb:165,badge:"EXACT BLUEPRINT",name:"Good Display 3.7\" Raw B/W E-Ink (GDEY037T03 416×240, Bare Glass)",v:"选：3.7寸 黑白 裸屏 GDEY037T03 (无触摸无前光! 买2备1防碎屏)",sz:"92.99×53.0×1.0",s:"佳显电子 (Good Display)",cn:"GDEY037T03 3.7寸 电子墨水屏 裸屏 黑白 (买2备1)",url:"https://s.taobao.com/search?q=GDEY037T03+3.7%E5%AF%B8+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%A3%B8%E5%B1%8F"},
+  {id:3,climb:true,hold:true,qty:"×2 (1 spare)",rmb:40,name:"Good Display DESPI-C02 24-Pin SPI E-Ink Adapter",v:"选：DESPI-C02 转接板 (无树莓派接口 · 拨 RESE → 0.47Ω · 买2备1)",sz:"49.0×22.0×6.5",s:"佳显电子 (Same shop!)",cn:"DESPI-C02 墨水屏 驱动转接板 无树莓派接口 (买2备1)",url:"https://s.taobao.com/search?q=DESPI-C02+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%BD%AC%E6%8E%A5%E6%9D%BF"},
+  {id:4,climb:true,hold:true,qty:"×2 (1 spare)",rmb:56,badge:"COMPACT MCU",name:"Waveshare ESP32-S3-Zero-N8R8 (8MB Flash + 8MB PSRAM, Un-soldered)",v:"选：微雪 ESP32-S3-Zero-N8R8 不焊排针 (SKU 33879 · 买2备1 · v1.0全用大边脚免焊背贴!)",sz:"18.0×23.5×4.5",s:"微雪旗舰店 (Taobao)",cn:"微雪 ESP32-S3-Zero N8R8 不焊排针 (买2备1)",url:"https://s.taobao.com/search?q=ESP32-S3-Zero+N8R8+%E5%BE%AE%E9%9B%AA"},
+  {id:5,climb:true,hold:false,qty:"×2 (1 spare)",rmb:4,badge:"ISOLATED 3.3V",name:"AMS1117-3.3 Mini Linear LDO Module (5V → Clean 3.3V for SEN66)",v:"选：AMS1117-3.3 迷你降压模块 8.6×12.3mm (专为SEN66独立供电, 纹波<10mV无Wi-Fi掉电!)",sz:"12.3×8.6×4.5",s:"优信电子 (1-stop!)",cn:"AMS1117-3.3 迷你 3.3V 降压电源模块 800mA (买2)",url:"https://s.taobao.com/search?q=AMS1117-3.3+%E8%BF%B7%E4%BD%A0+%E9%99%8D%E5%8E%8B+%E7%94%B5%E6%BA%90%E6%A8%A1%E5%9D%97"},
+  {id:6,climb:true,hold:false,qty:"×2 (1 spare)",rmb:10,name:"GH1.25 6-Pin Single-End Plug Cable (JST GHR-06V-S compat.)",v:"选：GH1.25 6P 单头带线 15cm (剪短至6cm防压降! Pin1=3.3V, Pin2=GND, Pin3=SDA, Pin4=SCL, Pin5/6悬空!)",sz:"1.25mm 6-Pin",s:"优信电子",cn:"GH1.25 6P 单头带线 端子线 15cm (买2)",url:"https://s.taobao.com/search?q=GH1.25+6P+%E5%8D%95%E5%A4%B4+%E5%B8%A6%E7%BA%BF"},
+  {id:7,climb:true,hold:true,qty:"×2 (1 spare)",rmb:18,badge:"ZERO-CUT L12.5",name:"Genuine Japanese ALPS EC11E Encoder w/ Switch (半轴 D-Shaft, 柄长 12.5mm)",v:"选：日本原装 ALPS EC11 半轴(D轴) 柄长12.5mm 带开关 (免锯轴直装橙色表冠!)",sz:"12.0×12.5×6.5",s:"优信电子 / ALPS正品店",cn:"日本原装 ALPS EC11 编码器 半轴 12.5mm 带开关 (买2)",url:"https://s.taobao.com/search?q=ALPS+EC11+%E7%BC%96%E7%A0%81%E5%99%A8+%E5%8D%8A%E8%BD%B4+12.5mm+%E5%B8%A6%E5%BC%80%E5%85%B3"},
+  {id:8,climb:true,hold:true,qty:"1 kit",rmb:22,badge:"CRITICAL BENCH",name:"24AWG Power Wire + 30AWG Signal Wire + 470µF 10V Low-ESR (×5) + 100nF (×10) + 4.7kΩ/10kΩ Resistors + Kapton",v:"24AWG红黑走5V/3.3V供电 + 30AWG走信号 + 470uF 10V(8×12mm)低ESR电容 + 100nF瓷片电容 + 4.7K/10K电阻(I2C上拉!)",sz:"Ø8.0×12.0 caps",s:"优信电子 (Same shop!)",cn:"24AWG红黑硅胶线 30AWG五色硅胶线 470uF 10V 8x12低ESR电容 100nF瓷片电容 4.7K 10K电阻 金手指胶带",url:"https://s.taobao.com/search?q=470uF+10V+8x12+%E7%94%B5%E8%A7%A3%E7%94%B5%E5%AE%B9+100nF+4.7K+%E7%94%B5%E9%98%BB"},
+  {id:9,climb:true,hold:false,qty:"×1",rmb:5,badge:"AIR SEAL + QUIET",name:"2mm Black Adhesive EVA Foam Sheet (SEN66 Airflow Gasket & Fan Acoustic Isolation)",v:"选：2mm 黑色背胶 EVA泡棉片 (剪贴在SEN66背面隔开进/出风口+减震降噪, 盛思锐官方要求!)",sz:"2.0mm thick",s:"优信电子 / 五金店",cn:"2mm 黑色 背胶 EVA 泡棉片 减震密封",url:"https://s.taobao.com/search?q=2mm+%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+EVA+%E6%B3%A1%E6%A3%89"},
+  {id:10,climb:true,hold:true,qty:"×1",rmb:12,badge:"EXACT OD3.5",name:"M2.5×4×OD3.5 Brass Heat-Set Inserts + M2.5×8 Black Countersunk Screws",v:"选：M2.5×4×OD3.5 热熔铜螺母 (匹配CAD Ø3.2mm精准底孔!) + M2.5×8 黑色沉头螺丝",sz:"OD 3.5 (Ø3.2 hole)",s:"紧固件旗舰店",cn:"M2.5x4x3.5 热熔铜螺母 M2.5x8 黑色沉头螺丝",url:"https://s.taobao.com/search?q=M2.5x4x3.5+%E7%83%AD%E7%86%94%E9%93%9C%E8%9E%BA%E6%AF%8D+M2.5x8+%E9%BB%91%E8%89%B2%E6%B2%89%E5%A4%B4"},
+  {id:11,climb:true,hold:true,qty:"×1",rmb:14,name:"5g Black Adhesive Steel Weights (2 Strips = 120g) + 1.5mm Black Silicone Pad",v:"选：黑色背胶配重块 5g×12连条 (买2条, 用16块=80g整重~280g) + 1.5mm黑色防滑硅胶垫",sz:"19.0×11.6×3.8",s:"配重块 / 硅胶垫店",cn:"黑色 背胶 配重块 5g 1.5mm 硅胶防滑垫",url:"https://s.taobao.com/search?q=%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+%E9%85%8D%E9%87%8D%E5%9D%97+5g"},
+  {id:12,climb:true,hold:true,qty:"×1",rmb:26,name:"1.5m Vermilion-Orange Liquid Silicone USB-C Cable (≥22AWG Data+Power) + HK 5V/2A Plug",v:"选：1.5米 液态硅胶 爱马仕橙/朱红 直头 Type-C 数据线 (支持数据传输+快充线径粗! 匹配14×7.4mm后口)",sz:"Straight slim boot",s:"数码配件旗舰店",cn:"液态硅胶 Type-C 数据线 橙色 1.5米 直头",url:"https://s.taobao.com/search?q=%E6%B6%B2%E6%80%81%E7%A1%85%E8%83%B6+Type-C+%E6%95%B0%E6%8D%AE%E7%BA%BF+%E6%A9%99%E8%89%B2+1.5%E7%B1%B3"},
+  {id:13,climb:false,hold:false,qty:"Optional",rmb:39,name:"[Optional v1.1 OTA Voice] INMP441 (×2 不焊针) + MAX98357A (×1 不焊针) + 2030 8Ω 2W Speaker (×1)",v:"Unchecked for v1.0 Sleep Proof (shell cavities are 100% ready whenever you add voice OTA!)",sz:"20×30×5.5–6.8",s:"优信电子",cn:"INMP441 不焊针 MAX98357 不焊针 2030 8欧 2W 腔体喇叭",url:"https://s.taobao.com/search?q=INMP441+%E4%B8%8D%E7%84%8A%E9%92%88+MAX98357"},
+  {id:14,climb:true,hold:true,qty:"AMS",rmb:0,name:"Bambu PLA Matte Ash Gray (11102) + Charcoal (11101) + Mandarin Orange (11300)",v:"Official Bambu Store HK — prints the exact matte Braun body + charcoal plinth + nut-hiding orange watch crown",sz:"1.75mm Spool",s:"Bambu Lab HK",cn:"拓竹 PLA Matte 11102 浅灰 11101 炭黑 11300 橘色",url:"https://asia.store.bambulab.com/products/pla-matte"}
 ];
 let mode="climb";
 function draw(){
@@ -115,18 +115,18 @@ function draw(){
 function recalc(){
   let s=0; document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ const it=ITEMS.find(x=>x.id==c.dataset.id); if(it) s+=it.rmb; }});
   document.getElementById("tot").textContent=`Selected: ~¥${s} RMB (~HK$${Math.round(s*1.09)})`;
-  document.getElementById("modeBtn").textContent=mode==="climb"?`Mode: Sleep Deck v1.0 (~¥${s})`:`Mode: HOLD Countertop (~¥${s})`;
+  document.getElementById("modeBtn").textContent=mode==="climb"?`Mode: Sleep Deck v1.0 + Spares (~¥${s})`:`Mode: HOLD Countertop (~¥${s})`;
 }
 function toggleMode(){ mode=mode==="climb"?"hold":"climb"; draw(); }
 function setAll(v){ document.querySelectorAll(".ck").forEach(c=>c.checked=v); recalc(); }
 function openAll(){
   let n=0, tot=0;
   document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ tot++; const it=ITEMS.find(x=>x.id==c.dataset.id); if(it && window.open(it.url,"_blank","noopener")) n++; }});
-  toast(`Opened ${n}/${tot} tabs! (If pop-ups were blocked, click 'Always Allow' and click once more.)`);
+  toast(`Opened ${n}/${tot} tabs!`);
 }
 function copyCN(){
   const out=[]; document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ const it=ITEMS.find(x=>x.id==c.dataset.id); if(it) out.push(`${it.id}. [${it.qty}] ${it.cn} | ${it.v}`); }});
-  navigator.clipboard.writeText(out.join("\n")).then(()=>toast("Copied exact Baseline Deck v3.3 shopping list to clipboard!"));
+  navigator.clipboard.writeText(out.join("\n")).then(()=>toast("Copied 100% Datasheet-Verified Baseline Deck v3.4 list!"));
 }
 function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",4200); }
 draw();

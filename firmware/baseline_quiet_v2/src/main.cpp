@@ -253,8 +253,8 @@ void loop() {
                 sen66_measuring = false;
             }
 
-            // Discard first 10s of airflow spin-up on each 30s night pulse for lab-grade PM2.5 + CO2 accuracy
-            if (sen66_measuring && (now - sen66_started_ms >= 10000)) {
+            // Discard first 32s of airflow/laser spin-up (official Sensirion 30s PM2.5 settling spec, Datasheet Table 2)
+            if (sen66_measuring && (now - sen66_started_ms >= 32000)) {
                 uint8_t pad = 0;
                 bool ready = false;
                 if (sen66.getDataReady(pad, ready) == 0 && ready) {
