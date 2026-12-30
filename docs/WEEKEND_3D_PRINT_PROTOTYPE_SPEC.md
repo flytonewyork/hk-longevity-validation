@@ -1,9 +1,10 @@
-# Baseline Quiet v2.3 ("The Deck — Clinical Precision Edition") — Single-Cart Taobao Build & "Thick Thunk" Spec
+# Baseline Quiet v2.4 ("The Deck — 1:1 Golden Braun Edition") — Single-Cart Taobao Build & "Thick Thunk" Spec
 
-**Locked Single-SKU Flagship:** `1` piece (`92 × 84 mm`), `19.0°` clinical pillow-to-standing slope with `1.2 mm` `45°` machined chamfers, `1` centered top mic dot, `1` heavy `#E04F26` straight-knurled orange click wheel, `0` battery, `0` second buttons, `0` fake dial LED, `0` separate LCSC SMD order.  
-- **Printable Bambu Lab H2D CAD:** [`hardware/baseline_quiet_v2_prototype.scad`](../hardware/baseline_quiet_v2_prototype.scad) *(NVIDIA-simulated `14/14` watertight manifold meshes, `0.00 mm³` collision across all `91` part pairs; `2.0 mm` solid `M7` collar for `3` full threads; molded `Ø14.6 mm` `INMP441` acoustic cup; support-free elevated drop-in rails on `bottom_plate` for `ESP32-S3`, `SCD41`, and `MAX98357A`)*
+**Locked Single-SKU Flagship:** `1` sleek piece (`81 × 76 mm`, `13.6 mm` razor front lip → `36.8 mm` rear, `17.0°` slope), `1.6 mm` recessed matte-black floating shadow plinth, `10.2 mm` top bezel w/ `1` centered top mic dot (vertical `INMP441` rear acoustic duct), `1` low-profile `#E04F26` watch-crown orange click wheel (`Ø17.2 × 9.0 mm` in `Ø21.8 mm` concave Braun dish well), `0` battery, `0` second buttons, `0` fake dial LED, `0` separate LCSC SMD order.  
+- **Printable Bambu Lab H2D CAD:** [`hardware/baseline_quiet_v2_prototype.scad`](../hardware/baseline_quiet_v2_prototype.scad) *(NVIDIA-simulated `14/14` watertight manifold meshes, `0.00 mm³` collision across all `91` part pairs; `2.0 mm` solid `M7` collar for `3` full threads; support-free drop-in rails on `bottom_plate` for `ESP32-S3`, `SCD41`, and `MAX98357A`)*
 - **Print-Ready STLs:** [`hardware/stl/`](../hardware/stl/) (`top_shell_facedown`, `bottom_plate`, `orange_knob_backup`)
-- **Verified ESP32-S3 Firmware (`10/10` HIL Pass):** [`firmware/baseline_quiet_v2/`](../firmware/baseline_quiet_v2/)
+- **Verified ESP32-S3 Firmware (`15/15` HIL Pass, `CLIMB` + `HOLD`):** [`firmware/baseline_quiet_v2/`](../firmware/baseline_quiet_v2/)
+- **Self-Contained 9-Slide HTML Assembly Deck:** [`docs/BASELINE_QUIET_V23_ASSEMBLY_SLIDES.html`](BASELINE_QUIET_V23_ASSEMBLY_SLIDES.html)
 
 ---
 

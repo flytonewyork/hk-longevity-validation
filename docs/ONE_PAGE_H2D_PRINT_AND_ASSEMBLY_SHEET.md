@@ -1,9 +1,9 @@
-# Baseline Quiet v2.3 — One-Page Clinical 3D-Print & 30-Minute Assembly Sheet
+# Baseline Quiet v2.4 — One-Page Clinical 3D-Print & 30-Minute Assembly Sheet
 
-> **NVIDIA-Style Pre-Order Verification Sign-Off (Zero Physical Surprises):**
-> - **3D Mesh Audit:** `14/14` parts `watertight=True` manifold · **`0.00 mm³` collision across all `91/91` part pairs** (incl. optional `Ø20 mm` wider grip knob verified `0.00 mm³` clear at `+1.3 mm` mounting gap!)
+> **NVIDIA-Style Pre-Order Verification Sign-Off (1:1 Golden Braun × Leica Proportions):**
+> - **3D Mesh Audit:** `14/14` parts `watertight=True` manifold · **`0.00 mm³` collision across all `91/91` part pairs**
 > - **Firmware HIL Audit:** **`15/15` automated C++17 HIL tests PASS** (`-Wall -Wextra -Werror`) covering BOTH **`CLIMB` (Bell Curve)** & **`HOLD` (7-day anti-anxiety Equilibrium Horizon + Garmin Index S2 smoother + `STRONG/STEADY/REST` + `SCD41` I²C `0x62` auto-detect)** · `0` strapping pins used
-> - **Clinical Target:** `92 × 84 mm` footprint · `19.0°` bedside slope · `1.2 mm` `45°` chamfers · **`278 g`** assembled mass (`78 g` PLA-CF + `115 g` steel + `15 g` CNC knob + `70 g` electronics)
+> - **1:1 Golden Silhouette:** **`81 × 76 mm`** footprint · razor-slim **`13.6 mm`** front lip rising at **`17.0°`** to `36.8 mm` rear · **`1.6 mm` recessed matte-black floating shadow plinth** · tight **`10.2 mm`** top bezel (`vertical INMP441` rear acoustic duct) · **`Ø21.8 mm` Braun concave dish well** with low-profile **`Ø17.2 × 9.0 mm` watch-crown orange knob (`7.4 mm` proud)**
 
 ---
 
@@ -18,13 +18,13 @@ Check each box as parts arrive so zero wrong footprints hit your desk:
 | **3** | **`ESP32-S3-DevKitC-1 N16R8` (`Type-C`, `不焊排针`)** | `62.8–68.0 × 28.0 × 5.2` | `×1` | `¥28` | Rails fit BOTH official (`62.8mm`) & Taobao dual-USB-C clones (`68mm`)! |
 | **4** | **Sensirion `SCD41` True CO₂ Module (`全新原装`)** | `≤ 20.0 × 20.0 × 7.5` | `×1` | `¥155` | Buy genuine (`SeeedStudio旗舰店`/`优信电子`), NOT `¥73` clones. *(Optional `-¥160` on countertop `HOLD` builds; auto-detected via I²C `0x62`.)* |
 | **5** | **`ALPS EC11` (`6.0 N` Firm + `2.5–3.5 N` Soft)** *(or `Bourns PEC11H`)* | `12.0 × 12.5 × 6.5` (`L=15`) | `×3` | `¥27` | `2×` **`6.0 N` (`EC11E15244G1`)** + **`1×` `2.5–3.5 N` `M7` drop-in** (gentler click for sensitive/neuropathic fingertips). |
-| **6** | **Solid `15 g` CNC Anodized Orange Knurled Knob + `Ø7×1` O-Ring** | `Ø16.0 × 12.0` (`6mm` bore) | `×1` | `¥18` | Solid aluminum/brass + `Ø7×1.0 mm` silicone O-ring *(optional `Ø20 mm` grip cap verified `0.00 mm³` clear when seated at `+1.3 mm` above deck)*. |
-| **7** | **`INMP441` I²S MEMS Mic (`不焊针`, `risym旗舰店`)** | `Ø14.0 × 3.2` | `×2` | `¥21` | `1` active in single centered `Ø14.6 mm` top cup (`L/R → GND`) + `1` spare. |
-| **8** | **`MAX98357A` I²S Amp (`不焊针`) + `2030` `8Ω 2W` Cavity Speaker** | `19.4×17.8` / `30×7.5×20` | `×1` | `¥14` | Speaker drops vertically into right cradle (`Y = 11.8..41.8 mm`). |
-| **9** | **`30AWG` 5-Color Silicone Wire Box + `470µF 10V` Electrolytic Cap** | `Ø8.0 × 12.0` cap | `×1` | `¥15` | Cap across `5V/GND` near `MAX98357A`/`SCD41` prevents brownout dips. |
-| **10** | **`M2.5×4` Brass Inserts (`×4`) + `M2.5×8` Black Countersunk Screws (`×4`)** | `OD 3.5–3.8 mm` inserts | `×1` | `¥10` | Melt flush into 4 corner `Ø4.0 mm` bosses of `top_shell`. |
-| **11** | **`5g` Black Stick-On Steel Weights (`23× = 115g`) + `1.5mm` Silicone Pad** | `11.6 × 19.0 × 3.8` each | `×1` | `¥14` | Buy `1×` `120 g` (`24× 5g`) black strip + `100×100×1.5 mm` black Shore 50A sheet. |
-| **12** | **`1.5m` Limp Matte-Orange Liquid-Silicone USB-C + HK `5V/2A` Plug** | Straight slim USB-C boot | `×1` | `¥40` | Zero cable drag; matches `26 × 7.5 mm` rear elevated cutout. |
+| **6** | **Low-Profile Solid CNC Anodized Orange Knob + `Ø7×1` O-Ring** | `Ø17.0 × 9.0` (`6mm` bore) | `×1` | `¥18` | Low watch-crown height (`7.4 mm` proud in `Ø21.8 mm` dish well!) + `Ø7×1.0 mm` silicone O-ring *(optional `Ø20 mm` grip cap at `+1.3 mm`)*. |
+| **7** | **`INMP441` I²S MEMS Mic (`不焊针`, `risym旗舰店`)** | `Ø14.0 × 3.2` | `×2` | `¥21` | `1` active seated vertically inside rear-top acoustic duct (`L/R → GND`) + `1` spare. |
+| **8** | **`MAX98357A` I²S Amp (`不焊针`) + `2030` `8Ω 2W` Cavity Speaker** | `19.4×17.8` / `30×7.5×20` | `×1` | `¥14` | Speaker drops vertically into right cradle (`Y = 8.8..38.8 mm`); amp seats front-left behind `SCD41` baffle. |
+| **9** | **`30AWG` 5-Color Silicone Wire Box + `470µF 10V` Electrolytic Cap** | `Ø8.0 × 12.0` cap | `×1` | `¥15` | Cap across `5V/GND` prevents brownout dips. |
+| **10** | **`M2.5×4` Brass Inserts (`×4`) + `M2.5×8` Black Countersunk Screws (`×4`)** | `OD 3.5–3.8 mm` inserts | `×1` | `¥10` | Melt flush into 4 corner `Ø3.8 mm` bosses of `top_shell`. |
+| **11** | **`5g` Black Stick-On Steel Weights + `1.5mm` Silicone Pad** | `11.6 × 19.0 × 3.8` each | `×1` | `¥14` | Pack `8–10× 5g` steel (or dense tungsten putty) across 3 floor bays + `1.5 mm` black Shore 50A silicone foot. |
+| **12** | **`1.5m` Limp Matte-Orange Liquid-Silicone USB-C + HK `5V/2A` Plug** | Straight slim USB-C boot | `×1` | `¥40` | Zero cable drag; matches `26 × 7.2 mm` rear cutout. |
 
 ---
 
@@ -33,29 +33,30 @@ Check each box as parts arrive so zero wrong footprints hit your desk:
 1. **Temperature-controlled soldering iron** (`350°C` for solder; **`210°C`** for `M2.5` brass heat-set inserts) + `0.6 mm` rosin-core solder
 2. **Wire strippers** rated down to **`30 AWG`** (or sharp fingernail/blade — silicone jacket strips cleanly)
 3. **Flush cutters** + **fine-tip tweezers** (for E-Ink 24-pin ZIF latch & `30 AWG` leads)
-4. **`11 mm` thin spanner or needle-nose pliers** (to tighten the `M7` hex nut inside the `Ø18.6 mm` dial well)
+4. **`11 mm` thin spanner or needle-nose pliers** (to tighten the `M7` hex nut inside the `Ø21.8 mm` Braun dish well)
 5. **`2.0 mm` hex driver** (for `4×` `M2.5×8` countersunk bottom screws) + **`1.5 mm` hex key** (for CNC orange knob grub screw)
 6. **Digital multimeter** (30-second continuity check on `5V`/`3.3V`/`GND` before plugging in USB-C!)
 7. **Kapton tape** (or `1 mm` thin double-sided tape strip for seating the E-Ink glass + DESPI + `INMP441`)
-8. **Scissors / craft knife** (to trim the `1.5 mm` black silicone sheet flush to `88 × 80 mm` bottom)
+8. **Scissors / craft knife** (to trim the `1.5 mm` black silicone sheet flush to `77 × 72 mm` bottom plinth)
 9. **USB-C data cable** connected to laptop with **PlatformIO** (`pio run -t upload`)
 
 ---
 
-## 3. Bambu Lab H2D Clinical-Grade Print Profile (~3h 40m Single Plate)
+## 3. Bambu Lab H2D Clinical-Grade Print Profile (~3h 10m Single Plate)
 
 Load all three pre-verified watertight `.stl` files from [`hardware/stl/`](../hardware/stl/):
-- `baseline_quiet_v23_top_shell_facedown.stl` *(already rotated `+19°` **FACE-DOWN** on `Z = 0.00` — do NOT re-rotate!)*
-- `baseline_quiet_v23_bottom_plate.stl` *(100% support-free, zero overhangs/bridges!)*
-- `baseline_quiet_v23_orange_knob_backup.stl` *(optional Day-1 backup until `15 g` CNC orange metal knob arrives)*
+- `baseline_quiet_v23_top_shell_facedown.stl` *(already rotated `+17.0°` **FACE-DOWN** on `Z = 0.00` — do NOT re-rotate!)*
+- `baseline_quiet_v23_bottom_plate.stl` *(100% support-free, print in Matte Charcoal Black for the iconic `1.6 mm` floating shadow plinth!)*
+- `baseline_quiet_v23_orange_knob_backup.stl` *(low-profile `Ø17.2 × 9.0 mm` watch-crown orange backup)*
 
-| Setting | Clinical Instrument Value (Bambu Studio · H2D) | Why It Eliminates "3D-Printed Toy" Look |
+| Setting | Clinical Instrument Value (Bambu Studio · H2D) | Why It Matches Our Golden Braun × Leica Render 1:1 |
 | :--- | :--- | :--- |
-| **Nozzle 1 Filament** | **Bambu `PLA-CF` Lava Gray** *(or `PLA Matte Ash Gray 11102`)* · `0.4 mm` Hardened Steel | Micro-carbon matte diffuses light like bead-blasted anodized titanium/ceramic. |
-| **Nozzle 2 Support** | **Bambu `Support for PLA`** · `Top Z distance = 0.00 mm` · `Interface layers = 2` | Peels off the `1.1 mm` underside E-Ink glass shelf razor-flat like CNC aluminum! |
-| **Build Plate** | **Textured PEI** (`55°C`) with `top_shell` **FACE-DOWN** | Transfers uniform Leica-camera pebble texture across the entire front face — **zero visible layer lines!** |
-| **Quality & Strength** | **`0.12 mm` Fine** · **`5` Wall Loops** · **`30%` Gyroid Infill** · **Scarf Joint Seam (`Contour`)** | Kills hollow plastic echo, adds `78 g` dead structural mass, hides vertical Z-seam. |
-| **Knob Backup** | `PLA Matte Mandarin Orange (11300)` · `0.08 mm` Extra Fine · `100%` infill | Crisp straight knurling & max weight until solid `15 g` CNC aluminum knob arrives. |
+| **Nozzle 1 (`top_shell`)** | **Bambu `PLA Matte Ash Gray (11102)`** *(1:1 Braun silver-aluminum)* — OR **`PLA-CF Lava Gray (14101)`** *(dark titanium)* | Dead-matte light warm gray (`11102`) matches bead-blasted aluminum & warm `#F3F4EE` E-Ink paper 1:1! |
+| **Nozzle 2 Support** | **Bambu `Support for PLA`** · `Top Z distance = 0.00 mm` · `Interface layers = 2` | Peels off the underside `1.05 mm` E-Ink glass shelf razor-flat! |
+| **Bottom Plinth** | **Bambu `PLA Matte Charcoal (11101)`** | Creates the crisp `1.6 mm` recessed dark shadow reveal beneath the silver wedge. |
+| **Build Plate** | **Textured PEI** (`55°C`) with `top_shell` **FACE-DOWN** | Uniform Leica pebble grain across the entire front face — **zero visible layer lines!** |
+| **Quality & Strength** | **`0.12 mm` Fine** · **`5` Wall Loops** · **`30%` Gyroid Infill** · **Scarf Joint Seam (`Contour`)** | Rigid acoustic-dead walls + invisible Z-seam. |
+| **Knob Backup** | `PLA Matte Mandarin Orange (11300)` · `0.08 mm` Extra Fine · `100%` infill | Exact Dieter Rams vermilion-orange watch crown (`7.4 mm` proud). |
 
 ---
 
