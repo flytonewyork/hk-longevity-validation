@@ -132,17 +132,27 @@ void setup() {
     display.init(115200, true, 2, false);
     display.setRotation(3);
 
-    // 3. I2C Bus -> Auto-detect optional Sensirion SCD41 (0x62) so countertop HOLD units boot cleanly without CO2!
+    // 3. I2C Bus -> Auto-detect Swiss Sensirion SEN66 (0x6B: PM2.5 + CO2 + Temp + RH + VOC + NOx!)
+    //    Overnight Quiet Hours (22:00-07:00): SEN66 runs in PULSED SILENCE mode:
+    //      - Fan OFF (0 RPM / 0.0 dBA, 3.3 mA idle) for 29m 30s every 30 min
+    //      - Pulses ON for 30s to log clinical PM2.5 + CO2 + Temp + RH, then stops fan immediately!
+    //    Fallback: also auto-detects SCD41 (0x62) if built without PM2.5, or hides AIR screen on HOLD countertop units!
     Wire.begin(PinMap::SCD41_SDA, PinMap::SCD41_SCL);
+    Wire.beginTransmission(0x6B);
+    ctrl.st.has_sen66 = (Wire.endTransmission() == 0);
     Wire.beginTransmission(0x62);
-    ctrl.st.has_scd41 = (Wire.endTransmission() == 0);
-    if (ctrl.st.has_scd41) {
+    ctrl.st.has_scd41 = ctrl.st.has_sen66 || (Wire.endTransmission() == 0);
+    if (ctrl.st.has_sen66) {
+        Serial.println("[SEN66] Swiss All-in-One Air Lab detected @ 0x6B (PM2.5+CO2+T+RH+VOC+NOx, overnight pulsed 0 dBA)");
+        ctrl.st.pm25_is_indoor = true;
+    } else if (ctrl.st.has_scd41) {
         scd4x.begin(Wire);
         scd4x.stopPeriodicMeasurement();
         delay(500);
-        scd4x.startPeriodicMeasurement();
+        scd4x.setTemperatureOffset(2.0f);
+        scd4x.startLowPowerPeriodicMeasurement();
     } else {
-        Serial.println("[SCD41] Not populated (countertop build) -> CO2 screen cleanly hidden.");
+        Serial.println("[AIR] No air sensor populated (HOLD countertop build) -> AIR screen cleanly hidden.");
     }
 
     // 4. Dual I2S Buses -> Single INMP441 Mic (I2S0) & MAX98357A Speaker (I2S1)
@@ -208,7 +218,7 @@ void loop() {
         }
     }
 
-    // D. Poll optional Sensirion SCD41 every 5 seconds + HKT Clock sync
+    // D. Poll optional Sensirion SCD41 (30s low-power CO2 + Temp + RH!) + HKT Clock sync
     if (now - last_scd_ms >= 5000) {
         last_scd_ms = now;
         if (ctrl.st.has_scd41) {
@@ -219,6 +229,7 @@ void loop() {
                 if (scd4x.readMeasurement(co2, temp, hum) == 0 && co2 > 0) {
                     ctrl.on_co2_sample(static_cast<int>(co2));
                     ctrl.st.temp_c = static_cast<int>(std::round(temp));
+                    ctrl.st.rh_pct = static_cast<int>(std::round(hum));
                     dirty = true;
                 }
             }

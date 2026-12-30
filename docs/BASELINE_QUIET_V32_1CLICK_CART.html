@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baseline Quiet v3.2 FINAL — 1-Click Taobao Shopping Cart</title>
+<style>
+  :root {
+    --bg:#121316; --panel:#1A1C20; --panel2:#23262C; --border:rgba(255,255,255,0.1);
+    --text:#F3F2ED; --muted:#9AA0A6; --orange:#E04F26; --green:#2CC57B;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Inter","Helvetica Neue",Arial,sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); padding:18px; }
+  .wrap { max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:14px; }
+  .top {
+    background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 18px;
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;
+  }
+  .title { display:flex; align-items:center; gap:10px; font-weight:700; font-size:16px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--orange); box-shadow:0 0 10px rgba(224,79,38,0.7); }
+  .sub { font-size:12px; color:var(--muted); margin-top:4px; line-height:1.4; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .btn {
+    border:none; border-radius:9px; padding:11px 16px; font-weight:700; font-size:12.5px; cursor:pointer;
+    display:inline-flex; align-items:center; gap:7px; transition:transform .08s;
+  }
+  .btn:active { transform:scale(.98); }
+  .btn-ora { background:var(--orange); color:#fff; box-shadow:0 4px 18px rgba(224,79,38,0.42); }
+  .btn-grn { background:rgba(44,197,123,.16); color:var(--green); border:1px solid rgba(44,197,123,.4); }
+  .btn-sec { background:var(--panel2); color:var(--text); border:1px solid var(--border); }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:12px 16px; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { text-align:left; font-family:var(--mono); font-size:10px; color:var(--muted); padding:7px 8px; border-bottom:1px solid var(--border); text-transform:uppercase; }
+  td { padding:8px; border-bottom:1px solid rgba(255,255,255,.06); vertical-align:middle; }
+  td a { color:#FF7A54; text-decoration:none; font-weight:700; white-space:nowrap; }
+  td a:hover { text-decoration:underline; }
+  .subv { font-size:11px; color:#A3A8AE; margin-top:2px; }
+  .pill { display:inline-block; font-family:var(--mono); font-size:10px; padding:2px 6px; border-radius:4px; background:rgba(224,79,38,.18); color:#FF8460; margin-left:6px; }
+  .mono { font-family:var(--mono); }
+  .toast {
+    position:fixed; bottom:18px; right:18px; background:#1F2429; border:1px solid var(--green);
+    color:#fff; padding:10px 14px; border-radius:9px; font-size:12px; display:none; z-index:99;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="title"><span class="dot"></span> Baseline Quiet v3.2 FINAL — 1-Click Cart (98×84mm Tight Chin + Swiss SEN66)</div>
+      <div class="sub">1:1 <code>photo-1.jpg</code> · 3.7&quot; GDEY037T03 · Swiss SEN66 (PM2.5+CO₂+Temp+RH+VOC+NOx, pulsed 0 dBA overnight) · 0.00 mm³ collision · <span id="tot" class="mono" style="color:#fff;font-weight:700;"></span></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-ora" onclick="openAll()">&#9889; OPEN ALL SELECTED IN 1 CLICK</button>
+      <button class="btn btn-grn" onclick="copyCN()">&#128203; COPY TAOBAO CN LIST</button>
+      <button class="btn btn-sec" id="modeBtn" onclick="toggleMode()">Mode: CLIMB + SEN66 Full</button>
+    </div>
+  </div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26px;"><input type="checkbox" checked onchange="setAll(this.checked)" /></th>
+          <th>#</th>
+          <th>Exact 1:1 Component &amp; Variant to Select</th>
+          <th>Verified Size</th>
+          <th>Qty</th>
+          <th>Est. RMB</th>
+          <th>Shop / Source</th>
+          <th>1-Click Link</th>
+        </tr>
+      </thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const ITEMS = [
+  {id:1,climb:true,hold:true,qty:"×2",rmb:165,badge:"1:1 SCREEN",name:"Good Display 3.7\" Raw B/W E-Ink (GDEY037T03 416×240)",v:"选：3.7寸 黑白 裸屏 GDEY037T03 (0.3s局刷, 24-pin SPI · 买2片备1片)",sz:"92.99×53.0×1.0",s:"佳显电子 / 微雪旗舰店",cn:"GDEY037T03 3.7寸 电子墨水屏 裸屏 黑白",url:"https://s.taobao.com/search?q=GDEY037T03+3.7%E5%AF%B8+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%A3%B8%E5%B1%8F"},
+  {id:2,climb:true,hold:true,qty:"×1",rmb:20,name:"24-Pin SPI E-Ink Booster (DESPI-C02)",v:"选：DESPI-C02 转接板 (无树莓派接口, RESE拨到0.47Ω)",sz:"41.0×22.0×4.2",s:"佳显电子 / Epaper专业店",cn:"DESPI-C02 墨水屏 驱动转接板",url:"https://s.taobao.com/search?q=DESPI-C02+%E5%A2%A8%E6%B0%B4%E5%B1%8F+%E8%BD%AC%E6%8E%A5%E6%9D%BF"},
+  {id:3,climb:true,hold:true,qty:"×1",rmb:28,badge:"COMPACT MCU",name:"Waveshare ESP32-S3-Zero-N8R8 (26 GPIOs, 8MB Flash + 8MB PSRAM)",v:"选：微雪 ESP32-S3-Zero-N8R8 不焊排针 (SKU 33879 — 给SEN66留出整条后仓!)",sz:"18.0×23.5×4.5",s:"微雪旗舰店 (Taobao)",cn:"微雪 ESP32-S3-Zero N8R8 不焊排针",url:"https://s.taobao.com/search?q=ESP32-S3-Zero+N8R8+%E5%BE%AE%E9%9B%AA"},
+  {id:4,climb:true,hold:false,qty:"×1",rmb:445,badge:"ALL-IN-ONE 6-SENSOR",name:"Swiss Sensirion SEN66-SIN-T (PM1/2.5/4/10 + CO₂ + Temp + RH + VOC + NOx)",v:"选：原装盛思锐 SEN66-SIN-T (3.3V I²C 0x6B, 10年防尘鞘流, 夜间脉冲0分贝 · HK DigiKey/Mouser次日达或淘宝现货)",sz:"55.2×25.6×21.3",s:"淘宝现货 / Mouser HK",cn:"Sensirion SEN66-SIN-T 传感器",url:"https://s.taobao.com/search?q=Sensirion+SEN66"},
+  {id:5,climb:true,hold:false,qty:"×1",rmb:10,name:"JST-GH 1.25mm 6-Pin Plug Cable for SEN66 (6P带线端子)",v:"选：JST GH 1.25mm 6P 单头带线 15cm (插SEN66 6针座, 3.3V供电切勿接5V!)",sz:"1.25mm 6-Pin",s:"电子接插件店",cn:"GH1.25 6P 带线 端子线 15cm",url:"https://s.taobao.com/search?q=GH1.25+6P+%E5%B8%A6%E7%BA%BF+%E7%AB%AF%E5%AD%90%E7%BA%BF"},
+  {id:6,climb:true,hold:true,qty:"×2",rmb:18,name:"Genuine ALPS EC11 Encoder w/ Switch (L=12.5mm D-Shaft)",v:"选：日本原装 ALPS EC11 半轴(D轴) 柄长12.5mm 带开关 (CLIMB重按 / HOLD轻按)",sz:"12.0×12.5×6.5",s:"日本ALPS正品 / 立创C344654",cn:"日本原装 ALPS EC11 编码器 半轴 12.5mm 带开关",url:"https://s.taobao.com/search?q=ALPS+EC11+%E7%BC%96%E7%A0%81%E5%99%A8+%E5%8D%8A%E8%BD%B4+12.5mm+%E5%B8%A6%E5%BC%80%E5%85%B3"},
+  {id:7,climb:true,hold:true,qty:"×1",rmb:16,name:"Anodized Orange Knurled Aluminum Knob + Ø7×1 Silicone O-Ring",v:"选：橙色 滚花铝合金旋钮 6mm D孔 (or print included skirted H2D orange STL!)",sz:"Ø16.8×7.8",s:"精密CNC旋钮店",cn:"橙色 滚花 铝合金 旋钮帽 6mm D孔",url:"https://s.taobao.com/search?q=%E6%A9%99%E8%89%B2+%E6%BB%9A%E8%8A%B1+%E9%93%9D%E5%90%88%E9%87%91+%E6%97%8B%E9%92%AE+6mm"},
+  {id:8,climb:true,hold:true,qty:"×2",rmb:20,name:"INMP441 I²S MEMS Mic (Un-soldered)",v:"选：INMP441 不焊排针 (买2备1, 装顶部中央声学杯)",sz:"Ø14.0×3.2",s:"天猫 risym旗舰店",cn:"INMP441 全向麦克风模块 不焊针",url:"https://s.taobao.com/search?q=INMP441+%E9%BA%A6%E5%85%8B%E9%A3%8E+%E4%B8%8D%E7%84%8A%E9%92%88"},
+  {id:9,climb:true,hold:true,qty:"×1",rmb:14,name:"MAX98357A I²S Class-D Amp (Un-soldered)",v:"选：MAX98357 不焊针",sz:"19.4×17.8×3.5",s:"优信电子",cn:"MAX98357 I2S功放模块 不焊针",url:"https://s.taobao.com/search?q=MAX98357+I2S+%E5%8A%9F%E6%94%BE%E6%A8%A1%E5%9D%97+%E4%B8%8D%E7%84%8A%E9%92%88"},
+  {id:10,climb:true,hold:true,qty:"×1",rmb:5,name:"2030 8Ω 2W Sealed Cavity Speaker",v:"选：2030 8欧 2W 腔体喇叭 (30×20×7.5mm, 右侧竖装)",sz:"30.0×7.5×20.0",s:"微型腔体喇叭店",cn:"2030 8欧 2W 腔体喇叭",url:"https://s.taobao.com/search?q=2030+8%E6%AC%A7+2W+%E8%85%94%E4%BD%93%E5%96%87%E5%8F%AD"},
+  {id:11,climb:true,hold:true,qty:"×1",rmb:15,name:"30AWG 5-Color Soft Silicone Wire Box + 470µF 10V Cap + Kapton Tape",v:"选：30AWG五色盒装特软硅胶线 + 470uF 10V电解电容(Ø8×12) + 10mm金手指胶带",sz:"Ø8.0×12.0 cap",s:"硅胶线专营店",cn:"30AWG 五色盒装 特软硅胶线 470uF 10V",url:"https://s.taobao.com/search?q=30AWG+%E4%BA%94%E8%89%B2%E7%9B%92%E8%A3%85+%E7%89%B9%E8%BD%AF%E7%A1%85%E8%83%B6%E7%BA%BF"},
+  {id:12,climb:true,hold:true,qty:"×1",rmb:12,name:"M2.5×4 Brass Heat-Set Inserts + M2.5×8 Black Countersunk Screws",v:"选：M2.5×4×OD3.5热熔铜螺母 + M2.5×8黑色沉头螺丝",sz:"OD 3.5–3.8",s:"紧固件旗舰店",cn:"M2.5x4x3.5 热熔铜螺母 M2.5x8 黑色沉头螺丝",url:"https://s.taobao.com/search?q=M2.5x4+%E7%83%AD%E7%86%94%E9%93%9C%E8%9E%BA%E6%AF%8D+M2.5x8+%E9%BB%91%E8%89%B2%E6%B2%89%E5%A4%B4"},
+  {id:13,climb:true,hold:true,qty:"×1",rmb:14,name:"5g Black Adhesive Steel Weights (2 Strips = 120g) + 1.5mm Black Silicone Pad",v:"选：黑色背胶配重块 5g×12连条 (买2条, 用16块=80g整重~275g) + 1.5mm黑色硅胶垫",sz:"19.0×11.6×3.8",s:"配重块/硅胶垫店",cn:"黑色 背胶 配重块 5g 1.5mm 硅胶防滑垫",url:"https://s.taobao.com/search?q=%E9%BB%91%E8%89%B2+%E8%83%8C%E8%83%B6+%E9%85%8D%E9%87%8D%E5%9D%97+5g"},
+  {id:14,climb:true,hold:true,qty:"×1",rmb:26,name:"1.5m Limp Vermilion-Orange Liquid Silicone USB-C Cable + HK 5V/2A Plug",v:"选：1.5米 液态硅胶 爱马仕橙/朱红 直头 Type-C 数据线",sz:"Straight boot",s:"数码配件旗舰店",cn:"液态硅胶 Type-C 数据线 橙色 1.5米 直头",url:"https://s.taobao.com/search?q=%E6%B6%B2%E6%80%81%E7%A1%85%E8%83%B6+Type-C+%E6%95%B0%E6%8D%AE%E7%BA%BF+%E6%A9%99%E8%89%B2+1.5%E7%B1%B3"},
+  {id:15,climb:true,hold:true,qty:"AMS",rmb:0,name:"Bambu PLA Matte Ash Gray (11102) + Charcoal (11101) + Mandarin Orange (11300)",v:"Official Bambu Store HK — exact matte Braun aluminum match",sz:"1.75mm Spool",s:"Bambu Lab HK",cn:"拓竹 PLA Matte 11102 浅灰 11101 炭黑 11300 橘色",url:"https://asia.store.bambulab.com/products/pla-matte"},
+  {id:16,climb:true,hold:false,qty:"Alt HK",rmb:0,name:"[HK 2-Day Express Backup] Sensirion SEN66-SIN-T Direct from DigiKey HK (US$62)",v:"If Taobao stock has lead time, order genuine SEN66-SIN-T direct to HK in 48h!",sz:"55.2×25.6×21.3",s:"DigiKey HK (In Stock)",cn:"DigiKey 1649-SEN66-SIN-T-ND",url:"https://www.digikey.com/en/products/detail/sensirion-ag/SEN66-SIN-T/25700945"}
+];
+let mode="climb";
+function draw(){
+  const tb=document.getElementById("tb"); tb.innerHTML="";
+  ITEMS.forEach(it=>{
+    const on = mode==="climb"?it.climb:it.hold;
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td><input type="checkbox" class="ck" data-id="${it.id}" ${on?"checked":""} onchange="recalc()"/></td>
+      <td class="mono" style="color:var(--muted)">${it.id}</td>
+      <td><b>${it.name}</b>${it.badge?`<span class="pill">${it.badge}</span>`:""}<div class="subv">${it.v}</div></td>
+      <td class="mono" style="font-size:11px">${it.sz}</td>
+      <td class="mono">${it.qty}</td>
+      <td class="mono"><b>${it.rmb?"¥"+it.rmb:"—"}</b></td>
+      <td style="font-size:11px;color:var(--muted)">${it.s}</td>
+      <td><a href="${it.url}" target="_blank" rel="noopener">Open &nearr;</a></td>`;
+    tb.appendChild(tr);
+  });
+  recalc();
+}
+function recalc(){
+  let s=0; document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ const it=ITEMS.find(x=>x.id==c.dataset.id); if(it) s+=it.rmb; }});
+  document.getElementById("tot").textContent=`Selected: ~¥${s} RMB (~HK$${Math.round(s*1.09)})`;
+  document.getElementById("modeBtn").textContent=mode==="climb"?`Mode: CLIMB + SEN66 (~¥${s})`:`Mode: HOLD Countertop (~¥${s})`;
+}
+function toggleMode(){ mode=mode==="climb"?"hold":"climb"; draw(); }
+function setAll(v){ document.querySelectorAll(".ck").forEach(c=>c.checked=v); recalc(); }
+function openAll(){
+  let n=0, tot=0;
+  document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ tot++; const it=ITEMS.find(x=>x.id==c.dataset.id); if(it && window.open(it.url,"_blank","noopener")) n++; }});
+  toast(`Opened ${n}/${tot} tabs! (If pop-ups were blocked, click 'Always Allow' in your browser address bar and click once more.)`);
+}
+function copyCN(){
+  const out=[]; document.querySelectorAll(".ck").forEach(c=>{ if(c.checked){ const it=ITEMS.find(x=>x.id==c.dataset.id); if(it) out.push(`${it.id}. [${it.qty}] ${it.cn} | ${it.v}`); }});
+  navigator.clipboard.writeText(out.join("\n")).then(()=>toast("Copied exact Chinese Taobao shopping list to clipboard!"));
+}
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",4200); }
+draw();
+</script>
+</body>
+</html>

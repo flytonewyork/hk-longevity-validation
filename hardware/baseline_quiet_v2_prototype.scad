@@ -11,11 +11,11 @@
 $fn = 64;
 
 W = 98.0;            // Outer width (internal 94.4mm -> fits 92.99mm GDEY037T03 glass cleanly!)
-D = 94.0;            // Outer depth (internal 90.4mm -> sleek 10.0mm top bezel + 33.8mm calm Braun front deck!)
+D = 84.0;            // Tight 1:1 photo-1.jpg depth! (-10mm chin cut -> sleek 30.8mm lower deck hugging the orange crown!)
 PLINTH_H = 1.8;      // Iconic recessed matte-black floating shadow plinth height
-H_FRONT = 10.5;      // Razor-slim 10.5mm front lip (10.7% of width -> EXACT 1:1 photo-1.jpg!)
-ANGLE = 15.5;        // Exact sleek 15.5-deg Braun bedside wedge (rises to H_REAR = 36.57mm at Y = 0)
-L_SLOPE = D / cos(ANGLE); // 97.55 mm sloped top face length
+H_FRONT = 11.0;      // Razor-slim 11.0mm front lip (11.2% of width -> EXACT 1:1 photo-1.jpg!)
+ANGLE = 17.0;        // Exact sleek 17.0-deg Braun bedside wedge (rises to H_REAR = 36.68mm at Y = 0 -> clears 2030 speaker!)
+L_SLOPE = D / cos(ANGLE); // 87.84 mm sloped top face length
 WALL = 1.8;          // Crisp structural wall
 BASE_T = 2.4;        // Bottom plate floor thickness
 R_OUTER = 6.5;       // Signature Braun corner radius
@@ -27,20 +27,18 @@ GLASS_H = 53.5;      // 53.00 + 0.50mm
 WIN_W = 81.6;        // Active window width (83.3% of 98mm body -> exact 8.2mm sleek left/right borders!)
 WIN_H = 47.1;        // Active window height (1.73:1 golden panoramic ratio!)
 GLASS_Y_MARGIN = (GLASS_H - WIN_H) / 2; // 3.20 mm
-// GDEY037T03 has ~3.0mm short side border and ~8.4mm FPC side border; center active window cleanly at X = 8.2..89.8mm!
-// Unmirrored glass spans X = 2.3..95.7mm (0.5mm clearance inside WALL=1.8mm on BOTH sides!)
 GLASS_X0 = 2.3;
 WIN_X0 = (W - WIN_W) / 2; // 8.20 .. 89.80 mm (100% optically centered!)
-TOP_BORDER = 7.2;    // Glass top at -90.35mm -> active window top at -87.15mm = EXACT 10.4mm top bezel!
-MIC_FROM_TOP = 5.2;  // Single centered Ø1.2mm pinhole centered cleanly in the 10.4mm top bezel!
+TOP_BORDER = 6.2;    // Glass top at -81.18mm -> active window top at -77.98mm = EXACT 9.4mm sleek top bezel!
+MIC_FROM_TOP = 4.7;  // Single centered Ø1.2mm pinhole centered cleanly in the 9.4mm top bezel!
 
-// Low-Profile Jewel Watch-Crown Orange Dial (ALPS EC11E15244G1 / 3N Soft Drop-In: 5.0mm M7 bushing, 15.0mm shaft)
-// Active window bottom is at Y_local = -90.35 + 3.2 + 47.1 = -40.05mm (glass bottom at -36.85mm)
-// Dial centered cleanly in lower-right deck at DIAL_Y_LOCAL = -17.5mm (dish Ø22.4mm -> spans -28.7..-6.3mm -> 8.15mm calm bridge to glass!)
-DIAL_X = 76.5;       // Unmirrored -> mirrored sits cleanly front-right at X = 21.5mm (21.5mm from right edge!)
-DIAL_Y_LOCAL = -19.0;
-DIAL_DISH_TOP = 22.8;// Wide smooth shallow Braun concave dish (exact photo-1.jpg!)
-DIAL_DISH_BOT = 18.0;// Cradles Ø16.8mm watch-crown knob with razor-clean 0.6mm dark shadow ring!
+// Low-Profile Jewel Watch-Crown Orange Dial (ALPS EC11 L12.5 D-shaft: 5.0mm M7 bushing)
+// Active window bottom is at Y_local = -30.88mm (glass bottom at -27.68mm)
+// Dial centered tightly at DIAL_Y_LOCAL = -14.8mm (dish Ø22.2mm -> spans -25.9..-3.7mm -> 1.8mm bridge to glass, 3.7mm to front!)
+DIAL_X = 76.5;       // Unmirrored -> mirrored sits cleanly front-right at X = 21.5mm!
+DIAL_Y_LOCAL = -14.8;
+DIAL_DISH_TOP = 22.2;// Wide smooth shallow Braun concave dish (exact photo-1.jpg!)
+DIAL_DISH_BOT = 17.8;// Cradles Ø16.8mm watch-crown knob with razor-clean shadow ring!
 DIAL_WELL_DEPTH = 1.6;
 EC11_HOLE = 7.3;
 
@@ -107,11 +105,7 @@ module top_shell() {
                 translate([0.5, 0.5, PLINTH_H + 0.3])
                     wedge_solid(W - 1.0, D - 1.0, H_FRONT - PLINTH_H - 0.8, ANGLE, R_OUTER - 0.5);
                 union() {
-                    // A. Left Isolated SCD41 CO2 Thermal Baffle Wall (X = 23.0..24.6mm -> 21.2mm bay fits Mini & Grove SCD41!)
-                    translate([WALL + 21.2, WALL - 0.4, BASE_T + 0.3])
-                        cube([1.6, 32.0, 38.0]);
-
-                    // B. Right 2030 Cavity Speaker Cradle (Y = 8.4..39.2mm in tall rear-right cavity -> >4mm headroom!)
+                    // A. Right 2030 Cavity Speaker Cradle (Y = 8.4..39.2mm in tall rear-right cavity -> >1.5mm headroom!)
                     translate([W - WALL - 9.4, 8.4, BASE_T + 0.3])
                         cube([1.6, 31.2, 21.5]);
                     translate([W - WALL - 9.4, 6.8, BASE_T + 0.3])
@@ -119,20 +113,24 @@ module top_shell() {
                     translate([W - WALL - 9.4, 39.4, BASE_T + 0.3])
                         cube([9.8, 1.6, 21.5]);
 
-                    // C. 4x Corner M2.5 Heat-Set Insert Bosses (true Z-datum stops at exact Z = BASE_T!)
+                    // B. 4x Corner M2.5 Heat-Set Insert Bosses (true Z-datum stops at exact Z = BASE_T!)
                     for (p = [[WALL + 3.2, WALL + 3.2], [W - WALL - 3.2, WALL + 3.2],
                               [WALL + 3.2, D - WALL - 3.2], [W - WALL - 3.2, D - WALL - 3.2]])
                         translate([p[0], p[1], BASE_T]) cylinder(d=6.8, h=38.0);
 
-                    // D. Reinforced 360-Deg M7 Thick-Thunk Collar (1.6mm dish + 2.0mm solid collar = 3.6mm total -> 3 full M7 threads!)
+                    // C. Reinforced 360-Deg M7 Thick-Thunk Collar (1.6mm dish + 2.0mm solid collar = 3.6mm total -> 3 full M7 threads!)
                     translate([0, D, H_FRONT])
                         rotate([-ANGLE, 0, 0])
                             translate([DIAL_X, DIAL_Y_LOCAL, -3.6])
                                 cylinder(d=18.2, h=3.6);
 
-                    // E. Internal Rear-Top Acoustic Duct Boss for Vertical INMP441 Mic (ZERO forehead bloat!)
-                    translate([W/2 - 8.2, WALL - 0.4, 17.5])
-                        cube([16.4, 5.4, 19.0]);
+                    // D. Acoustic Bridge Boss for Centered INMP441 Mic (at 9.5mm from top edge -> clears rear wall, E-Ink & SEN66!)
+                    translate([0, D, H_FRONT])
+                        rotate([-ANGLE, 0, 0])
+                            hull() {
+                                translate([W/2, -(L_SLOPE - MIC_FROM_TOP), -2.6]) cylinder(d=4.0, h=2.6);
+                                translate([W/2, -(L_SLOPE - 9.5), -2.6]) cylinder(d=4.0, h=2.6);
+                            }
                 }
             }
         }
@@ -141,10 +139,6 @@ module top_shell() {
         for (p = [[WALL + 3.2, WALL + 3.2], [W - WALL - 3.2, WALL + 3.2],
                   [WALL + 3.2, D - WALL - 3.2], [W - WALL - 3.2, D - WALL - 3.2]])
             translate([p[0], p[1], BASE_T - 0.5]) cylinder(d=3.8, h=5.5);
-
-        // Internal Pocket Inside Rear Acoustic Boss for Vertical INMP441 (Ø14.6 x 4.0mm)
-        translate([W/2, WALL + 2.0, 25.2])
-            rotate([90, 0, 0]) cylinder(d=14.6, h=4.0, center=true);
 
         // Sloped Top-Face Precision Cutouts (exact -ANGLE frame)
         translate([0, D, H_FRONT])
@@ -164,10 +158,10 @@ module top_shell() {
                 translate([GLASS_X0, -(L_SLOPE - TOP_BORDER), -6.0])
                     cube([GLASS_W, GLASS_H, 5.05]);
 
-                // 3. Single Centered Top MEMS Mic Pinhole (Ø1.2 mm) -> connects to vertical INMP441 duct!
+                // 3. Single Centered Top MEMS Mic Pinhole (Ø1.2 mm) -> feeds INMP441 taped cleanly behind top bezel!
                 translate([W/2, -(L_SLOPE - MIC_FROM_TOP), -10]) cylinder(d=1.2, h=15);
 
-                // 4. Sleek Braun Concave Chamfered Dish Well (Ø22.8mm top -> Ø18.0mm floor, 1.6mm deep!) + M7 Hole
+                // 4. Sleek Braun Concave Chamfered Dish Well (Ø22.2mm top -> Ø17.8mm floor, 1.6mm deep!) + M7 Hole
                 translate([DIAL_X, DIAL_Y_LOCAL, -DIAL_WELL_DEPTH])
                     cylinder(d1=DIAL_DISH_BOT, d2=DIAL_DISH_TOP, h=DIAL_WELL_DEPTH + 0.05);
                 translate([DIAL_X, DIAL_Y_LOCAL, 0.02])
@@ -175,19 +169,18 @@ module top_shell() {
                 translate([DIAL_X, DIAL_Y_LOCAL, -10.0]) cylinder(d=EC11_HOLE, h=14);
 
                 // 5. Subtle 0.25mm Laser/Debossed "Baseline" Wordmark on User's Lower-Left Deck!
-                //    Because top_shell() mirrors X and local -Y points uphill toward screen, mirror([0,1,0]) + halign="left"
-                //    places "B" at user's left screen edge (X'=89.8mm) reading upright L->R cleanly!
                 translate([WIN_X0, DIAL_Y_LOCAL, -0.25])
                     mirror([0, 1, 0])
                         linear_extrude(height = 0.6)
                             text("Baseline", size=4.6, font="DejaVu Sans:style=Book", halign="left", valign="center");
             }
 
-        // Left Wall: Dedicated Passive SCD41 CO2 Micro-Vent (3x6 grid into isolated left chamber)
-        for (ix = [0:5])
-            for (iz = [0:2])
-                translate([-2, 11.0 + ix*3.4, 6.5 + iz*3.0])
-                    rotate([0, 90, 0]) cylinder(d=1.3, h=6);
+        // Rear Wall Left-Center: Dedicated Sensirion SEN66 Laser PM2.5 + CO2/T/RH/VOC/NOx Intake & Exhaust Grille
+        // (100% hidden on rear wall -> zero change to photo-1.jpg front silhouette!)
+        for (ix = [0:11])
+            for (iz = [0:3])
+                translate([13.0 + ix*4.0, -2, 6.0 + iz*3.6])
+                    rotate([-90, 0, 0]) cylinder(d=1.8, h=6);
 
         // Right Wall: Dedicated Braun 4x8 Speaker Pin-Grille (aligned with right 2030 speaker cradle!)
         for (ix = [0:7])
@@ -195,14 +188,14 @@ module top_shell() {
                 translate([W - 4, 12.5 + ix*3.2, 6.5 + iz*3.0])
                     rotate([0, 90, 0]) cylinder(d=1.3, h=6);
 
-        // Rear Bottom Center: Slim Dual-USB-C Cutout aligned cleanly with ESP32-S3 on PCB_Z = 3.4mm rails!
-        translate([47.0 - 13.0, -2, PCB_Z - 0.4])
-            cube([26.0, 6, 7.2]);
+        // Rear Wall Right-Center: Slim USB-C Cutout aligned cleanly with Waveshare ESP32-S3-Zero-N8R8!
+        translate([75.0 - 7.0, -2, PCB_Z - 0.4])
+            cube([14.0, 6, 7.2]);
     }
 }
 
 module top_shell_facedown_h2d() {
-    // Pre-oriented +15.5 deg FACE-DOWN on Z = 0 Textured PEI build plate for drop-in Bambu Studio slicing!
+    // Pre-oriented +17.0 deg FACE-DOWN on Z = 0 Textured PEI build plate for drop-in Bambu Studio slicing!
     translate([0, D, 0])
         rotate([180 + ANGLE, 0, 0])
             translate([0, -D, -H_FRONT])
@@ -212,7 +205,7 @@ module top_shell_facedown_h2d() {
 module bottom_plate() {
     // Iconic Recessed Matte-Black Floating Shadow Plinth (Z = 0..1.8mm inset 2.0mm!) + Support-Free Drop-In Rails
     bw = W - 2*WALL - 0.4;     // 94.0 mm (world X = 2.0..96.0mm)
-    bd = D - 2*WALL - 0.4;     // 90.0 mm (world Y = 2.0..92.0mm)
+    bd = D - 2*WALL - 0.4;     // 80.0 mm (world Y = 2.0..82.0mm)
     ox = WALL + 0.2;           // 2.0
     oy = WALL + 0.2;           // 2.0
 
@@ -222,17 +215,14 @@ module bottom_plate() {
             linear_extrude(height = BASE_T)
                 rounded_rect(bw, bd, R_OUTER - 1.4);
 
-            // 1. Low-Profile Drop-In Rails for ESP32-S3-DevKitC-1 (world X = 33.0..61.0mm, Y = 3.2..71.2mm, Z = 3.4mm!)
-            translate([31.8 - ox, 3.6 - oy, BASE_T]) cube([2.4, 67.2, 1.0]);
-            translate([31.6 - ox, 3.6 - oy, BASE_T + 1.0]) cube([1.2, 67.2, 2.2]);
-            translate([59.8 - ox, 3.6 - oy, BASE_T]) cube([2.4, 67.2, 1.0]);
-            translate([61.2 - ox, 3.6 - oy, BASE_T + 1.0]) cube([1.2, 67.2, 2.2]);
+            // 1. Self-Aligning Cradle Ribs for Swiss Sensirion SEN66-SIN-T (55.2 x 25.6 x 21.3 mm at X = 8.6..63.8, Y = 2.2..27.8!)
+            translate([8.6 - ox, 28.0 - oy, BASE_T]) cube([55.2, 1.4, 3.0]);
+            translate([64.0 - ox, 4.0 - oy, BASE_T]) cube([1.4, 24.0, 3.0]);
 
-            // 2. Drop-In Rails for Sensirion SCD41 CO2 (world X = 2.4..22.4mm, Y = 9.0..29.0mm, Z = 3.4mm!)
-            translate([2.2 - ox, 8.8 - oy, BASE_T]) cube([1.8, 20.6, 1.0]);
-            translate([20.6 - ox, 8.8 - oy, BASE_T]) cube([1.8, 20.6, 1.0]);
-            translate([2.2 - ox, 29.2 - oy, BASE_T]) cube([1.8, 1.4, 3.0]);
-            translate([20.6 - ox, 29.2 - oy, BASE_T]) cube([1.8, 1.4, 3.0]);
+            // 2. Drop-In Rails for Waveshare ESP32-S3-Zero-N8R8 (18.0 x 23.5 x 4.5 mm at X = 66.0..84.0, Y = 2.6..26.1, Z = 3.4mm!)
+            translate([65.8 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
+            translate([82.4 - ox, 3.0 - oy, BASE_T]) cube([1.8, 23.2, 1.0]);
+            translate([65.8 - ox, 26.4 - oy, BASE_T]) cube([18.4, 1.4, 2.8]);
 
             // 3. Drop-In Rails for MAX98357A Amp (world X = 3.2..22.6mm, Y = 35.0..52.8mm, Z = 3.4mm!)
             translate([3.0 - ox, 34.8 - oy, BASE_T]) cube([1.8, 18.2, 1.0]);

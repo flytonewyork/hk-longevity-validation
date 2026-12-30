@@ -161,6 +161,17 @@ int main() {
     assert(ctrl.st.speaker_active == false);
     passed++;
 
-    std::printf("ALL %d/15 NVIDIA-GRADE HIL FIRMWARE (CLIMB + HOLD) & 416x240 GDEY037T03 E-INK TESTS PASSED!\n", passed);
+    // 16. Swiss Sensirion SEN66 Overnight Pulsed-Silence Scheduler (98.3% 0.0 dBA overnight!)
+    ctrl.st.has_sen66 = true;
+    ctrl.st.hour = 2; ctrl.st.minute = 15;
+    assert(ctrl.st.sen66_fan_active(10) == false); // 02:15 -> 0 RPM silent sleep!
+    ctrl.st.hour = 2; ctrl.st.minute = 30;
+    assert(ctrl.st.sen66_fan_active(10) == true);  // 02:30:10 -> 30s clinical pulse!
+    assert(ctrl.st.sen66_fan_active(40) == false); // 02:30:40 -> back to 0 RPM!
+    ctrl.st.hour = 10; ctrl.st.minute = 15;
+    assert(ctrl.st.sen66_fan_active(10) == true);  // Daytime -> continuous sampling
+    passed++;
+
+    std::printf("ALL %d/16 NVIDIA-GRADE HIL FIRMWARE (CLIMB + HOLD + SEN66 PULSED SILENCE) & 416x240 E-INK TESTS PASSED!\n", passed);
     return 0;
 }

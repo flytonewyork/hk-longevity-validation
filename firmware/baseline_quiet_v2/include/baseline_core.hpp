@@ -6,7 +6,7 @@
 
 namespace baseline {
 
-// Locked Baseline Quiet v2.3 Hardware GPIO Map (ESP32-S3-DevKitC-1 N16R8, Zero Strapping Pins!)
+// Locked Baseline Quiet v3.2 Hardware GPIO Map (Waveshare ESP32-S3-Zero-N8R8: 26 GPIOs, Zero Strapping Pins!)
 struct PinMap {
     static constexpr int EPD_MOSI = 11;
     static constexpr int EPD_SCK  = 12;
@@ -15,20 +15,20 @@ struct PinMap {
     static constexpr int EPD_RST  = 8;
     static constexpr int EPD_BUSY = 13;
 
-    static constexpr int SCD41_SDA = 4;
+    static constexpr int SCD41_SDA = 4;  // Shared I2C bus -> Sensirion SEN66 (0x6B) or SCD41 (0x62)
     static constexpr int SCD41_SCL = 5;
 
     static constexpr int ENC_A  = 1;
     static constexpr int ENC_B  = 2;
-    static constexpr int ENC_SW = 7;   // 6.0N ALPS EC11E15244G1 / Bourns PEC11H push switch
+    static constexpr int ENC_SW = 7;     // Genuine ALPS EC11 L12.5 D-shaft push switch
 
-    static constexpr int MIC_SCK = 15; // Single centered INMP441
+    static constexpr int MIC_SCK = 15;   // Single centered overhead INMP441
     static constexpr int MIC_WS  = 16;
     static constexpr int MIC_SD  = 17;
 
-    static constexpr int SPK_BCLK = 18; // MAX98357A -> 2030 Cavity Speaker
-    static constexpr int SPK_LRC  = 21;
-    static constexpr int SPK_DIN  = 47;
+    static constexpr int SPK_BCLK = 18;  // MAX98357A -> 2030 Cavity Speaker
+    static constexpr int SPK_LRC  = 38;  // Back pad GPIO38 on Waveshare ESP32-S3-Zero-N8R8
+    static constexpr int SPK_DIN  = 39;  // Back pad GPIO39 on Waveshare ESP32-S3-Zero-N8R8
 };
 
 static constexpr int EPD_W = 416;
@@ -87,7 +87,8 @@ struct HoldEquilibrium {
 
 struct DeviceState {
     OperatingMode mode = OperatingMode::CLIMB;
-    bool has_scd41 = true; // Auto-detected via I2C 0x62 on boot (false on countertop HOLD units!)
+    bool has_sen66 = true; // Auto-detected Swiss Sensirion SEN66 @ I2C 0x6B (PM2.5+CO2+T+RH+VOC+NOx!)
+    bool has_scd41 = true; // True if SEN66 or SCD41 is populated (false on countertop HOLD units!)
 
     Screen screen = Screen::HOME;
     SubMode submode = SubMode::NONE;
@@ -101,8 +102,21 @@ struct DeviceState {
     uint8_t hour = 7;
     uint8_t minute = 14;
     int temp_c = 19;
+    int rh_pct = 52;       // Sensirion SEN66 / SCD41 relative humidity (% RH)
     int co2_ppm = 680;
     int co2_peak_ppm = 1420;
+    int pm25_ugm3 = 6;     // Sensirion SEN66 laser PM2.5 (ug/m3, +/-5 ug/m3 + 5% RESET/WELL certified)
+    int voc_index = 95;    // Sensirion SEN66 VOC index (1-500)
+    int nox_index = 1;     // Sensirion SEN66 NOx index (1-500)
+    bool pm25_is_indoor = true;
+
+    // Overnight Pulsed-Silence Scheduler: fan sleeps at 0 RPM (0.0 dBA) during 22:00-07:00,
+    // waking for a single 30s pulse at :00 and :30 (98.3% silent all night!)
+    bool sen66_fan_active(uint8_t sec) const {
+        if (!has_sen66) return false;
+        if (hour >= 22 || hour < 7) return ((minute % 30) == 0) && (sec < 30);
+        return true; // Continuous daytime sampling
+    }
 
     bool alarm_on = true;
     int alarm_mins = 7 * 60 + 15; // 07:15
@@ -443,10 +457,52 @@ public:
         return static_cast<int>(std::round(190.0 - 62.0 * std::exp(-0.5 * z * z)));
     }
 
-    // Unified entry point dispatches automatically to CLIMB Bell-Curve or HOLD Equilibrium Horizon!
+    // Unified entry point dispatches automatically to AIR sleep lab, CLIMB Bell-Curve, or HOLD Equilibrium Horizon!
     void render_home(const DeviceState& st) {
+        if (st.screen == Screen::AIR && st.has_scd41) {
+            render_air_screen(st);
+            return;
+        }
         if (st.mode == OperatingMode::HOLD) render_hold_equilibrium(st);
         else render_home_bell_curve(st);
+    }
+
+    // Bryan Johnson Sleep-Lab Environment Screen (0.0 dBA solid-state SCD41 CO2/Temp/RH + honest Wi-Fi PM2.5!)
+    void render_air_screen(const DeviceState& st) {
+        clear();
+        char buf[64];
+        std::snprintf(buf, sizeof(buf), "%02u:%02u  SLEEP AIR", st.hour, st.minute);
+        draw_text(16, 10, buf, 2, 1);
+        draw_text(308, 10, "0.0 DBA", 2, 1);
+        hline(16, 400, 34, 2);
+
+        // Top-Left: CO2 (SCD41)
+        draw_text(16, 48, "CO2  SCD41", 2, 1);
+        std::snprintf(buf, sizeof(buf), "%d", st.co2_ppm);
+        draw_text(16, 72, buf, 4, 1);
+        draw_text(142, 86, "PPM", 2, 1);
+
+        // Top-Right: PM2.5 (Honest source tag: ROOM HEPA vs HK OUT!)
+        draw_text(224, 48, st.pm25_is_indoor ? "PM2.5 ROOM" : "PM2.5 HK OUT", 2, 1);
+        std::snprintf(buf, sizeof(buf), "%d", st.pm25_ugm3);
+        draw_text(224, 72, buf, 4, 1);
+        draw_text(310, 86, "UG/M3", 2, 1);
+
+        hline(16, 400, 122, 1);
+
+        // Bottom-Left: Temp (SCD41 low-power + 2C thermal offset)
+        draw_text(16, 136, "TEMP", 2, 1);
+        std::snprintf(buf, sizeof(buf), "%d C", st.temp_c);
+        draw_text(16, 160, buf, 3, 1);
+
+        // Bottom-Right: Humidity (SCD41)
+        draw_text(224, 136, "HUMIDITY", 2, 1);
+        std::snprintf(buf, sizeof(buf), "%d PCT", st.rh_pct);
+        draw_text(224, 160, buf, 3, 1);
+
+        hline(16, 400, 202, 2);
+        std::snprintf(buf, sizeof(buf), "PEAK %d PPM | CRACK DOOR", st.co2_peak_ppm);
+        draw_text(16, 212, buf, 2, 1);
     }
 
     // HOLD Mode (Chronic Care / Oncology Stewardship): Giant 416x240 no-glasses typography (14px-35px),
