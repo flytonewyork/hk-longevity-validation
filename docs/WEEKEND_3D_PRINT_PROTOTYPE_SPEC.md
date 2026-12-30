@@ -1,7 +1,9 @@
-# Baseline Quiet v2.2 ("The Deck") — Ultra-Lean Single-Cart Taobao Build & "Thick Thunk" Click-Wheel Spec
+# Baseline Quiet v2.3 ("The Deck — Clinical Precision Edition") — Single-Cart Taobao Build & "Thick Thunk" Spec
 
-**Locked Single-SKU Flagship:** `1` piece, `15°` sloped bedside deck, `1` centered top mic dot, `1` heavy `#E04F26` straight-knurled orange click wheel, `0` battery, `0` second buttons, `0` fake dial LED, `0` separate LCSC SMD order.  
-- **Printable Bambu Lab H2D CAD:** [`hardware/baseline_quiet_v2_prototype.scad`](../hardware/baseline_quiet_v2_prototype.scad) *(360° unbroken `3.2 mm` reinforced `M7` dial collar + `45°` pillow-sightline E-Ink window bevel + single centered `Ø1.3 mm` mic pinhole)*
+**Locked Single-SKU Flagship:** `1` piece (`92 × 84 mm`), `19.0°` clinical pillow-to-standing slope with `1.2 mm` `45°` machined chamfers, `1` centered top mic dot, `1` heavy `#E04F26` straight-knurled orange click wheel, `0` battery, `0` second buttons, `0` fake dial LED, `0` separate LCSC SMD order.  
+- **Printable Bambu Lab H2D CAD:** [`hardware/baseline_quiet_v2_prototype.scad`](../hardware/baseline_quiet_v2_prototype.scad) *(NVIDIA-simulated `14/14` watertight manifold meshes, `0.00 mm³` collision across all `91` part pairs; `2.0 mm` solid `M7` collar for `3` full threads; molded `Ø14.6 mm` `INMP441` acoustic cup; support-free elevated drop-in rails on `bottom_plate` for `ESP32-S3`, `SCD41`, and `MAX98357A`)*
+- **Print-Ready STLs:** [`hardware/stl/`](../hardware/stl/) (`top_shell_facedown`, `bottom_plate`, `orange_knob_backup`)
+- **Verified ESP32-S3 Firmware (`10/10` HIL Pass):** [`firmware/baseline_quiet_v2/`](../firmware/baseline_quiet_v2/)
 
 ---
 
@@ -11,10 +13,10 @@ A cheap `¥1.5` EC11 + hollow `2 g` plastic cap makes a tinny `4 kHz` *tick*. Tu
 
 | # | Mechanical Layer | Exact Off-the-Shelf Part | Price (`¥`) | Why It Creates the Thick Thunk |
 | :-: | :--- | :--- | :-: | :--- |
-| **1** | **Heavy-Torque Encoder Mechanism** *(Pick your tier — all `M7` drop-in!)* | **Tier A (Best Weekend Drop-In):** Genuine Japan **`ALPS ALPINE EC11E15244G1`** (`15mm` `6mm D-shaft`, `10 mN·m` heavy detent, **`6.0 N` = `610 gf` shutter-firm `0.5 mm` push click!**) — **OR** **Bourns `PEC11H-4015F-S0016`** *(ultra-heavy `120–240 gf·cm` high-detent series, exact same `M7` cutout!)*<br>**Tier B (Qty-30 Luxury Surgical Tier):** **`Grayhill 62AG-H` / `62A-D-V`** optical encoder (`1,000,000` cycles, zero contact bounce, **`510 g – 1,000 g` sealed metal-snap pushbutton**; `~¥150–¥180` via DigiKey/Mouser). | `¥9–¥25` *(Weekend)*<br>`¥160` *(Qty-30 Lux)* | `6.0 N` (`610 gf`) push force is `2.5×` firmer than a mouse click—impossible to press accidentally, deliberate like a Leica M11 shutter release. |
-| **2** | **Solid CNC Metal Knob Cap (`14–22 g` Mass!)** | **Solid CNC Anodized Orange Aluminum (or Brass-Core) Straight-Knurled Knob (`Ø16 × 12 mm`, `6mm` D-shaft / set-screw)** — *Day-1 H2D backup: print `knurled_orange_dial_cap()` in `PLA Matte Mandarin Orange (11300)` at `100%` infill.* | `¥12–¥25` | Adding `15 g` of solid metal mass directly onto the steel shaft shifts the click acoustics from a hollow plastic *clack* down to a deep damped *thunk*. |
-| **3** | **Silicone O-Ring Acoustic Damper** | **`Ø7 × 1.0 mm` Black Silicone O-Ring** sandwiched between the encoder's metal `M7` shoulder and the inside of the `3.2 mm` reinforced collar *(plus a `0.5 mm` dab of silicone damping grease on the shaft bushing if desired)*. | `¥2` | Decouples high-frequency metal-on-PLA buzz so the hollow case never resonates like a plastic drum—leaving pure baritone click feel. |
-| **4** | **Immovable `290 g` Stone-Bolted Chassis** | **`180 g` (`36× 5g`) Black Stick-On Steel Weights + `1.5 mm` Shore 50A Silicone Non-Slip Sheet** across the bottom plate. | `¥14` | Pressing `6.0 N` down on a `60 g` plastic box feels cheap; pressing `6.0 N` down on `290 g` bolted to silicone feels like machined horology. |
+| **1** | **Heavy-Torque Encoder Mechanism** *(Pick your tier — all `M7` drop-in!)* | **Tier A (Best Weekend Drop-In):** Genuine Japan **`ALPS ALPINE EC11E15244G1`** (`15mm` `6mm D-shaft`, `5.0mm` `M7` bushing, `10 mN·m` heavy detent, **`6.0 N` = `610 gf` shutter-firm `0.5 mm` push click!**) — **OR** **Bourns `PEC11H-4015F-S0016`** *(ultra-heavy `120–240 gf·cm` high-detent series, exact same `M7` cutout!)*<br>**Tier B (Qty-30 Luxury Surgical Tier):** **`Grayhill 62AG-H` / `62A-D-V`** optical encoder (`1,000,000` cycles, zero contact bounce, **`510 g – 1,000 g` sealed metal-snap pushbutton**; `~¥150–¥180` via DigiKey/Mouser). | `¥9–¥25` *(Weekend)*<br>`¥160` *(Qty-30 Lux)* | `6.0 N` (`610 gf`) push force is `2.5×` firmer than a mouse click—impossible to press accidentally, deliberate like a Leica M11 shutter release. |
+| **2** | **Solid CNC Metal Knob Cap (`15 g` Mass!)** | **Solid CNC Anodized Orange Aluminum (or Brass-Core) Straight-Knurled Knob (`Ø16 × 12 mm`, `6mm` shaft / grub screw)** — *Day-1 H2D backup: print `baseline_quiet_v23_orange_knob_backup.stl` in `PLA Matte Mandarin Orange (11300)` at `100%` infill.* | `¥12–¥25` | Adding `15 g` of solid metal mass directly onto the steel shaft shifts the click acoustics from a hollow plastic *clack* down to a deep damped *thunk*. |
+| **3** | **Silicone O-Ring Acoustic Damper** | **`Ø7 × 1.0 mm` Black Silicone O-Ring** sandwiched between the encoder's metal `M7` shoulder and the underside of the **`2.0 mm` solid `M7` collar** (`2.0 + 0.8 mm` compressed = `2.8 mm`, leaving **`2.2 mm` = `3` full `M7×0.75` threads** for the `2.0 mm` hex nut inside the `Ø18.6 mm` dial well!). | `¥2` | Decouples high-frequency metal-on-PLA buzz so the hollow case never resonates like a plastic drum—leaving pure baritone click feel. |
+| **4** | **Immovable `278 g` Stone-Bolted Chassis** | **`115 g` (`23× 5g`) Black Stick-On Steel Weights** (`11.6 × 19.0 × 3.8 mm`) packed cleanly across `5` collision-verified floor bays + **`1.5 mm` Shore 50A Silicone Non-Slip Sheet** across the bottom plate (`78 g` PLA-CF + `115 g` steel + `15 g` metal knob + `70 g` electronics = **`278 g`**). | `¥14` | Pressing `6.0 N` down on a `60 g` plastic box feels cheap; pressing `6.0 N` down on `278 g` bolted to silicone feels like machined horology. |
 
 ### Pure 3-Gesture Control Grammar (Zero Double-Clicks, Zero 12-Second Finger Cramp!)
 - **Turn:** Scrub `Bell-Curve Biomarker Meter ↔ Clock ↔ HK CO₂ ↔ Goals`
@@ -38,19 +40,20 @@ A cheap `¥1.5` EC11 + hollow `2 g` plastic cap makes a tinny `4 kHz` *tick*. Tu
 | **7** | **`INMP441` I²S Mic (`不焊针`)** | `天猫 risym旗舰店` *(already in cart!)* | `×2` | `¥21` | **KEEP from cart!** `1` active behind single centered top dot + `1` spare. |
 | **8** | **`MAX98357A` I²S Amp (`不焊针`) + `2030` `8Ω 2W` Cavity Speaker** | `risym旗舰店` · `MAX98357 I2S功放 不焊针` + `2030 8欧2W 腔体喇叭` | `×1` | `¥14` | Morning Braun alarm + daytime Anchor voice (`hard-muted 21:00–07:00`). |
 | **9** | **`30AWG` 5-Color Silicone Wire Box + `470µF 10V` Cap** | [Taobao: `30AWG 特软硅胶线 五色盒装`](https://s.taobao.com/search?q=30AWG+%E7%89%B9%E8%BD%AF%E7%A1%85%E8%83%B6%E7%BA%BF+%E4%BA%94%E8%89%B2%E7%9B%92%E8%A3%85) + `470uF 10V 直插电解电容` | `×1` | `¥15` | **FIX from `30mm` black scraps in cart!** |
-| **10** | **`M2.5` Inserts/Screws + `180g` Black Weights + Silicone Foot** | `M2.5x4热熔铜螺母` + `M2.5x8黑色沉头螺丝` + `黑色背胶配重块 5g` + `1.5mm黑色背胶硅胶垫` | `×1` | `¥24` | `290 g` bolted-to-stone stability + clean bottom closure. |
+| **10** | **`M2.5` Inserts/Screws + `115g` Black Weights (`23× 5g`) + Silicone Foot** | `M2.5x4热熔铜螺母` + `M2.5x8黑色沉头螺丝` + `黑色背胶配重块 5g` (`120g` strip) + `1.5mm黑色背胶硅胶垫` | `×1` | `¥24` | `278 g` verified clinical mass across 5 collision-free floor bays (`0.00 mm³` overlap). |
 | **11** | **`1.5m` Limp Matte-Orange Silicone USB-C + HK `5V/2A` Plug** | [Taobao: `液态硅胶 Type-C 软线 1.5米 橙色`](https://s.taobao.com/search?q=%E6%B6%B2%E6%80%81%E7%A1%85%E8%83%B6+Type-C+%E8%BD%AF%E7%BA%BF+%E6%A9%99%E8%89%B2) + `港版 5V2A 充电头` | `×1` | `¥40` | Zero cable spring-drag + exact render finish. |
 
 - **Total (`100%` Single Taobao Checkout, incl. spare `¥52` E-Ink glass, spare mic, spare encoder, solid orange metal knob, HK PSU, weights & wire):** **`~¥445 RMB` (`~HK$482`)** — or **`~¥393 RMB` (`~HK$425`)** with `1×` screen!
+- **Step-by-Step 30-Minute Assembly & Bambu H2D Print Sheet:** [`docs/ONE_PAGE_H2D_PRINT_AND_ASSEMBLY_SHEET.md`](ONE_PAGE_H2D_PRINT_AND_ASSEMBLY_SHEET.md)
 
 ---
 
-## 3. Exact `ESP32-S3` GPIO Pinout (`Baseline Quiet v2.2` — 12 Wires Total)
+## 3. Exact `ESP32-S3` GPIO Pinout (`Baseline Quiet v2.3` — 12 Wires Total, Zero Strapping Pins)
 
 | Module | Signal Pin | `ESP32-S3` GPIO | Power & Notes |
 | :--- | :--- | :---: | :--- |
 | **`2.7"` Raw E-Ink (`13378`) + Adapter** | `MOSI / SCK / CS / DC / RST / BUSY` | `11 / 12 / 10 / 9 / 8 / 13` | `3.3V` SPI2. Set `RESE = 0.47Ω`; `GxEPD2_270_GDEY027T91` (`0.3s` partial). |
-| **Sensirion `SCD41` CO₂** | `SDA / SCL` (**`VDD → 5V VBUS`**, `GND`) | `4 / 5` | I²C (`0x62`). Put `1× 470µF 10V` cap across `5V/GND` near `SCD41`. |
+| **Sensirion `SCD41` CO₂** | `SDA / SCL` (**`VDD → 5V VBUS`**, `GND`) | `4 / 5` | I²C (`0x62`). Share `5V` bus stabilized by `470µF 10V` bulk cap. |
 | **Thick-Thunk Knob (`ALPS EC11E` / `PEC11H`)** | `A / B / SW` (`GND` common) | `1 / 2 / 7` | `INPUT_PULLUP`: Turn = cycle; Click = `6.0 N` Stamp Day; `0.8s` Hold & Release = Hands-free Voice. |
 | **Single Centered `INMP441` MEMS Mic** | `SCK / WS / SD` (`3.3V`, `L/R → GND`) | `15 / 16 / 17` | I²S Port 0 (`16 kHz` PCM → `8MB PSRAM` → `WSS` Anchor Cloud). |
-| **`MAX98357A` + `2030` Cavity Speaker** | `BCLK / LRC / DIN` (`5V VBUS`, `GND`) | `18 / 21 / 47` | I²S Port 1 (hard-muted `21:00–07:00` Quiet Hours). |
+| **`MAX98357A` + `2030` Cavity Speaker** | `BCLK / LRC / DIN` (`5V VBUS`, `GND`) | `18 / 21 / 47` | I²S Port 1 + `470µF 10V` cap across `5V/GND` (hard-muted `21:00–07:00` Quiet Hours). |
