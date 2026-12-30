@@ -1,8 +1,8 @@
 # Baseline Quiet v2.3 — One-Page Clinical 3D-Print & 30-Minute Assembly Sheet
 
 > **NVIDIA-Style Pre-Order Verification Sign-Off (Zero Physical Surprises):**
-> - **3D Mesh Audit:** `14/14` parts `watertight=True` manifold · **`0.00 mm³` collision across all `91/91` part pairs** (OpenSCAD CGAL + `trimesh`)
-> - **Firmware HIL Audit:** `10/10` automated C++17 HIL tests PASS (`-Wall -Wextra -Werror`) · exact `264×176` 1-bit Bell-Curve framebuffer verified · `0` strapping pins used
+> - **3D Mesh Audit:** `14/14` parts `watertight=True` manifold · **`0.00 mm³` collision across all `91/91` part pairs** (incl. optional `Ø20 mm` wider grip knob verified `0.00 mm³` clear at `+1.3 mm` mounting gap!)
+> - **Firmware HIL Audit:** **`15/15` automated C++17 HIL tests PASS** (`-Wall -Wextra -Werror`) covering BOTH **`CLIMB` (Bell Curve)** & **`HOLD` (7-day anti-anxiety Equilibrium Horizon + Garmin Index S2 smoother + `STRONG/STEADY/REST` + `SCD41` I²C `0x62` auto-detect)** · `0` strapping pins used
 > - **Clinical Target:** `92 × 84 mm` footprint · `19.0°` bedside slope · `1.2 mm` `45°` chamfers · **`278 g`** assembled mass (`78 g` PLA-CF + `115 g` steel + `15 g` CNC knob + `70 g` electronics)
 
 ---
@@ -16,9 +16,9 @@ Check each box as parts arrive so zero wrong footprints hit your desk:
 | **1** | **Waveshare `2.7"` Raw B/W E-Ink (`SKU 13378` / `GDEY027T91`)** | `70.42 × 45.80 × 0.98` | `×2` | `¥104` | Keep `1` spare glass (`微雪旗舰店`). Do NOT peel protective film until Min 15. |
 | **2** | **24-Pin SPI E-Ink Booster (`DESPI-C02` / `无树莓派接口`)** | `41.0 × 22.0 × 4.2` | `×1` | `¥25` | Flip **`RESE` switch to `0.47Ω`** before wiring! |
 | **3** | **`ESP32-S3-DevKitC-1 N16R8` (`Type-C`, `不焊排针`)** | `62.8–68.0 × 28.0 × 5.2` | `×1` | `¥28` | Rails fit BOTH official (`62.8mm`) & Taobao dual-USB-C clones (`68mm`)! |
-| **4** | **Sensirion `SCD41` True CO₂ Module (`全新原装`)** | `≤ 20.0 × 20.0 × 7.5` | `×1` | `¥155` | Buy genuine (`SeeedStudio旗舰店`/`优信电子`), NOT `¥73` clones. *(Optional `-¥160` on kitchen/countertop builds.)* |
+| **4** | **Sensirion `SCD41` True CO₂ Module (`全新原装`)** | `≤ 20.0 × 20.0 × 7.5` | `×1` | `¥155` | Buy genuine (`SeeedStudio旗舰店`/`优信电子`), NOT `¥73` clones. *(Optional `-¥160` on countertop `HOLD` builds; auto-detected via I²C `0x62`.)* |
 | **5** | **`ALPS EC11` (`6.0 N` Firm + `2.5–3.5 N` Soft)** *(or `Bourns PEC11H`)* | `12.0 × 12.5 × 6.5` (`L=15`) | `×3` | `¥27` | `2×` **`6.0 N` (`EC11E15244G1`)** + **`1×` `2.5–3.5 N` `M7` drop-in** (gentler click for sensitive/neuropathic fingertips). |
-| **6** | **Solid `15 g` CNC Anodized Orange Knurled Knob + `Ø7×1` O-Ring** | `Ø16.0 × 12.0` (`6mm` bore) | `×1` | `¥18` | Solid aluminum/brass + `Ø7×1.0 mm` black silicone O-ring damper *(optional `Ø20 mm` grip cap)*. |
+| **6** | **Solid `15 g` CNC Anodized Orange Knurled Knob + `Ø7×1` O-Ring** | `Ø16.0 × 12.0` (`6mm` bore) | `×1` | `¥18` | Solid aluminum/brass + `Ø7×1.0 mm` silicone O-ring *(optional `Ø20 mm` grip cap verified `0.00 mm³` clear when seated at `+1.3 mm` above deck)*. |
 | **7** | **`INMP441` I²S MEMS Mic (`不焊针`, `risym旗舰店`)** | `Ø14.0 × 3.2` | `×2` | `¥21` | `1` active in single centered `Ø14.6 mm` top cup (`L/R → GND`) + `1` spare. |
 | **8** | **`MAX98357A` I²S Amp (`不焊针`) + `2030` `8Ω 2W` Cavity Speaker** | `19.4×17.8` / `30×7.5×20` | `×1` | `¥14` | Speaker drops vertically into right cradle (`Y = 11.8..41.8 mm`). |
 | **9** | **`30AWG` 5-Color Silicone Wire Box + `470µF 10V` Electrolytic Cap** | `Ø8.0 × 12.0` cap | `×1` | `¥15` | Cap across `5V/GND` near `MAX98357A`/`SCD41` prevents brownout dips. |

@@ -39,9 +39,9 @@ static uint32_t last_scd_ms = 0;
 static uint32_t last_render_ms = 0;
 static bool dirty = true;
 
-// Flush deterministic 1-bit 264x176 framebuffer directly onto GDEY027T91 E-Ink
+// Flush deterministic 1-bit 264x176 framebuffer directly onto GDEY027T91 E-Ink (CLIMB or HOLD)
 static void flush_epd(bool full_refresh) {
-    fb.render_home_bell_curve(ctrl.st);
+    fb.render_home(ctrl.st);
     if (full_refresh) display.setFullWindow();
     else display.setPartialWindow(0, 0, EPD_W, EPD_H);
 
@@ -119,9 +119,9 @@ static bool sample_mic_vad_frame() {
 void setup() {
     Serial.begin(115200);
     delay(200);
-    Serial.println("\n[BASELINE QUIET v2.3] Clinical Precision Boot");
+    Serial.println("\n[BASELINE QUIET v2.3] Clinical Precision Boot (Unified CLIMB / HOLD)");
 
-    // 1. Hardware Rotary Encoder + 6.0N ALPS EC11E Push Switch
+    // 1. Hardware Rotary Encoder + ALPS EC11 (6.0N firm or 2.5-3.5N soft-click drop-in!)
     pinMode(PinMap::ENC_SW, INPUT_PULLUP);
     ESP32Encoder::useInternalWeakPullResistors = puType::up;
     encoder.attachHalfQuad(PinMap::ENC_A, PinMap::ENC_B);
@@ -132,12 +132,18 @@ void setup() {
     display.init(115200, true, 2, false);
     display.setRotation(3);
 
-    // 3. I2C Bus -> Sensirion SCD41 CO2 (isolated left chamber)
+    // 3. I2C Bus -> Auto-detect optional Sensirion SCD41 (0x62) so countertop HOLD units boot cleanly without CO2!
     Wire.begin(PinMap::SCD41_SDA, PinMap::SCD41_SCL);
-    scd4x.begin(Wire);
-    scd4x.stopPeriodicMeasurement();
-    delay(500);
-    scd4x.startPeriodicMeasurement();
+    Wire.beginTransmission(0x62);
+    ctrl.st.has_scd41 = (Wire.endTransmission() == 0);
+    if (ctrl.st.has_scd41) {
+        scd4x.begin(Wire);
+        scd4x.stopPeriodicMeasurement();
+        delay(500);
+        scd4x.startPeriodicMeasurement();
+    } else {
+        Serial.println("[SCD41] Not populated (countertop build) -> CO2 screen cleanly hidden.");
+    }
 
     // 4. Dual I2S Buses -> Single INMP441 Mic (I2S0) & MAX98357A Speaker (I2S1)
     init_i2s_mic();
@@ -155,7 +161,7 @@ void setup() {
 void loop() {
     const uint32_t now = millis();
 
-    // A. Rotary Encoder Detents (2 counts per ALPS EC11E detent in half-quad)
+    // A. Rotary Encoder Detents (2 counts per ALPS EC11 detent in half-quad)
     int64_t enc_now = encoder.getCount() / 2;
     if (enc_now != last_enc_count) {
         int dir = (enc_now > last_enc_count) ? +1 : -1;
@@ -164,7 +170,7 @@ void loop() {
         dirty = true;
     }
 
-    // B. Thick-Thunk Push Switch (Short Click / 0.8s Hold Voice / 5.0s Hold BLE Provision)
+    // B. Push Switch (Short Click / 0.8s Hold Voice / 5.0s Hold BLE Provision)
     bool pressed = (digitalRead(PinMap::ENC_SW) == LOW);
     if (pressed && !btn_down) {
         btn_down = true;
@@ -202,17 +208,19 @@ void loop() {
         }
     }
 
-    // D. Poll Sensirion SCD41 every 5 seconds + HKT Clock sync
+    // D. Poll optional Sensirion SCD41 every 5 seconds + HKT Clock sync
     if (now - last_scd_ms >= 5000) {
         last_scd_ms = now;
-        bool ready = false;
-        if (scd4x.getDataReadyFlag(ready) == 0 && ready) {
-            uint16_t co2 = 0;
-            float temp = 0.0f, hum = 0.0f;
-            if (scd4x.readMeasurement(co2, temp, hum) == 0 && co2 > 0) {
-                ctrl.on_co2_sample(static_cast<int>(co2));
-                ctrl.st.temp_c = static_cast<int>(std::round(temp));
-                dirty = true;
+        if (ctrl.st.has_scd41) {
+            bool ready = false;
+            if (scd4x.getDataReadyFlag(ready) == 0 && ready) {
+                uint16_t co2 = 0;
+                float temp = 0.0f, hum = 0.0f;
+                if (scd4x.readMeasurement(co2, temp, hum) == 0 && co2 > 0) {
+                    ctrl.on_co2_sample(static_cast<int>(co2));
+                    ctrl.st.temp_c = static_cast<int>(std::round(temp));
+                    dirty = true;
+                }
             }
         }
         ctrl.on_wifi_status(WiFi.status() == WL_CONNECTED);

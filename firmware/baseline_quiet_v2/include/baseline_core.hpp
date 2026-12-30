@@ -34,6 +34,7 @@ struct PinMap {
 static constexpr int EPD_W = 264;
 static constexpr int EPD_H = 176;
 
+enum class OperatingMode : uint8_t { CLIMB = 0, HOLD = 1 };
 enum class Screen : uint8_t { HOME = 0, CLOCK = 1, AIR = 2, GOALS = 3, VOICE = 4 };
 enum class SubMode : uint8_t { NONE = 0, STAMP_PICK = 1, ALARM_MENU = 2, ALARM_TIME = 3, GOAL_PICK = 4 };
 enum class VoiceState : uint8_t { IDLE = 0, LISTENING = 1, WAITING_AI = 2, SPEAKING = 3 };
@@ -52,10 +53,42 @@ struct Goal {
     int day;
     int total_days;
     bool stamped_today;
-    uint8_t stamp_type; // 0 = CLEAN, 1 = PARTIAL, 2 = OFF
+    uint8_t stamp_type; // CLIMB: 0=CLEAN,1=PARTIAL,2=OFF | HOLD: 0=STRONG,1=STEADY,2=REST
+};
+
+// Anti-anxiety 7-day rolling weight smoother for HOLD mode (Garmin Index S2 Wi-Fi scale sync)
+struct HoldEquilibrium {
+    float baseline_kg = 68.5f;
+    float steady_band_kg = 1.5f;  // Calm [67.0 .. 70.0 kg] steady band
+    float raw_weights_7d[7] = {68.9f, 68.1f, 68.6f, 67.9f, 68.8f, 68.2f, 68.3f};
+    uint8_t sample_count = 7;
+    uint8_t rhythm_7d[7] = {1, 1, 1, 1, 2, 1, 0}; // 1=STRONG, 2=STEADY, 3=REST, 0=today pending
+    bool stamped_today = false;
+    uint8_t today_stamp = 0; // 0=STRONG, 1=STEADY, 2=REST
+
+    void push_weigh_in(float kg) {
+        if (kg < 30.0f || kg > 200.0f) return;
+        for (int i = 0; i < 6; ++i) raw_weights_7d[i] = raw_weights_7d[i + 1];
+        raw_weights_7d[6] = kg;
+        if (sample_count < 7) sample_count++;
+    }
+
+    float smoothed_7d_kg() const {
+        if (sample_count == 0) return baseline_kg;
+        float sum = 0.0f;
+        for (int i = 7 - sample_count; i < 7; ++i) sum += raw_weights_7d[i];
+        return sum / static_cast<float>(sample_count);
+    }
+
+    bool in_steady_band() const {
+        return std::fabs(smoothed_7d_kg() - baseline_kg) <= steady_band_kg;
+    }
 };
 
 struct DeviceState {
+    OperatingMode mode = OperatingMode::CLIMB;
+    bool has_scd41 = true; // Auto-detected via I2C 0x62 on boot (false on countertop HOLD units!)
+
     Screen screen = Screen::HOME;
     SubMode submode = SubMode::NONE;
     VoiceState voice_state = VoiceState::IDLE;
@@ -87,6 +120,8 @@ struct DeviceState {
     char last_heard[96] = "Skipped rice & sake at Yardbird, took 4g EPA.";
     char last_reply[128] = "Clean execution. Hepatic VLDL blunted. Day 19 stamped.";
 
+    HoldEquilibrium hold;
+
     Goal goals[4] = {
         {"TG",   "TRIGLYCERIDES",   "mmol/L", "<1.0 GOAL",  "T1 DRAW JAN 10", 1.80f, 1.34f, -0.02f, 198, 134, 18, 90,  false, 0},
         {"ApoB", "APOLIPOPROTEIN B","g/L",    "<0.70 GOAL", "T1 DRAW FEB 14", 1.22f, 0.84f, -0.01f, 206, 122, 42, 90,  false, 0},
@@ -103,6 +138,13 @@ struct DeviceState {
 class BaselineController {
 public:
     DeviceState st;
+
+    void configure_mode(OperatingMode mode, bool has_scd41 = true) {
+        st.mode = mode;
+        st.has_scd41 = has_scd41;
+        st.screen = Screen::HOME;
+        st.submode = SubMode::NONE;
+    }
 
     void on_turn(int dir) {
         if (dir == 0) return;
@@ -121,7 +163,15 @@ public:
         } else {
             int idx = static_cast<int>(st.screen);
             if (idx > 3) idx = 0;
-            st.screen = static_cast<Screen>((idx + d + 4) % 4);
+            for (int step = 0; step < 4; ++step) {
+                idx = (idx + d + 4) % 4;
+                Screen cand = static_cast<Screen>(idx);
+                // Countertop HOLD units without SCD41 skip AIR cleanly; HOLD skips CLIMB goal picker
+                if (cand == Screen::AIR && !st.has_scd41) continue;
+                if (cand == Screen::GOALS && st.mode == OperatingMode::HOLD) continue;
+                st.screen = cand;
+                break;
+            }
         }
     }
 
@@ -138,14 +188,24 @@ public:
             return;
         }
 
-        Goal& g = st.goals[st.goal_idx];
         if (st.screen == Screen::HOME) {
-            if (st.submode != SubMode::STAMP_PICK) {
-                st.submode = SubMode::STAMP_PICK;
-                st.stamp_cursor = g.stamped_today ? g.stamp_type : 0;
+            if (st.mode == OperatingMode::HOLD) {
+                if (st.submode != SubMode::STAMP_PICK) {
+                    st.submode = SubMode::STAMP_PICK;
+                    st.stamp_cursor = st.hold.stamped_today ? st.hold.today_stamp : 0;
+                } else {
+                    apply_hold_stamp(st.stamp_cursor);
+                    st.submode = SubMode::NONE;
+                }
             } else {
-                apply_stamp(g, st.stamp_cursor);
-                st.submode = SubMode::NONE;
+                Goal& g = st.goals[st.goal_idx];
+                if (st.submode != SubMode::STAMP_PICK) {
+                    st.submode = SubMode::STAMP_PICK;
+                    st.stamp_cursor = g.stamped_today ? g.stamp_type : 0;
+                } else {
+                    apply_stamp(g, st.stamp_cursor);
+                    st.submode = SubMode::NONE;
+                }
             }
         } else if (st.screen == Screen::CLOCK) {
             if (st.submode == SubMode::NONE) {
@@ -198,7 +258,6 @@ public:
         st.listen_ms += dt_ms;
         if (speech_detected) st.silence_ms = 0;
         else st.silence_ms += dt_ms;
-        // Auto-stop after 1.5s of silence (once >=600ms captured) OR 15s max clip
         if ((st.listen_ms >= 600 && st.silence_ms >= 1500) || st.listen_ms >= 15000) {
             finish_voice_capture();
         }
@@ -207,7 +266,8 @@ public:
     void on_anchor_ai_reply(const char* heard, const char* reply, uint8_t auto_stamp) {
         std::snprintf(st.last_heard, sizeof(st.last_heard), "%s", heard);
         std::snprintf(st.last_reply, sizeof(st.last_reply), "%s", reply);
-        apply_stamp(st.goals[st.goal_idx], auto_stamp);
+        if (st.mode == OperatingMode::HOLD) apply_hold_stamp(auto_stamp);
+        else apply_stamp(st.goals[st.goal_idx], auto_stamp);
         st.screen = Screen::VOICE;
         // HARD HARDWARE GUARDRAIL: Speaker NEVER activates during Quiet Hours (21:00 - 07:00)!
         if (st.is_quiet_hours()) {
@@ -220,15 +280,18 @@ public:
     }
 
     void on_co2_sample(int ppm) {
-        if (ppm < 350 || ppm > 10000) return;
+        if (!st.has_scd41 || ppm < 350 || ppm > 10000) return;
         st.co2_ppm = ppm;
         if (ppm > st.co2_peak_ppm) st.co2_peak_ppm = ppm;
+    }
+
+    void on_garmin_weight_sample(float kg) {
+        st.hold.push_weigh_in(kg);
     }
 
     void on_wifi_status(bool connected) {
         st.wifi_connected = connected;
         if (connected && st.offline_queue_count > 0) {
-            // Drain LittleFS offline stamp queue
             st.offline_queue_count = 0;
         }
     }
@@ -249,7 +312,17 @@ private:
             if (g.cur_x > 78) g.cur_x -= 4;
         }
         g.stamped_today = true;
-        g.stamp_type = stamp_type;
+        g.stamp_type = stamp_type % 3;
+        if (!st.wifi_connected && st.offline_queue_count < 30) {
+            st.offline_queue_count++;
+        }
+    }
+
+    void apply_hold_stamp(uint8_t stamp_type) {
+        uint8_t s = stamp_type % 3; // 0=STRONG, 1=STEADY, 2=REST
+        st.hold.stamped_today = true;
+        st.hold.today_stamp = s;
+        st.hold.rhythm_7d[6] = static_cast<uint8_t>(s + 1);
         if (!st.wifi_connected && st.offline_queue_count < 30) {
             st.offline_queue_count++;
         }
@@ -275,10 +348,17 @@ public:
             for (int dx = 0; dx < t; ++dx) set(x + dx, y, 1);
         }
     }
-    void fill_circle(int cx, int cy, int r) {
+    void fill_circle(int cx, int cy, int r, uint8_t ink = 1) {
         for (int dy = -r; dy <= r; ++dy)
             for (int dx = -r; dx <= r; ++dx)
-                if (dx * dx + dy * dy <= r * r) set(cx + dx, cy + dy, 1);
+                if (dx * dx + dy * dy <= r * r) set(cx + dx, cy + dy, ink);
+    }
+    void stroke_circle(int cx, int cy, int r) {
+        for (int dy = -r; dy <= r; ++dy)
+            for (int dx = -r; dx <= r; ++dx) {
+                int d2 = dx * dx + dy * dy;
+                if (d2 <= r * r && d2 >= (r - 2) * (r - 2)) set(cx + dx, cy + dy, 1);
+            }
     }
     void draw_rect(int x, int y, int w, int h, bool filled = false) {
         if (filled) {
@@ -363,6 +443,87 @@ public:
         return static_cast<int>(std::round(134.0 - 44.0 * std::exp(-0.5 * z * z)));
     }
 
+    // Unified entry point dispatches automatically to CLIMB Bell-Curve or HOLD Equilibrium Horizon!
+    void render_home(const DeviceState& st) {
+        if (st.mode == OperatingMode::HOLD) render_hold_equilibrium(st);
+        else render_home_bell_curve(st);
+    }
+
+    // HOLD Mode (Chronic Care / Oncology Stewardship): No-glasses typography (14px-28px),
+    // 7-day anti-anxiety smoothed weight inside YOUR BASELINE band, zero countdowns, zero shame!
+    void render_hold_equilibrium(const DeviceState& st) {
+        clear();
+        char buf[64];
+        const float sm = st.hold.smoothed_7d_kg();
+
+        // 1. Clean Large Top Bar (scale=2 -> 14px tall! Hides CO2 cleanly if has_scd41 == false!)
+        std::snprintf(buf, sizeof(buf), "%02u:%02u", st.hour, st.minute);
+        draw_text(10, 6, buf, 2, 1);
+        if (st.has_scd41) {
+            std::snprintf(buf, sizeof(buf), "%d PPM", st.co2_ppm);
+            draw_text(154, 10, buf, 1, 1);
+        } else {
+            draw_text(204, 6, "HOLD", 2, 1);
+        }
+        hline(8, 255, 25, 2);
+
+        // 2. Hero 7-Day Smoothed Weight (scale=4 -> 28px tall no-glasses readability!) + Steady Pill
+        draw_text(10, 32, "YOUR BASELINE  7D AVG", 1, 1);
+        std::snprintf(buf, sizeof(buf), "%.1f", sm);
+        draw_text(10, 44, buf, 4, 1);
+        draw_text(112, 58, "KG", 2, 1);
+
+        // Calm Zero-Shame Status Badge (STRONG / STEADY / REST — never red/guilt!)
+        const char* badge = "CHECK IN";
+        if (st.hold.stamped_today) {
+            badge = (st.hold.today_stamp == 0) ? "STRONG" : (st.hold.today_stamp == 1 ? "STEADY" : "REST");
+        }
+        draw_rect(162, 42, 92, 26, st.hold.stamped_today);
+        draw_text(170, 48, badge, 2, st.hold.stamped_today ? 0 : 1);
+
+        // 3. Calm Equilibrium Horizon Band (Y = 92..118, hatched steady band around baseline_kg!)
+        hline(14, 250, 105, 2);
+        // Steady band region X = 76..188
+        for (int x = 76; x <= 188; ++x) {
+            for (int y = 94; y <= 116; ++y) {
+                if (((x + y) % 6) == 0) set(x, y, 1);
+            }
+        }
+        vline(76, 92, 118, 2, false);
+        vline(188, 92, 118, 2, false);
+        // Smoothed weight position dot (clamped gently inside track X = 28..236)
+        float norm = (sm - st.hold.baseline_kg) / (st.hold.steady_band_kg * 2.0f);
+        if (norm < -1.0f) norm = -1.0f;
+        if (norm > 1.0f) norm = 1.0f;
+        int dot_x = static_cast<int>(std::round(132.0f + norm * 88.0f));
+        fill_circle(dot_x, 105, 7, 1);
+        fill_circle(dot_x, 105, 3, 0); // Crisp bullseye ring
+
+        std::snprintf(buf, sizeof(buf), "%.1f", st.hold.baseline_kg - st.hold.steady_band_kg);
+        draw_text(64, 122, buf, 1, 1);
+        draw_text(112, 122, "STEADY", 1, 1);
+        std::snprintf(buf, sizeof(buf), "%.1f", st.hold.baseline_kg + st.hold.steady_band_kg);
+        draw_text(178, 122, buf, 1, 1);
+
+        // 4. Quiet 7-Day Rhythm Strip (Y = 148..168, zero /90 countdown!)
+        hline(8, 255, 138, 1);
+        draw_text(10, 152, "7D", 2, 1);
+        for (int i = 0; i < 7; ++i) {
+            int cx = 62 + i * 28;
+            uint8_t s = st.hold.rhythm_7d[i];
+            if (s == 1) {
+                fill_circle(cx, 157, 7, 1);          // STRONG = solid black dot
+            } else if (s == 2) {
+                stroke_circle(cx, 157, 7);
+                fill_circle(cx, 157, 3, 1);          // STEADY = bullseye dot
+            } else if (s == 3) {
+                stroke_circle(cx, 157, 7);           // REST = calm open ring
+            } else {
+                stroke_circle(cx, 157, 6);           // Today pending = subtle open ring
+            }
+        }
+    }
+
     void render_home_bell_curve(const DeviceState& st) {
         clear();
         const Goal& g = st.goals[st.goal_idx];
@@ -371,8 +532,10 @@ public:
         // 1. Top Status Bar (Y = 7..16, rule at Y = 22)
         std::snprintf(buf, sizeof(buf), "%02u:%02u", st.hour, st.minute);
         draw_text(10, 8, buf, 1, 1);
-        std::snprintf(buf, sizeof(buf), "%d PPM", st.co2_ppm);
-        draw_text(108, 8, buf, 1, 1);
+        if (st.has_scd41) {
+            std::snprintf(buf, sizeof(buf), "%d PPM", st.co2_ppm);
+            draw_text(108, 8, buf, 1, 1);
+        }
         std::snprintf(buf, sizeof(buf), "%dC HK", st.temp_c);
         draw_text(216, 8, buf, 1, 1);
         hline(8, 255, 22, 1);
