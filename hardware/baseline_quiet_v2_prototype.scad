@@ -124,12 +124,12 @@ module top_shell() {
                             translate([DIAL_X, DIAL_Y_LOCAL, -3.6])
                                 cylinder(d=18.2, h=3.6);
 
-                    // D. Acoustic Bridge Boss for Centered INMP441 Mic (at 9.5mm from top edge -> clears rear wall, E-Ink & SEN66!)
+                    // D. Acoustic Bridge Boss for Centered INMP441 Mic (at 11.2mm from top edge -> clears rear wall, E-Ink & SEN66!)
                     translate([0, D, H_FRONT])
                         rotate([-ANGLE, 0, 0])
                             hull() {
                                 translate([W/2, -(L_SLOPE - MIC_FROM_TOP), -2.6]) cylinder(d=4.0, h=2.6);
-                                translate([W/2, -(L_SLOPE - 9.5), -2.6]) cylinder(d=4.0, h=2.6);
+                                translate([W/2, -(L_SLOPE - 11.2), -2.6]) cylinder(d=4.0, h=2.6);
                             }
                 }
             }
@@ -168,8 +168,8 @@ module top_shell() {
                     cylinder(d=DIAL_DISH_TOP + 0.2, h=4.0);
                 translate([DIAL_X, DIAL_Y_LOCAL, -10.0]) cylinder(d=EC11_HOLE, h=14);
 
-                // 5. Subtle 0.25mm Laser/Debossed "Baseline" Wordmark on User's Lower-Left Deck!
-                translate([WIN_X0, DIAL_Y_LOCAL, -0.25])
+                // 5. Subtle 0.25mm Debossed "Baseline" Wordmark tucked cleanly near Bottom-Left Front Edge (EXACT photo-1.jpg!)
+                translate([WIN_X0 - 1.2, -9.5, -0.25])
                     mirror([0, 1, 0])
                         linear_extrude(height = 0.6)
                             text("Baseline", size=4.6, font="DejaVu Sans:style=Book", halign="left", valign="center");
