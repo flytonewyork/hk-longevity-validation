@@ -31,8 +31,8 @@ struct PinMap {
     static constexpr int SPK_DIN  = 47;
 };
 
-static constexpr int EPD_W = 264;
-static constexpr int EPD_H = 176;
+static constexpr int EPD_W = 416;
+static constexpr int EPD_H = 240;
 
 enum class OperatingMode : uint8_t { CLIMB = 0, HOLD = 1 };
 enum class Screen : uint8_t { HOME = 0, CLOCK = 1, AIR = 2, GOALS = 3, VOICE = 4 };
@@ -123,10 +123,10 @@ struct DeviceState {
     HoldEquilibrium hold;
 
     Goal goals[4] = {
-        {"TG",   "TRIGLYCERIDES",   "mmol/L", "<1.0 GOAL",  "T1 DRAW JAN 10", 1.80f, 1.34f, -0.02f, 198, 134, 18, 90,  false, 0},
-        {"ApoB", "APOLIPOPROTEIN B","g/L",    "<0.70 GOAL", "T1 DRAW FEB 14", 1.22f, 0.84f, -0.01f, 206, 122, 42, 90,  false, 0},
-        {"VAT",  "VISCERAL FAT",    "g",      "<400g GOAL", "DXA MAR 20",     680.f, 515.f, -3.00f, 200, 140, 64, 180, false, 0},
-        {"VT1",  "ZONE 2 POWER",    "W",      ">210W GOAL", "HKU FEB 02",     182.f, 196.f, +0.40f, 196, 136, 35, 90,  false, 0}
+        {"TG",   "TRIGLYCERIDES",   "mmol/L", "<1.0 GOAL",  "T1 DRAW JAN 10", 1.80f, 1.34f, -0.02f, 308, 222, 18, 90,  false, 0},
+        {"ApoB", "APOLIPOPROTEIN B","g/L",    "<0.70 GOAL", "T1 DRAW FEB 14", 1.22f, 0.84f, -0.01f, 318, 206, 42, 90,  false, 0},
+        {"VAT",  "VISCERAL FAT",    "g",      "<400g GOAL", "DXA MAR 20",     680.f, 515.f, -3.00f, 312, 230, 64, 180, false, 0},
+        {"VT1",  "ZONE 2 POWER",    "W",      ">210W GOAL", "HKU FEB 02",     182.f, 196.f, +0.40f, 304, 226, 35, 90,  false, 0}
     };
 
     bool is_quiet_hours() const {
@@ -439,8 +439,8 @@ public:
     }
 
     static int gauss_y(int x) {
-        double z = (x - 138.0) / 40.0;
-        return static_cast<int>(std::round(134.0 - 44.0 * std::exp(-0.5 * z * z)));
+        double z = (x - 218.0) / 62.0;
+        return static_cast<int>(std::round(190.0 - 62.0 * std::exp(-0.5 * z * z)));
     }
 
     // Unified entry point dispatches automatically to CLIMB Bell-Curve or HOLD Equilibrium Horizon!
@@ -449,7 +449,7 @@ public:
         else render_home_bell_curve(st);
     }
 
-    // HOLD Mode (Chronic Care / Oncology Stewardship): No-glasses typography (14px-28px),
+    // HOLD Mode (Chronic Care / Oncology Stewardship): Giant 416x240 no-glasses typography (14px-35px),
     // 7-day anti-anxiety smoothed weight inside YOUR BASELINE band, zero countdowns, zero shame!
     void render_hold_equilibrium(const DeviceState& st) {
         clear();
@@ -458,135 +458,134 @@ public:
 
         // 1. Clean Large Top Bar (scale=2 -> 14px tall! Hides CO2 cleanly if has_scd41 == false!)
         std::snprintf(buf, sizeof(buf), "%02u:%02u", st.hour, st.minute);
-        draw_text(10, 6, buf, 2, 1);
+        draw_text(16, 10, buf, 2, 1);
         if (st.has_scd41) {
-            std::snprintf(buf, sizeof(buf), "%d PPM", st.co2_ppm);
-            draw_text(154, 10, buf, 1, 1);
+            std::snprintf(buf, sizeof(buf), "CO2 %d PPM", st.co2_ppm);
+            draw_text(254, 10, buf, 2, 1);
         } else {
-            draw_text(204, 6, "HOLD", 2, 1);
+            draw_text(344, 10, "HOLD", 2, 1);
         }
-        hline(8, 255, 25, 2);
+        hline(16, 400, 34, 2);
 
-        // 2. Hero 7-Day Smoothed Weight (scale=4 -> 28px tall no-glasses readability!) + Steady Pill
-        draw_text(10, 32, "YOUR BASELINE  7D AVG", 1, 1);
+        // 2. Hero 7-Day Smoothed Weight (scale=5 -> 35px tall no-glasses readability!) + Steady Pill
+        draw_text(16, 44, "YOUR BASELINE  7-DAY AVG", 2, 1);
         std::snprintf(buf, sizeof(buf), "%.1f", sm);
-        draw_text(10, 44, buf, 4, 1);
-        draw_text(112, 58, "KG", 2, 1);
+        draw_text(16, 66, buf, 5, 1);
+        draw_text(146, 86, "KG", 2, 1);
 
         // Calm Zero-Shame Status Badge (STRONG / STEADY / REST — never red/guilt!)
         const char* badge = "CHECK IN";
         if (st.hold.stamped_today) {
             badge = (st.hold.today_stamp == 0) ? "STRONG" : (st.hold.today_stamp == 1 ? "STEADY" : "REST");
         }
-        draw_rect(162, 42, 92, 26, st.hold.stamped_today);
-        draw_text(170, 48, badge, 2, st.hold.stamped_today ? 0 : 1);
+        draw_rect(264, 68, 136, 32, st.hold.stamped_today);
+        draw_text(276, 77, badge, 2, st.hold.stamped_today ? 0 : 1);
 
-        // 3. Calm Equilibrium Horizon Band (Y = 92..118, hatched steady band around baseline_kg!)
-        hline(14, 250, 105, 2);
-        // Steady band region X = 76..188
-        for (int x = 76; x <= 188; ++x) {
-            for (int y = 94; y <= 116; ++y) {
-                if (((x + y) % 6) == 0) set(x, y, 1);
+        // 3. Calm Equilibrium Horizon Band (Y = 128..162, hatched steady band around baseline_kg!)
+        hline(20, 396, 145, 2);
+        for (int x = 122; x <= 294; ++x) {
+            for (int y = 130; y <= 160; ++y) {
+                if (((x + y) % 7) == 0) set(x, y, 1);
             }
         }
-        vline(76, 92, 118, 2, false);
-        vline(188, 92, 118, 2, false);
-        // Smoothed weight position dot (clamped gently inside track X = 28..236)
+        vline(122, 128, 162, 2, false);
+        vline(294, 128, 162, 2, false);
         float norm = (sm - st.hold.baseline_kg) / (st.hold.steady_band_kg * 2.0f);
         if (norm < -1.0f) norm = -1.0f;
         if (norm > 1.0f) norm = 1.0f;
-        int dot_x = static_cast<int>(std::round(132.0f + norm * 88.0f));
-        fill_circle(dot_x, 105, 7, 1);
-        fill_circle(dot_x, 105, 3, 0); // Crisp bullseye ring
+        int dot_x = static_cast<int>(std::round(208.0f + norm * 140.0f));
+        fill_circle(dot_x, 145, 9, 1);
+        fill_circle(dot_x, 145, 4, 0); // Crisp bullseye ring
 
         std::snprintf(buf, sizeof(buf), "%.1f", st.hold.baseline_kg - st.hold.steady_band_kg);
-        draw_text(64, 122, buf, 1, 1);
-        draw_text(112, 122, "STEADY", 1, 1);
+        draw_text(106, 168, buf, 2, 1);
+        draw_text(176, 168, "STEADY", 2, 1);
         std::snprintf(buf, sizeof(buf), "%.1f", st.hold.baseline_kg + st.hold.steady_band_kg);
-        draw_text(178, 122, buf, 1, 1);
+        draw_text(280, 168, buf, 2, 1);
 
-        // 4. Quiet 7-Day Rhythm Strip (Y = 148..168, zero /90 countdown!)
-        hline(8, 255, 138, 1);
-        draw_text(10, 152, "7D", 2, 1);
+        // 4. Quiet 7-Day Rhythm Strip (Y = 204..228, zero /90 countdown!)
+        hline(16, 400, 194, 2);
+        draw_text(16, 208, "7D RHYTHM", 2, 1);
         for (int i = 0; i < 7; ++i) {
-            int cx = 62 + i * 28;
+            int cx = 166 + i * 36;
             uint8_t s = st.hold.rhythm_7d[i];
             if (s == 1) {
-                fill_circle(cx, 157, 7, 1);          // STRONG = solid black dot
+                fill_circle(cx, 215, 9, 1);
             } else if (s == 2) {
-                stroke_circle(cx, 157, 7);
-                fill_circle(cx, 157, 3, 1);          // STEADY = bullseye dot
+                stroke_circle(cx, 215, 9);
+                fill_circle(cx, 215, 4, 1);
             } else if (s == 3) {
-                stroke_circle(cx, 157, 7);           // REST = calm open ring
+                stroke_circle(cx, 215, 9);
             } else {
-                stroke_circle(cx, 157, 6);           // Today pending = subtle open ring
+                stroke_circle(cx, 215, 8);
             }
         }
     }
 
+    // CLIMB Mode (90-Day Biomarker Execution — 416x240 native 3.7" GDEY037T03 Swiss Layout!)
     void render_home_bell_curve(const DeviceState& st) {
         clear();
         const Goal& g = st.goals[st.goal_idx];
         char buf[64];
 
-        // 1. Top Status Bar (Y = 7..16, rule at Y = 22)
-        std::snprintf(buf, sizeof(buf), "%02u:%02u", st.hour, st.minute);
-        draw_text(10, 8, buf, 1, 1);
+        // 1. Top Status Bar (Y = 10..24, rule at Y = 34)
+        std::snprintf(buf, sizeof(buf), "%02u:%02u  HK %dC", st.hour, st.minute, st.temp_c);
+        draw_text(16, 10, buf, 2, 1);
+        vline(204, 10, 24, 1, false);
         if (st.has_scd41) {
-            std::snprintf(buf, sizeof(buf), "%d PPM", st.co2_ppm);
-            draw_text(108, 8, buf, 1, 1);
+            std::snprintf(buf, sizeof(buf), "CO2 %d PPM", st.co2_ppm);
+            draw_text(254, 10, buf, 2, 1);
         }
-        std::snprintf(buf, sizeof(buf), "%dC HK", st.temp_c);
-        draw_text(216, 8, buf, 1, 1);
-        hline(8, 255, 22, 1);
+        hline(16, 400, 34, 2);
 
-        // 2. Biomarker Title & Large Readout (left) + DAY Badge (right)
-        draw_text(10, 29, g.name, 1, 1);
+        // 2. Biomarker Title & Large Readout (left) + Outlined DAY 18 / 90 Badge (right)
+        draw_text(16, 42, g.name, 2, 1);
         if (g.cur_val >= 100.0f) std::snprintf(buf, sizeof(buf), "%.0f", g.cur_val);
         else std::snprintf(buf, sizeof(buf), "%.2f", g.cur_val);
-        draw_text(10, 41, buf, 3, 1);
-        int unit_x = 14 + static_cast<int>(std::strlen(buf)) * 18;
-        draw_text(unit_x, 55, g.unit, 1, 1);
+        draw_text(16, 62, buf, 4, 1);
+        int unit_x = 22 + static_cast<int>(std::strlen(buf)) * 24;
+        draw_text(unit_x, 76, g.unit, 2, 1);
 
-        // DAY 18/90 Commitment Badge (inverts solid black when stamped today!)
-        draw_rect(176, 32, 78, 18, g.stamped_today);
-        std::snprintf(buf, sizeof(buf), g.stamped_today ? "DAY %d/%d *" : "DAY %d/%d", g.day, g.total_days);
-        draw_text(182, 38, buf, 1, g.stamped_today ? 0 : 1);
-        draw_text(178, 55, g.stamped_today ? "LOCKED IN" : "CLICK STAMP", 1, 1);
+        // Outlined DAY 18/90 Commitment Pill (inverts solid black when stamped today!)
+        draw_rect(264, 58, 136, 28, g.stamped_today);
+        std::snprintf(buf, sizeof(buf), g.stamped_today ? "DAY %d/%d*" : "DAY %d/%d", g.day, g.total_days);
+        draw_text(274, 65, buf, 2, g.stamped_today ? 0 : 1);
 
-        // 3. Optimal Left-Tail Diagonal Braun Hatch (X = 12..94)
-        for (int x = 12; x <= 94; ++x) {
+        // 3. Optimal Left-Tail Diagonal Braun Hatch (X = 16..142)
+        for (int x = 16; x <= 142; ++x) {
             int cy = gauss_y(x);
-            for (int y = cy + 1; y < 134; ++y) {
-                if (((x + y) % 5) == 0) set(x, y, 1);
+            for (int y = cy + 1; y < 190; ++y) {
+                if (((x + y) % 6) == 0) set(x, y, 1);
             }
         }
-        vline(94, gauss_y(94), 134, 1, true);
-        draw_text(14, 139, g.goal_lbl, 1, 1);
+        vline(142, 122, 190, 2, false);
+        draw_text(24, 126, g.goal_lbl, 2, 1);
 
         // 4. Gaussian Bell Curve Stroke (2px crisp) & Baseline Axis
-        for (int x = 12; x <= 252; ++x) {
+        for (int x = 16; x <= 400; ++x) {
             int y = gauss_y(x);
             set(x, y, 1); set(x, y + 1, 1);
         }
-        hline(10, 254, 134, 2);
+        hline(16, 400, 190, 2);
 
         // 5. T0 Baseline Dotted Pin + Label
-        vline(g.t0_x, gauss_y(g.t0_x), 134, 1, true);
+        vline(g.t0_x, 136, 190, 1, true);
         if (g.t0_val >= 100.0f) std::snprintf(buf, sizeof(buf), "T0 %.0f", g.t0_val);
         else std::snprintf(buf, sizeof(buf), "T0 %.2f", g.t0_val);
-        draw_text(g.t0_x - 16, 139, buf, 1, 1);
+        draw_text(g.t0_x + 6, 138, buf, 1, 1);
 
         // 6. Live Biomarker Needle (bold 3px vertical + solid black dot on curve!)
         int cy = gauss_y(g.cur_x);
-        vline(g.cur_x - 1, cy, 134, 3, false);
-        fill_circle(g.cur_x, cy, 4);
+        vline(g.cur_x - 1, cy, 190, 3, false);
+        fill_circle(g.cur_x, cy, 6, 0);
+        fill_circle(g.cur_x, cy, 4, 1);
 
-        // 7. Footer Rule (Y = 152) + Blood Draw & Alarm Status
-        hline(8, 255, 152, 1);
-        std::snprintf(buf, sizeof(buf), "%s | ALM %02d:%02d",
-                      g.draw_lbl, st.alarm_mins / 60, st.alarm_mins % 60);
-        draw_text(10, 160, buf, 1, 1);
+        // 7. Footer Rule (Y = 202) + Blood Draw & Alarm Status
+        hline(16, 400, 202, 2);
+        draw_text(16, 212, g.draw_lbl, 2, 1);
+        vline(204, 210, 226, 1, false);
+        std::snprintf(buf, sizeof(buf), "ALM %02d:%02d", st.alarm_mins / 60, st.alarm_mins % 60);
+        draw_text(290, 212, buf, 2, 1);
     }
 };
 

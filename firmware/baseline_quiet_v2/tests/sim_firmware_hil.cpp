@@ -40,17 +40,17 @@ int main() {
     write_pbm("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/50abd71f-2ae0-470f-a326-f6de6ab3af69/scratch/eink_day18.pgm", fb);
     int ink_before = 0;
     for (int y = 0; y < EPD_H; ++y) for (int x = 0; x < EPD_W; ++x) ink_before += fb.px[y][x];
-    assert(ink_before > 1200 && ink_before < 12000);
+    assert(ink_before > 4000 && ink_before < 35000);
     passed++;
 
     // 3. Click -> Stamp Picker -> Confirm CLEAN -> Day 18->19 & Bell-Curve needle shifts left by 4px!
-    assert(ctrl.st.goals[0].day == 18 && ctrl.st.goals[0].cur_x == 134);
+    assert(ctrl.st.goals[0].day == 18 && ctrl.st.goals[0].cur_x == 222);
     ctrl.on_short_click();
     assert(ctrl.st.submode == SubMode::STAMP_PICK);
     ctrl.on_short_click();
     assert(ctrl.st.submode == SubMode::NONE);
     assert(ctrl.st.goals[0].day == 19 && ctrl.st.goals[0].stamped_today == true);
-    assert(ctrl.st.goals[0].cur_x == 130);
+    assert(ctrl.st.goals[0].cur_x == 218);
     fb.render_home_bell_curve(ctrl.st);
     write_pbm("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/50abd71f-2ae0-470f-a326-f6de6ab3af69/scratch/eink_day19_stamped.pgm", fb);
     passed++;
@@ -142,13 +142,13 @@ int main() {
     ctrl.on_co2_sample(1900); // Ignored cleanly when SCD41 not populated
     passed++;
 
-    // 14. Render HOLD Equilibrium Horizon 264x176 E-Ink framebuffer (no-glasses 14-28px typography, zero /90 countdown!)
+    // 14. Render HOLD Equilibrium Horizon 416x240 E-Ink framebuffer (no-glasses 14-35px typography, zero /90 countdown!)
     ctrl.st.hour = 8; ctrl.st.minute = 15;
     fb.render_home(ctrl.st);
     write_pbm("/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/50abd71f-2ae0-470f-a326-f6de6ab3af69/scratch/eink_hold_steady.pgm", fb);
     int hold_ink = 0;
     for (int y = 0; y < EPD_H; ++y) for (int x = 0; x < EPD_W; ++x) hold_ink += fb.px[y][x];
-    assert(hold_ink > 2500 && hold_ink < 18000);
+    assert(hold_ink > 5000 && hold_ink < 42000);
     passed++;
 
     // 15. HOLD Mode Quiet-Hours (22:45) voice reply logs STEADY and keeps speaker hard-muted!
@@ -161,6 +161,6 @@ int main() {
     assert(ctrl.st.speaker_active == false);
     passed++;
 
-    std::printf("ALL %d/15 NVIDIA-GRADE HIL FIRMWARE (CLIMB + HOLD) & 264x176 E-INK TESTS PASSED!\n", passed);
+    std::printf("ALL %d/15 NVIDIA-GRADE HIL FIRMWARE (CLIMB + HOLD) & 416x240 GDEY037T03 E-INK TESTS PASSED!\n", passed);
     return 0;
 }

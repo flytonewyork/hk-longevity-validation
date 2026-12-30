@@ -20,9 +20,9 @@ using namespace baseline;
 static const char* WIFI_SSID = "YOUR_2_4GHZ_WIFI";
 static const char* WIFI_PASS = "YOUR_WIFI_PASSWORD";
 
-// Waveshare 2.7" raw B/W panel (SKU 13378 / GDEY027T91, 264x176)
-GxEPD2_BW<GxEPD2_270_GDEY027T91, GxEPD2_270_GDEY027T91::HEIGHT> display(
-    GxEPD2_270_GDEY027T91(PinMap::EPD_CS, PinMap::EPD_DC, PinMap::EPD_RST, PinMap::EPD_BUSY)
+// Good Display 3.7" raw B/W panel (GDEY037T03, 416x240, 0.3s partial, SAME 24-pin SPI DESPI-C02!)
+GxEPD2_BW<GxEPD2_370_GDEY037T03, GxEPD2_370_GDEY037T03::HEIGHT> display(
+    GxEPD2_370_GDEY037T03(PinMap::EPD_CS, PinMap::EPD_DC, PinMap::EPD_RST, PinMap::EPD_BUSY)
 );
 
 SensirionI2CScd4x scd4x;
@@ -39,7 +39,7 @@ static uint32_t last_scd_ms = 0;
 static uint32_t last_render_ms = 0;
 static bool dirty = true;
 
-// Flush deterministic 1-bit 264x176 framebuffer directly onto GDEY027T91 E-Ink (CLIMB or HOLD)
+// Flush deterministic 1-bit 416x240 framebuffer directly onto GDEY037T03 E-Ink (CLIMB or HOLD)
 static void flush_epd(bool full_refresh) {
     fb.render_home(ctrl.st);
     if (full_refresh) display.setFullWindow();
