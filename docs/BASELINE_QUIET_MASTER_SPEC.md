@@ -8,16 +8,18 @@
 
 ---
 
-## 1. Overarching Single-Frame Vision ("The Razor's Edge")
+## 1. Overarching Single-Frame Vision ("The Toothbrush for Long-Term Health")
 
-> **One 90-day clinical commitment. One silent click every night. Zero phone by the bed.**
+> **One physical commitment in your home. One silent click every day. Zero phone by the bed.**
 
-1. **Daily Moving Hero (`Zero Screen Blindness`):** Blood biomarkers (`TG 1.8 → <1.0 mmol/L`) stay static for weeks, so a static lab value teaches the brain to ignore the screen by Day 5. Instead, the hero moves **every single night**: **`DAY 18 / 90`** with a bottom-ruled vernier scale that physically ticks forward one notch the instant you click the orange dial.
-2. **1-Second Silent Click First; Voice Optional (`Zero 11pm Spouse Friction`):**
-   - **Default Nightly Ritual (`Short Click`):** One crisp tactile *thunk* on the `#E04F26` orange dial locks today's binary commitment → `300 ms` partial E-Ink refresh advances `DAY 18 → DAY 19` → **zero audio**.
-   - **Optional Voice Check-In (`Hold Dial`):** Speak a 10–15 second note anytime. During **Quiet Hours (`21:00–07:00`)**, the frontier AI + Anchor 90-day memory reply renders **silently on E-Ink** (speaker hard-muted). During daytime/morning (`07:00–21:00`), warm spoken coaching plays through the right Braun grille.
-3. **Closed-Loop Clinical Proof (`Dr. Thomas Hu`):** Fasting T1 venipuncture at KingMed HK / QHMS confirms real biomarker movement, then you turn the dial to lock your next 90-day target.
-4. **Provisioned for 10× Later — Pure OTA:** Thin `ESP32-S3` Wi-Fi hardware; calendar guardrails, receipt sync, one-sentence lab booking, and Dr. Hu SOAP briefs unlock over-the-air *only* when members ask.
+1. **Unified Environmental Commitment Loop (`CLIMB` vs. `HOLD` Onboarding Config):** Long-term health fails in the adherence chasm between clinic visits. Claiming a dedicated physical spot on a nightstand or breakfast counter wires the brain into an effortless daily stewardship loop—configured once during onboarding by asking: *"Where is your baseline, and is your goal to **improve (`CLIMB`)** it or **hold it steady (`HOLD`)**?"*
+   - **`CLIMB` Mode (Longevity / Performance):** Finite 90/180-day blocks (`DAY 18 / 90` + `T1 DRAW JAN 10`) moving a biomarker needle across the Bell Curve (`TG 1.8 → <1.0 mmol/L`, `ApoB`, `DEXA VAT`, `Zone 2 VT1`).
+   - **`HOLD` Mode (Chronic Care / Oncology Stewardship):** Continuous, open-ended equilibrium—**zero clinical countdowns, zero `/ 90` sprint denominators, zero disease reminders on glass.** Displays a calm **Equilibrium Horizon (`YOUR BASELINE`)** and a quiet 7-day rhythm strip (`● ● ● ● ○ ● ●`) using zero-shame stamps (`STRONG ✓ / STEADY ~ / REST ○`) and no-glasses typography (`20–28 px` hero, `≥12 px` minimum labels).
+2. **Anti-Anxiety Measurement Smoothing & Asymmetric Care Layer:** Daily body weight swings (`±0.5–1.0 kg`) from hydration, sodium, or medication create needless weigh-in stress, and daily BIA muscle-% fluctuates wildly. The device's hardware, UI, and cloud integration are built to **smooth out volatile swings, lower friction, and reduce anxiety while preserving control, dignity, and adherence**—showing a **7-day rolling Equilibrium Band** on E-Ink while Anchor Cloud silently monitors true 14-day weight velocity, overnight RHR/HRV/respiration drift, and auto-compiles 1-page pre-clinic briefs for the care/family layer (with consent).
+3. **1-Second Silent Click First; Voice Optional (`Zero 11pm Spouse Friction`):**
+   - **Default Ritual (`Short Click`):** One crisp tactile *thunk* on the `#E04F26` orange dial (`6.0 N` firm or `2.5–3.5 N` comfort-click `M7` drop-in for sensitive/neuropathic fingertips) locks today's commitment → `300 ms` partial E-Ink refresh → **zero audio**.
+   - **Optional Voice Check-In (`0.8s Hold & Release`):** Speak a hands-free 10–15 second note anytime (Cantonese, Mandarin, or English; auto-stops `1.5s` after speaking). During **Quiet Hours (`21:00–07:00`)**, the Anchor AI reply renders **silently on E-Ink** (speaker hard-muted). During daytime (`07:00–21:00`), warm spoken coaching plays through the right Braun grille.
+4. **Immediate Garmin Ecosystem Sync & Closed-Loop Clinical Proof:** Thin `ESP32-S3` Wi-Fi hardware integrates directly via Anchor Cloud with **Garmin Index S2 (Wi-Fi scale)** + **Garmin Forerunner 965** (official **Garmin Connect Personal API** for rapid single-account prototypes; free **Connect Developer Starter Tier** push webhooks for cohort scale), alongside fasting T1 venipuncture at KingMed HK / QHMS under Dr. Thomas Hu. Calendar guardrails, receipt sync, one-sentence lab booking, and SOAP briefs unlock over-the-air *only* when members ask.
 
 ---
 
