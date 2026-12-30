@@ -93,11 +93,11 @@ module top_shell() {
                               [WALL + 3.4, D - WALL - 3.4], [W - WALL - 3.4, D - WALL - 3.4]])
                         translate([p[0], p[1], BASE_T]) cylinder(d=7.6, h=40.0);
 
-                    // 4. Reinforced M7 EC11 Boss Pad (adds 1.4mm extra backing beneath dial well)
+                    // 4. Reinforced 360-Deg Unbroken M7 Thick-Thunk Collar (3.2mm solid PLA under 1.0mm dial well + O-ring seat)
                     translate([0, D, H_FRONT])
                         rotate([-ANGLE, 0, 0])
-                            translate([DIAL_X, DIAL_Y_LOCAL, -3.8])
-                                cylinder(d=16.0, h=3.8);
+                            translate([DIAL_X, DIAL_Y_LOCAL, -4.2])
+                                cylinder(d=17.5, h=4.2);
                 }
             }
         }
@@ -128,12 +128,9 @@ module top_shell() {
                 // 3. Single Centered Top MEMS Mic Pinhole (1x INMP441, X = W/2, Y_local = -78.0mm on upper bezel strip)
                 translate([W/2, -(L_SLOPE - 2.8), -8]) cylinder(d=1.3, h=14);
 
-                // 4. Shallow 1.0mm Chamfered Dial Well + M7 EC11 Bushing Through-Hole
+                // 4. Shallow 1.0mm Chamfered Dial Well + Unbroken M7 Thick-Thunk Bushing Hole (fits ALPS EC11E & Bourns PEC11H!)
                 translate([DIAL_X, DIAL_Y_LOCAL, -DIAL_WELL_DEPTH]) cylinder(d=DIAL_WELL_D, h=6);
                 translate([DIAL_X, DIAL_Y_LOCAL, -10.0]) cylinder(d=EC11_HOLE, h=14);
-
-                // 5. 3mm 2200K Amber LED Light-Pipe Channel into Dial Well Perimeter
-                translate([DIAL_X - 8.2, DIAL_Y_LOCAL, -6.5]) cylinder(d=3.2, h=6.0);
             }
 
         // Left Wall: Dedicated Passive SCD41 CO2 Micro-Vent (3x6 grid into isolated left chamber)
