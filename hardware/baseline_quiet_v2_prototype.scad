@@ -147,10 +147,10 @@ module top_shell() {
             }
         }
 
-        // 4x M2.5x4xOD3.5 Brass Heat-Set Insert Pilot Holes (d=3.2mm = exact 0.3mm PLA melt engagement!)
+        // 4x M2.5x4xOD3.5 Brass Heat-Set Insert Pilot Holes (d=3.2mm, Z=1.9..9.5mm -> +1.5mm tip clearance past M2.5x8 screw tip at Z=8.0mm!)
         for (p = [[WALL + 3.2, WALL + 3.2], [W - WALL - 3.2, WALL + 3.2],
                   [WALL + 3.2, D - WALL - 3.2], [W - WALL - 3.2, D - WALL - 3.2]])
-            translate([p[0], p[1], BASE_T - 0.5]) cylinder(d=3.2, h=5.5);
+            translate([p[0], p[1], BASE_T - 0.5]) cylinder(d=3.2, h=7.6);
 
         // Sloped Top-Face Precision Cutouts (exact -ANGLE frame)
         translate([0, D, H_FRONT])
